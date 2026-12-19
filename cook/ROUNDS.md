@@ -206,3 +206,22 @@ Post-score tweaks (not re-scored): 온보딩·조직설정 프레임의 연회�
 
 ## Stop check (17:40, 1.1h left)
 Bar 99.9 not met (best cell 82). Both critics' remaining top gaps are now structural, not polish: KPI 카드 구조, 표 열 폭·최대 너비 체계, 버튼/필터/칩 컴포넌트 체계 통합, 온보딩 스텝 표시·일러스트, 모달 2단 균형, 행 수(5→15~20). These change the designer's layout/IA and the DesignSystem — outside "원본 유지 + 수정본에서 통일·가독성 수정" scope without the user's say. Decision: stop the loop here and gate on user approval of the stills (Cook rule: no final deliverable before approval). Structural items handed to the user as an optional next round.
+
+---
+
+## Round 04 (user: "한다고" → 구조 변경 라운드 진행으로 해석)
+
+Time: 17:42 to 18:10 | Focus: r03 비평가 공통 구조 지적
+
+Changes:
+- 진행보드 KPI 카드 20개: 숫자를 라벨 바로 아래 왼쪽 정렬(대각선 빈 공간 제거), 총 작업 카드를 검정→중립 회색(가장 덜 행동적인 지표가 가장 튀던 문제), 지연>0이면 연빨강 카드 + 빨강 숫자
+- 진행보드 표 열 재배치(4개 프레임): 고객 573→600, 작업 727→810, 시간 1170→1230, 담당 기사 1725→1500 — 작업↔시간 450px 공백 축소
+- 지연 칩: 아웃라인 → 다른 칩과 같은 채움형(연빨강), 14개
+- 작업목록: 페이지네이션을 화면 바닥 → 표 바로 아래 20px로. 배너 숫자 진하게(SemiBold, #444)
+- 온보딩 CTA: 알약+원형 화살표 → 앱 공통 사각 버튼(radius 8)+뒤 화살표
+- 알림함: 읽지 않은 2건에 보라 점(분류 라벨 옆)
+- Tried and reverted: 작업목록 5→10행. 첫 두 프레임이 다른 레이아웃이라 표가 프레임(1080)을 넘침(1363) → 되돌리고 페이지네이션 위치만 조정. 같은 화면의 상세/모달 프레임 13개도 5행이라 일관성 유지가 우선.
+- Not done (designer input needed): 온보딩 스텝 표시 "3 / N" — 파일에 2·3단계만 있어 전체 단계 수 불명. DS 버튼·필터 컴포넌트 통합 — DesignSystem 페이지 수정 금지 규칙.
+
+Stills: `cook/stills/r04/` | Side by side: `cook/compare/r04/`
+Scores: pending
