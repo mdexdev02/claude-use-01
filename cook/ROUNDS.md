@@ -18,7 +18,7 @@ Best so far: round 2, `cook/stills/r02/`
 
 ## User feedback inbox
 
-- (none yet)
+- 12:50 (planner screenshot): "위에 요소끼리의 간격이 맞았으면 좋겠는데. 왼쪽 바, 가운데 학년 학기별 박스 랑 오른쪽 박스 간에 위에 거리가 맞았으면 좋겟고 선택한 과목안에 몇학점인지 있는 박스 색이 선택한 과목 박스색과 차이가 안나. 선택한 과목 박스 색 옅게 해주고 페이지 전체 백그라운드 색 그냥 화이트로 해줘 나머지 요소들은 배경색과 구분될 수 잇게 해줘 글고 왼쪽에 본인 상상부기 캐릭터랑 정보는 좀 더 칸이 줄어들면 좋을 것 같은데 그리고 바에서 가독성이 떨어져. 너무 나열돼서 뭘 봐야할지 모르겟어 구글 독스에서 쓰는 방식으로 가지치기처럼 큰 카테고리만 처음에 보여주고 선택하면 하위 요소들 선택할 수 있는 방식으로 수정" → addressed in round 8.
 
 ---
 
@@ -65,3 +65,12 @@ Top defects: heatmap said 214 days but showed 241 active cells and left 12/8, 12
 Fixes: heatmap week 12.7–12.13 now follows the chart (Tue 0.5, Wed 0.5, Thu 0.3, Fri 0.78, Sat 0.3, Sun 0.14), today (Mon 12/14) 0.5, the rest of this week shown as empty outlines (future); label recomputed from cells: "248일 활동" (counted in Figma). Chart axis 0/3시간/6시간 with bars rescaled to 170/6 px per hour (sum 18.39h after rounding against 18.5h, Fri 4.17h below the top line). Wrong "이번 학기" chip removed from both planner frames. Semester columns restored as white containers (radius 16, padding 10/14), item cards now bg-filled inside them; drag ghost moved 16px down so "여기에 놓기" stays readable.
 Critic: not run for r7 (stopping here for user review).
 Stop check: bar 9/10 not met (critic medians about 7–7.7 at r6). Time floor: capped job, cap not reached. User approval of stills: not received. Run paused for user feedback.
+
+## Round 8 (12:55) user feedback
+Fixes (planner + sidebar component, all screens):
+- Tops aligned at y=104: sidebar profile card, semester columns (semesters paddingTop 20→0) and 항목 추가 panel (measured in Figma: 104/104/104). Sidebar paddingTop 48 so the logo's center sits on the page title's center (62).
+- Planner page background white; semester columns and panel tinted color/bg so they separate from the page; course cards inside columns and panel list items now white, so the gray 전공선택/학점 chip separates from the card; panel search white, tab track color/line. Sidebar gets a 1px right border.
+- Profile card compacted 102→80px: 32px avatar, XP bar + "40/100" on one row (bar fill 0.4 × 94 = 38).
+- Sidebar nav is a collapsible tree (Google Docs style): 홈, 로드맵 ▸, 탐색 ▸, 한성잇 AI, 학교 바로가기 ▸, then 마이페이지/설정 at the bottom. The group holding the current page is open (chevron down, label SemiBold) with indented children on a guide line; other groups closed. Planner/drag: 로드맵 open; course/facility: 탐색 open; home/AI/mypage/settings: all closed.
+Gotcha: nodes hidden in the main component do not show up in instances through the API, so the component keeps everything visible and each instance hides what is collapsed; the open chevron uses opacity 0 in the main component.
+Other screens keep the gray page background (user asked about this page); pending a decision on rolling white out to all screens.
