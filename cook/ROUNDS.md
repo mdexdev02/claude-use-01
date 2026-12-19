@@ -74,3 +74,8 @@ Fixes (planner + sidebar component, all screens):
 - Sidebar nav is a collapsible tree (Google Docs style): 홈, 로드맵 ▸, 탐색 ▸, 한성잇 AI, 학교 바로가기 ▸, then 마이페이지/설정 at the bottom. The group holding the current page is open (chevron down, label SemiBold) with indented children on a guide line; other groups closed. Planner/drag: 로드맵 open; course/facility: 탐색 open; home/AI/mypage/settings: all closed.
 Gotcha: nodes hidden in the main component do not show up in instances through the API, so the component keeps everything visible and each instance hides what is collapsed; the open chevron uses opacity 0 in the main component.
 Other screens keep the gray page background (user asked about this page); pending a decision on rolling white out to all screens.
+
+## Round 9 (13:00) user feedback
+- User: "학기 추가 버튼은 플러스 아이콘이 들어가게 해줘. 그리고 계획한 학점과 현재 학점 이 잘 안들어와 위치와 폰트크기 수정"
+- Button component set gets a BOOLEAN property `icon` (default off) that shows a leading plus icon (18px, tinted per variant: white / primary / text-2). 학기 추가 turns it on in both planner frames.
+- Credits header rebuilt as two stats next to the button: caption label (12, text-3) above a 22 Bold number + "학점": "계획한 학점 12 학점" | divider | "졸업 기준 130 학점". Drag state: "15 학점 +3" (+3 in primary). Header kept at 44px so the tops stay at 104 (measured).
