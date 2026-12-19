@@ -100,3 +100,16 @@ Other screens keep the gray page background (user asked about this page); pendin
 - Gotcha: frames had strokesIncludedInLayout on, so the new border took 1px per side out of the content (planner card meta cut to "1학7", home grew to 2008px). Turned off on 113 frames; home back to 1994, planner text fits.
 - Kept as gray fill on purpose: segmented-control tracks (selected tab must stand out) and the neutral chip (a 20px label).
 - Critic: not run (style change, checked on all 10 stills).
+
+## Round 13 (13:50) user feedback + "AI look" review
+- User: "플래너에서 학점 부분에 프로세스 바 없애줘. /cook 나머지 다 디자인 검토 해줘 ai티 절대 안나도록 하고 지난주보다 몇시간 증가햇는지 뜨는거도 초록색인데 이거 도 정보 중요도가 높진 않으니까 최대한 튀는거 줄여"
+- Planner + drag: credit progress bar next to "계획한 학점 12 / 130학점" removed.
+- Home: green chip "지난주보다 2시간 ↑" replaced by plain Label text "지난주보다 2시간 늘었어요" in text-3, baseline-aligned with 18시간 30분.
+- Fresh-context critic (r12 stills, "AI look" only) scored AI-ness 4–7/10 and polish 5–7.5/10; main tell: every status in its own tinted pill. Applied:
+  - 37 chips replaced by text: status in text-3 (종료, 비교과, 수강 완료, 상담 완료, 졸업 기준 달성), 미수강 in text-2, only "다음 수업"/"예정" in primary. Planner course-type tags merged into the meta line ("전공선택 · 3학점", the repeated "· 1학기" dropped). Course/facility/mypage tags plain text-3.
+  - 6 gray segmented controls (home 할 일, 학습 진도, planner/drag panel, mypage, facility) turned into underline tabs: no fill, 1px line baseline, active tab text-1 with 2px text-1 underline.
+  - Duplicate progress bars removed: home 총 취득 학점, home 학습 진도, mypage 취득 학점 (sidebar XP and mypage level bar kept).
+  - Red "이번 주 남은 강의 2개" and red 로그아웃 to text-2.
+  - Removed redundancy: 맨 위로 button, AI composer "한성대학교 자료 기반" chip (subtitle and footer already say it), "미래관을 지도에 표시했어요", settings "마이페이지 >" and mypage "설정 >" header buttons (sidebar has both), academic "1 / 3" (stepper shows it), 13 row chevrons in course/facility lists (row click opens the right panel).
+  - Facility header links borderless; course active filters outlined (blue text, no fill); mypage track rows flat with one hairline divider; academic track values text-1; settings column 720px so toggles sit next to their labels.
+- Not changed (UX or content from v2): schedule/lecture data on home, onboarding 이전 button, settings captions, planner drop targets, login split layout.
