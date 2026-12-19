@@ -91,3 +91,12 @@ Other screens keep the gray page background (user asked about this page); pendin
 - Fixed after stills: 4 segmented controls had come out inverted (white track, gray active tab); settings "주간 학습 리포트" off toggle had become invisible.
 - Not changed: login (right side already white, left mascot panel stays soft blue), opening flow 06–09 (kept as original), planner (done in r8).
 - Critic: not run for r11 (colour-only change, checked by eye on the stills).
+
+## Round 12 (13:30) user feedback
+- User: "그냥 요소마다 회색을 까는게 아니라 연회색 라인 처리로 가잦"
+- Every gray-filled container (color/bg) on the v3 screens is now white (color/surface) with a 1px color/line border inside: 34 cards (home 10, planner/drag columns + panel, course, AI, facility, mypage, settings, academic card, sidebar profile card in the component) and 15 small elements (header link buttons, 새 대화, 알림, filters, AI suggestion chips, formula/source boxes, composer, login inputs, 맨 위로).
+- Items that sat white on a gray card got the same 1px line so they still separate: planner course cards and list items, panel search, mypage track rows, facility search, AI source chip (28 nodes). Heatmap empty cells (111) use color/line as a fill since 15px squares cannot carry a border.
+- Toggle knobs and checkboxes back to white.
+- Gotcha: frames had strokesIncludedInLayout on, so the new border took 1px per side out of the content (planner card meta cut to "1학7", home grew to 2008px). Turned off on 113 frames; home back to 1994, planner text fits.
+- Kept as gray fill on purpose: segmented-control tracks (selected tab must stand out) and the neutral chip (a 20px label).
+- Critic: not run (style change, checked on all 10 stills).
