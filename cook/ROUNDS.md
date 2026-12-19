@@ -1,0 +1,53 @@
+Started: 2026-12-19 11:55 UTC
+Time: cap 4h
+Bar (UI, per screen, critic median 0-10): layout/spacing 9 | hierarchy/type 9 | components/consistency 9 | color 9 | UX preservation 10
+Calibration offset: none yet (no user estimate)
+Usage: about 20% per hour, never 100%
+Gate: stills approved [no] | final deliverable: Figma page "와이어프레임 v3 (개선안)" (already live in file; nothing to render)
+Best so far: round 2, `cook/stills/r02/`
+
+## Decisions
+
+- 11:55 사용자 "엥 안만든거아냐?" → 인테이크 기본값 전부 채택.
+- 11:57 Mobbin search_screens는 유료 플랜 필요 → WebSearch + 공개 웹사이트 1440 캡처(R01 toss, R02 circles, R03 duolingo, R04 linear)로 대체.
+- 11:59 v2 화면은 #2855E5 + Pretendard를 실제로 씀(파일의 brand/blue #004AA1 변수, Noto 텍스트 스타일은 거의 미사용) → v3는 화면에 보이는 #2855E5/Pretendard를 기준으로 새 컬렉션 `한성잇 v3`·스타일 `v3/` 생성. 기존 변수·스타일은 수정 안 함.
+- 12:00 상단바 제거, 로고·프로필을 사이드바로 → 세로 74px 확보.
+- 12:05 AI 출처 카드에 임의 날짜("2026.03 개정")를 넣었다가 삭제: 확인 안 된 사실을 화면에 넣지 않기.
+- 12:09 플래너 기본 화면은 정지 상태, 드래그는 별도 상태 프레임으로 분리(원본 UX의 드래그 상태 보존).
+- 12:09 강의 상세 버튼은 원본대로 "진로 플래너 열기" 유지.
+
+## User feedback inbox
+
+- (none yet)
+
+---
+
+## Round 1 (12:06)
+Focus: build core 4 screens (13 홈, 14 플래너, 16 강의, 18-1 AI) + tokens/components.
+Measured (use_figma, all nodes): font sizes 26→7 (home), 19→6 (planner); text-style binding 0%→99%; variable-bound fills 1%→100%; stroked nodes home 28→3, planner 141→1. Home height 2145→1910.
+Critic (1 fresh agent): home 7/7/6/6/7, planner 6/7/6/7/4, course 8/8/7/8/7, AI 7/8/8/8/9.
+Top defects: planner lost 1학년 1학기 column; eyebrow labels; frozen drag state; quick links collapsed; 5-color chips; heatmap loud; chart no y-axis; course button label changed; AI header misaligned.
+Self score: not decisive.
+
+## Round 2 (12:12)
+Fixes: 4 semester columns incl. 1-1 restored + semester chips (wrap); separate drag-state frame; eyebrows removed (meta inline); week strip one track; chips neutral except state; heatmap light ramp; y-axis 0/2/4시간; KPI "내역 보기"; schedule footer "다음 수업까지"; advisor CTA secondary + 다음 상담; sidebar: "2학년" + 6 inline quick links + 전체 12; nav padding 10→8; course: eyebrow→meta, header fill removed, search button→Enter, label "진로 플래너 열기"; AI: header aligned 760 column, "+ 새 대화", neutral source card.
+Critic: pending.
+Critic r2 (fresh agent): home 6/6/6/6/7, planner 7/7/6/7/8, drag 6/7/5/7/8, course 7/8/7/8/8, AI 7/8/8/8/9.
+Note: one r2 course edit script errored and Figma rolled the whole script back, so the course eyebrow was still there in the r2 stills. It was re-applied in r3.
+
+## Round 3 (12:20)
+Fixes: progress bars bound to real ratios (68/130 = 52%, 8/10 = 80%, XP 40%), selected day tinted instead of solid, chart legend 3 distinct tones, heatmap legend light→dark, footer boxes changed to plain rows with a hairline, the "다음 상담" eyebrow removed, advisor/history set 1:1 and equal height, "맨 위로" restored; sidebar shortcuts now the original 8 (e-Class 종정시 비교과 진로·취업 공지사항 공간예약 학술정보관 학교 홈) + 전체 12; planner meta on one line (chip + "3학점 · 1학기"), empty groups plain "없음", panel hugs and has the hint "학기로 끌어 놓아 보세요", 학기 추가 primary, drag ghost not covering label, pending "0 + 3학점"; course list chevrons removed, row rules removed, eyebrow merged into meta; AI thread bottom-aligned, chips borderless, eyebrow removed.
+New screens: 17 교내 시설 (map cloned from v2 Kakao tiles), 19 마이페이지, 20 설정, 01 로그인 (split, 원화 crop), 05 학적·트랙 확인.
+Critic: pending.
+Critic r3 (fresh agent): home 7/7/6/6/7, planner 8/8/7/8/8, drag 7/8/7/8/8, course 7/8/7/7/7, AI 6/8/6/5/9 (black chips), facility 7/8/7/8/8, mypage 6/7/6/8/9, settings 1/1/1/-/0 (empty render).
+
+## Round 4 (12:21)
+Fixes: global paint repair (134/1837 bound paints had a black base → reset to the variable's resolved color); settings content HUG (was fixed 10px tall); home chart rebuilt from hourly data (18.5h, Fri 4.17h, 34px/h); heatmap weekday labels; learning footer link; sidebar fixed 900; AI speaker label removed; course cards hug + 전공필수 chip primary; AI column left-aligned; planner subtitle removed, panel items as bg cards, drop zone stroke inside; facility fits 900 + scroll hint; mypage segmented tabs, 학적 merged into profile.
+Critic r4 (fresh agent, L/H/C/Col/UX): home 6/7/6/7/8, planner 7/7/6/8/7, drag 7/7/7/8/8, course 8/8/7/8/7, AI 6/8/7/8/9, facility 7/8/7/8/9, mypage 6/6/5/8/7, settings 6/8/8/8/9, login 7/8/7/8/9, academic 8/8/8/8/8.
+Banned patterns: none. Bars and charts match their numbers (measured in r4).
+Top defects: sidebar ends at y=900 on the 1994px home; chart legend has 3 series but bars show 2; mypage avatar has a white rectangle + profile repeats the sidebar; AI 290px dead space above the thread + "새 대화" at x=1056; settings logout loose + header misaligned; empty semester reads as blank; drag ghost has no lift; course list chevrons + 검색 button lost, section codes all blue; academic "정보가 다른가요?" turned gray; the shortcut grid is the busiest element on every screen.
+Next focus (r5): sidebar full height + quieter shortcuts, mypage, AI, settings, planner empty slot + drag lift.
+
+## Round 5 (12:40)
+Fixes: new token color/primary-mid #7E9CF2, so the chart's online-lecture segments and legend dot are a third tone (4 segments recolored); sidebar shortcuts box removed and turned into a 3-column text-link grid with fixed 58px columns, "전체 12 ›" in the header row; home sidebar wrapped in a full-height white column (1994px) so no gray strip; mypage avatar clipped in a circle with a hairline, level box and stat tiles unboxed, XP hint "할 일을 끝내면 XP가 올라요 · 다음 레벨까지 60 XP"; settings header width 720, logout moved into the 계정 group as a row; AI column centered, thread top-aligned; academic labels text-2, "정보가 다른가요?" back to blue; course list chevrons restored, "검색" secondary button restored, section codes text-1; planner empty semester gets a dashed drop slot (redundant "없음" rows hidden), drag ghost shadow + 2° tilt, totals "15학점 (+3)"; login crop widened (bubble and body fit).
+Critic: pending.
