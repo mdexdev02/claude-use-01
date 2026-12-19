@@ -137,3 +137,14 @@ Critic claims checked and rejected: AI send button is already bottom-right (misr
 - Mypage rebuilt: two cards (내 트랙, 학점·비교과) → one "졸업까지 남은 것" checklist (6 rows, both columns end at 372).
 - Accessibility: heatmap legend with hour ranges, one hover tooltip example, login ID input in focus state (2px primary + 3px primary-weak ring), password 보기 toggle.
 - Not changed: course, facility, academic (title style only), drag state.
+Critic v4r1 (fresh agent, a = hand-made / b = polish, new version): home 7/7, planner 7/7, AI 7.5/7, mypage 7.5/7.5, settings 7/6.5, login 7.5/8; all better than or equal to v3 (r13 range was a 5–7).
+
+## v4 Round 2 (14:10) critic fixes
+- AI: data-use line is now plain text (blue label + grey sync time) with a right-aligned "내 성적 사용 안 함" text button, no pill. Feedback buttons borderless so only follow-up questions are pills. Send button moved to the bottom-right of the composer (the critic was right this time; it sat bottom-left).
+- Home: heatmap tooltip moved beside the hovered cell so month labels stay visible.
+- Settings: two columns (알림 + 계정 | AI와 내 정보), back to 900px. Off toggle track is now text-3 (was line, about 1.2:1 against white per critic).
+- Mypage: nudge banner on primary-soft with an aqua check in a white circle (mascot no longer repeated three times; aqua kept off large surfaces).
+- Planner: an empty semester shows one dashed drop area (180px) with 부기 and a two-line message; per-category drop zones only appear while dragging (drag-state screen unchanged).
+- Rejected: equal-height dead space on home (v3 layout, not part of the trend brief), raising "미수강" to a warning colour (r13 decision to keep statuses quiet), 11px text claims (text is Caption 12; the critic saw scaled images).
+- v4 change-notes frame (269:958) updated to match.
+- Critic: not re-run after round 2.
