@@ -153,3 +153,19 @@
 - 디지털인사이트: [미리 보는 2026 UI·UX 트렌드 9가지](https://ditoday.com/%EB%AF%B8%EB%A6%AC-%EB%B3%B4%EB%8A%94-2026%EB%85%84-ui%C2%B7ux-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%8A%B8%EB%A0%8C%EB%93%9C-9%EA%B0%80%EC%A7%80/) (본문 확인 못 함, 제목만), [인크로스 2027 디지털 마케팅 트렌드](https://ditoday.com/%EC%9D%B4%EC%A0%A0-%EC%9B%90%EB%B3%B8%EC%84%B1%EC%9D%B4-%EA%B2%BD%EC%9F%81%EB%A0%A5%EC%9D%B4%EB%8B%A4-%EC%9D%B8%ED%81%AC%EB%A1%9C%EC%8A%A4-2027-%EB%94%94%EC%A7%80/)
 - [골든플래닛 2026 리포트](https://www.goldenplanet.co.kr/board/blog?viewMode=view&idx=236), [파란컴퍼니 2026 디자인 트렌드](https://parancompany.co.kr/blog/design-trends-2026)
 - 해외: [Dezeen: Pantone 2027](https://www.dezeen.com/?p=2390397), [Fast Company: 5 trends](https://www.fastcompany.com/91570208/5-trends-in-design-right-now), [Lyssna 설문](https://www.lyssna.com/blog/ux-design-trends/), [Fuselab](https://fuselabcreative.com/ui-ux-design-trends-2026-modern-ui-trends-ux-trends-guide/), [Envato](https://elements.envato.com/learn/ux-ui-design-trends), [Kite](https://kite.new/blog/design-trends), [templatestudio](https://templatestudio.io/blog/ui-design-trends-2027)
+
+## 8. v4 (트렌드 반영) 페이지 [사실: Figma "와이어프레임 v4 (트렌드 반영)" 페이지에 반영됨]
+
+7절의 트렌드를 v3 위에 적용한 새 페이지입니다. v2·v3 페이지는 수정하지 않았고, 페이지 맨 위 줄에 "v4 변경 노트" 프레임이 있습니다.
+
+| 트렌드 | v4에서 바꾼 것 |
+|---|---|
+| 신뢰와 통제 | AI 답변 첫 문장을 학생 본인 수치로("한성인님은 TOEIC 환산 476점 이상이면 돼요", 1,200 − 3.62 × 200 = 476). "내 성적 정보로 계산했어요 · 동기화 시각 · 사용 안 함" 표시, 근거 문서 2개와 개정일, 정확도 피드백, 학사운영팀 연결. 설정에 "한성잇 AI와 내 정보" 카드(토글 2개 + 참고 자료 목록). 홈·마이페이지에 학사 정보 동기화 시각 |
+| 데이터 일관성 | 홈의 컴퓨터공학 과목을 기업경영·글로벌비즈니스 트랙 과목으로 교체 |
+| 손맛, 부기의 순간 | 플래너 빈 학기 상태, 마이페이지 "부기 한마디" 카드에만 부기 등장 |
+| Friendly Boldness | 페이지 제목 ExtraBold 32/40 (새 텍스트 스타일 v4/Display) |
+| 회복의 색 | 새 변수 color/aqua #0E9384(흰 배경 대비 3.8:1), aqua-soft #E2F5F2. "달성" 한 가지 뜻에만 사용 |
+| 감성 게이미피케이션 | 마이페이지를 "졸업까지 남은 것" 체크리스트로 재구성, 다음 행동은 하나만 제안 |
+| 접근성 | 히트맵 범례에 시간 구간, 칸 툴팁 예시, 로그인 포커스 링, 비밀번호 보기 |
+
+[의견] 강의 정보·교내 시설·학적 확인 화면은 제목 스타일만 바뀌었습니다. 트렌드상 우선순위가 낮다고 판단했습니다.

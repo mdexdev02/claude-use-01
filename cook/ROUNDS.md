@@ -125,3 +125,15 @@ Critic claims checked and rejected: AI send button is already bottom-right (misr
 - Mypage: profile card and right column now end at the same y (372px each).
 - Drag: header shows "15 / 130학점"; the +3 stays only in the column header.
 - Not changed: planner drop targets (UX from the original), facility map, login split layout.
+
+## v4 Round 1 (14:00) user request: redesign as v4 from the trend analysis
+- User: "아냐 이거 기반으로 다시 디자인 해줄래? 버전 4로" (이거 = docs/ux-analysis.md 7절, 2026–27 트렌드)
+- Decision: v3 page cloned to a new page "와이어프레임 v4 (트렌드 반영)" (265:909); v2 and v3 untouched. Clone left most instances pointing at v3 components, so the Sidebar was re-made as v4/Sidebar and every sidebar/button/chip instance relinked to the v4 copies (icons stay shared with v3). Shared variables were not edited; two new ones added (aqua, aqua-soft) and one new text style (v4/Display).
+- Trust and control: AI answer leads with the student's own number (평점 3.62 → TOEIC 476점, 1,200 − 3.62×200), shows "내 성적 정보로 계산했어요 · 동기화 시각 · 사용 안 함", groups 2 sources with revision dates, adds accuracy feedback and a 학사운영팀 handoff; redundant "내 평점 기준으로 계산해 줘" follow-up removed. Settings gets an "한성잇 AI와 내 정보" card (2 toggles + source list). Home and mypage show the sync time.
+- Data consistency: home CS courses replaced by business-track courses (마케팅관리, 재무관리, 조직행동론, 경영통계, 국제경영; 공학관 → 진리관; advisor 기업경영트랙).
+- Mascot moments only: planner empty semester (부기 + "아직 비어 있어요"), mypage "부기 한마디" nudge with one action (플래너에서 담기).
+- Friendly Boldness: all page titles v4/Display ExtraBold 32/40.
+- Aqua (#0E9384, 3.8:1 on white, computed) used for one meaning, 달성: home 누적 비교과 check, mypage checklist checks, nudge background (aqua-soft).
+- Mypage rebuilt: two cards (내 트랙, 학점·비교과) → one "졸업까지 남은 것" checklist (6 rows, both columns end at 372).
+- Accessibility: heatmap legend with hour ranges, one hover tooltip example, login ID input in focus state (2px primary + 3px primary-weak ring), password 보기 toggle.
+- Not changed: course, facility, academic (title style only), drag state.
