@@ -83,3 +83,11 @@ Other screens keep the gray page background (user asked about this page); pendin
 ## Round 10 (13:05) user feedback
 - User: "학점 정보위치가 너무 이상해"
 - Credit info moved out of the right-side header (next to the button) into the title row, right after "진로 플래너", following the same title + meta pattern as 강의 정보: "계획한 학점 12 / 130학점" (12 in 18 Bold primary, the rest 15 Medium text-2) + a 96px progress bar (9px = 12/130). Drag state: "15 +3 / 130학점", fill 11px. The button stands alone on the right. Header still 44px, tops still at 104.
+
+## Round 11 (13:10) user feedback
+- User: "다른 화면들도 배경 화이트로 통일해줘"
+- Rule, same as the planner: page = color/surface (white); cards = color/bg (light gray); items inside cards (list rows, inputs, active segment) = color/surface; neutral chip = color/line so it still separates from a white item; segmented-control tracks = color/line with a white active tab; off toggle track = color/line.
+- Applied by swapping surface and bg bindings on every non-text, non-instance node of home, course, AI, facility, mypage, settings and academic (swaps: 139 / 7 / 9 / 9 / 9 / 7 / 2). Home sidebar column kept white and given the 1px right border over its full 1994px height (column width 248 = sidebar, so the two borders overlap).
+- Fixed after stills: 4 segmented controls had come out inverted (white track, gray active tab); settings "주간 학습 리포트" off toggle had become invisible.
+- Not changed: login (right side already white, left mascot panel stays soft blue), opening flow 06–09 (kept as original), planner (done in r8).
+- Critic: not run for r11 (colour-only change, checked by eye on the stills).
