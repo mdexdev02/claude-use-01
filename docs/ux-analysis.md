@@ -114,3 +114,42 @@
 - 학생 입장에서 이 앱을 여는 이유는 대부분 "오늘 수업 어디서?", "과제 언제까지?"입니다. 첫 화면이 그 답을 1초 안에 주면 재방문이 늘어납니다.
 - 학교 담당자(구매·도입 결정자) 입장에서는 AI 답변의 **출처 표시와 면책 문구**가 신뢰의 핵심입니다. v3는 출처 카드를 답변 바로 아래에 크게 뒀습니다.
 - 디자인 토큰을 실제로 연결해 두면 개발 인계 비용이 줄어듭니다. 원본은 변수 연결률이 1% 안팎이라 개발자가 색을 눈으로 따야 하는 상태입니다.
+
+## 7. 2026~27 디자인 트렌드와 한성잇 적용
+
+조사일 2026-12-19. 국내 디자인 매체(디자인플러스, 디자인DB, 디지털인사이트, 디자인 나침반, 레이디러너 등)와 해외 매체를 함께 봤습니다. 네이버 블로그(디자인프레스 포함)는 검색 도구가 접근하지 못했고, 디자인정글·요즘IT에서는 관련 원문을 찾지 못했습니다.
+
+한 줄 요약 [의견]: AI가 매끈한 화면을 대량으로 만들어 주는 시기라, **사람이 만든 흔적**과 **믿고 확인할 수 있는 화면**이 차별점이 되고 있습니다.
+
+### 7-1. 트렌드 6가지 [사실: 각 출처의 주장]
+
+| # | 트렌드 | 근거 |
+|---|---|---|
+| 1 | AI가 대신 실행할수록 "신뢰와 통제" 인터페이스가 중요 (Human in the loop, 확인하고 되돌릴 수 있는 AI) | 디자인플러스: 중심이 "화려한 그래픽"에서 "신뢰와 통제"로 이동. MWC 2027 테마 "Trust at Scale". CES 2027 로보틱스 출품 +74%. Lyssna 디자이너 100명 설문: AI 에이전트 74%, AI 협업 60%, 코드로 디자인 47%, 생성형 UI 36% |
+| 2 | AI 같은 매끈함에 대한 반발: 손맛, 불완전함, 종이 질감 | 레이디러너 2027: Pre-Digital Craft, Not so Serious, Intentionally Digital, Friendly Boldness, Unreal Vibe. 팬톤 협업 서체 BioPlasm(끊어진 획). 인크로스 2027 키워드 "콘텐츠 오리지널리티" |
+| 3 | 컬러: "회복"과 "취향" | 팬톤 2027 Aqua Splash(14-4812), WGSN·컬러로 Luminous Blue, 이케아 Wild Fig, 서울색 Bloom Red(시민 2,321명 조사: 잠자리 스마트폰 88%, "디지털 피로감" 언급 +124.25%, 대면 소통 선호 82%) |
+| 4 | 시스템 UI는 절제, 디자인 시스템은 AI가 읽을 수 있게 | 애플이 iOS 27에서 Liquid Glass를 가독성 쪽으로 조정. 당근 SEED 리브랜딩(2026-07), AI 에이전트용 MCP 서버 제공, SEED V3 적용 화면 "이웃 모아보기" +44%(당근 측 수치) |
+| 5 | 감성 게이미피케이션, 마이크로 모션 | 토스 "고양이 키우기", "함께 토스 켜기", "마음 위로 알림"(골든플래닛 리포트) |
+| 6 | 규제·접근성이 기본값 | 국내 전자상거래법 다크패턴 규제 시행(2025-02), EU 접근성법(EAA) 적용(2025-06), Explainable UX |
+
+숫자 읽는 법 [의견]: Lyssna 설문은 표본 100명이라 95% 신뢰구간이 74%는 ±8.6%p, 47%는 ±9.8%p입니다. 순위보다 "AI 관련 항목이 상위권"이라는 방향으로만 읽는 게 맞습니다. 2차 출처가 인용한 "2027년까지 신규 앱 디자인 70% 자동화(Gartner)"는 원문을 확인하지 못해 근거에서 뺐습니다.
+
+### 7-2. 한성잇 v3에 적용 [의견]
+
+| 트렌드 | 현재 v3 | 다음 할 일 |
+|---|---|---|
+| 1. 신뢰와 통제 | r13에서 AI 출처 칩 제거 | 학사 답변은 틀리면 졸업이 밀립니다. 칩 대신 답변 아래 "근거: 학사규정 제○조" 한 줄 + "학사팀에 문의" 버튼으로 신뢰 장치를 다시 넣기 |
+| 2. 손맛 | r12~14에서 칩·그라데이션·중복 바 정리 | 방향은 맞음. 부기 캐릭터는 빈 상태·완료·로그인처럼 "순간"에만 쓰고, 모든 화면에 깔지 않기 |
+| 3. 컬러 | primary #2855E5 | 블루 계열이라 흐름과 어긋나지 않음. 아쿠아는 휴식·완료 포인트로 한 곳만. 유행색으로 브랜드 색을 바꾸지 않기 |
+| 4. 절제된 시스템 UI | 유리 효과 없음, 변수·텍스트 스타일 토큰화 | 웹 대시보드에는 유리 효과를 넣지 않기. 토큰 구조를 유지하면 AI가 읽기 좋은 디자인 시스템이 됨 |
+| 5. 감성 게이미피케이션 | 학습 히트맵, 주간 증가 문구 | "부기가 자라는" 정도의 장치는 재방문에 유효. 성적·학점 경쟁이나 불안을 자극하는 연출은 피하기 |
+| 6. 접근성 | text-3 대비 4.8:1 (AA 통과, r14) | 키보드 포커스 표시, 히트맵에 색 외 단서(숫자·패턴) 추가 |
+
+### 7-3. 출처
+
+- 디자인플러스: [미리 보는 2027 디자인 트렌드, 올해의 컬러는?](https://design.co.kr/article/184693/), [CES·MWC·IFA로 미리 보는 2027 테크&디자인](https://design.co.kr/article/185580/), [2027년을 물들일 컬러 트렌드](https://design.co.kr/article/176471/), [iF 디자인 트렌드 리포트 2026](https://design.co.kr/article/167842/), [당근 SEED 리브랜딩](https://design.co.kr/article/169523/)
+- 디자인 나침반: [팬톤 2027 아쿠아 스플래시](https://designcompass.org/2026/12/03/pantone-color-of-the-year-aqua-splash/), [당근 SEED 브랜드 아이덴티티](https://designcompass.org/2026/07/27/daangn-seed-design-system-rebranding/)
+- [레이디러너: 2027 디자인 트렌드 5가지](https://brunch.co.kr/@theladylearner/44)
+- 디지털인사이트: [미리 보는 2026 UI·UX 트렌드 9가지](https://ditoday.com/%EB%AF%B8%EB%A6%AC-%EB%B3%B4%EB%8A%94-2026%EB%85%84-ui%C2%B7ux-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%8A%B8%EB%A0%8C%EB%93%9C-9%EA%B0%80%EC%A7%80/) (본문 확인 못 함, 제목만), [인크로스 2027 디지털 마케팅 트렌드](https://ditoday.com/%EC%9D%B4%EC%A0%A0-%EC%9B%90%EB%B3%B8%EC%84%B1%EC%9D%B4-%EA%B2%BD%EC%9F%81%EB%A0%A5%EC%9D%B4%EB%8B%A4-%EC%9D%B8%ED%81%AC%EB%A1%9C%EC%8A%A4-2027-%EB%94%94%EC%A7%80/)
+- [골든플래닛 2026 리포트](https://www.goldenplanet.co.kr/board/blog?viewMode=view&idx=236), [파란컴퍼니 2026 디자인 트렌드](https://parancompany.co.kr/blog/design-trends-2026)
+- 해외: [Dezeen: Pantone 2027](https://www.dezeen.com/?p=2390397), [Fast Company: 5 trends](https://www.fastcompany.com/91570208/5-trends-in-design-right-now), [Lyssna 설문](https://www.lyssna.com/blog/ux-design-trends/), [Fuselab](https://fuselabcreative.com/ui-ux-design-trends-2026-modern-ui-trends-ux-trends-guide/), [Envato](https://elements.envato.com/learn/ux-ui-design-trends), [Kite](https://kite.new/blog/design-trends), [templatestudio](https://templatestudio.io/blog/ui-design-trends-2027)
