@@ -79,3 +79,7 @@ Other screens keep the gray page background (user asked about this page); pendin
 - User: "학기 추가 버튼은 플러스 아이콘이 들어가게 해줘. 그리고 계획한 학점과 현재 학점 이 잘 안들어와 위치와 폰트크기 수정"
 - Button component set gets a BOOLEAN property `icon` (default off) that shows a leading plus icon (18px, tinted per variant: white / primary / text-2). 학기 추가 turns it on in both planner frames.
 - Credits header rebuilt as two stats next to the button: caption label (12, text-3) above a 22 Bold number + "학점": "계획한 학점 12 학점" | divider | "졸업 기준 130 학점". Drag state: "15 학점 +3" (+3 in primary). Header kept at 44px so the tops stay at 104 (measured).
+
+## Round 10 (13:05) user feedback
+- User: "학점 정보위치가 너무 이상해"
+- Credit info moved out of the right-side header (next to the button) into the title row, right after "진로 플래너", following the same title + meta pattern as 강의 정보: "계획한 학점 12 / 130학점" (12 in 18 Bold primary, the rest 15 Medium text-2) + a 96px progress bar (9px = 12/130). Drag state: "15 +3 / 130학점", fill 11px. The button stands alone on the right. Header still 44px, tops still at 104.
