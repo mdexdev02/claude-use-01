@@ -224,4 +224,22 @@ Changes:
 - Not done (designer input needed): 온보딩 스텝 표시 "3 / N" — 파일에 2·3단계만 있어 전체 단계 수 불명. DS 버튼·필터 컴포넌트 통합 — DesignSystem 페이지 수정 금지 규칙.
 
 Stills: `cook/stills/r04/` | Side by side: `cook/compare/r04/`
-Scores: pending
+Scores (A opus / B sonnet, mean):
+
+| Shot | layout | type | color | comp | read |
+|---|---|---|---|---|---|
+| S01 | 73 | 70 | 73 | 67 | 66 |
+| S02 | 71 | 72 | 76 | 73 | 75 |
+| S03 | 77 | 75 | 73 | 73 | 76 |
+| S04 | 72 | 73 | 72 | 65 | 71 |
+| S05 | 70 | 73 | 76 | 72 | 76 |
+| S06 | 67 | 70 | 72 | 65 | 65 |
+| S07 | 72 | 74 | 73 | 68 | 73 |
+| S08 | 77 | 76 | 77 | 77 | 75 |
+| S09 | 72 | 72 | 76 | 67 | 72 |
+
+Delta vs r03: -5~+2 (flat within critic noise; S08/S09 untouched this round yet moved -2~-5, so noise ≈ ±5).
+Post-score fix: 읽지 않음 점 위치(라벨 상자가 넓어 행 중간에 떠 있던 것) → 시각 바로 왼쪽. S07 still refreshed.
+
+## Stop (18:13, cap 18:47)
+Two consecutive rounds flat within noise (r03→r04). Remaining critic asks need: DesignSystem component changes (버튼 높이·필터·칩 체계), product decisions (행 수/페이지 크기, 온보딩 총 단계, 로그아웃 중복 제거, 표 열 추가), or new content (로그인 가치 제안, 일러스트). Stopping and gating on the user.
