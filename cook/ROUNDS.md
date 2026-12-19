@@ -187,4 +187,22 @@ Changes:
 - 자체 오류 수정: 알림 연보라 바탕이 읽은 2건에도 들어간 것 되돌림
 
 Stills: `cook/stills/r03/` | Side by side: `cook/compare/r03/`
-Scores: pending
+Scores (A opus / B sonnet, mean):
+
+| Shot | layout | type | color | comp | read |
+|---|---|---|---|---|---|
+| S01 | 75 | 74 | 77 | 70 | 70 |
+| S02 | 71 | 74 | 75 | 73 | 76 |
+| S03 | 77 | 78 | 75 | 74 | 79 |
+| S04 | 75 | 75 | 74 | 68 | 74 |
+| S05 | 73 | 76 | 78 | 74 | 78 |
+| S06 | 73 | 74 | 76 | 72 | 70 |
+| S07 | 74 | 77 | 74 | 73 | 77 |
+| S08 | 82 | 81 | 82 | 79 | 79 |
+| S09 | 72 | 72 | 76 | 70 | 72 |
+
+Delta vs r02: +1~+6 (A up 2-10, B flat ±2). Plateau on polish-level fixes.
+Post-score tweaks (not re-scored): 온보딩·조직설정 프레임의 연회색(118~155) 본문/표 머리글/각주 → 88 (123곳; 조직설정 프레임은 이름에 '유형'이 들어가 함께 적용됨 — 대비 상향이라 유지), 작업목록 "25건"→"24건"(진행보드 총 24와 일치, 5페이지 유지).
+
+## Stop check (17:40, 1.1h left)
+Bar 99.9 not met (best cell 82). Both critics' remaining top gaps are now structural, not polish: KPI 카드 구조, 표 열 폭·최대 너비 체계, 버튼/필터/칩 컴포넌트 체계 통합, 온보딩 스텝 표시·일러스트, 모달 2단 균형, 행 수(5→15~20). These change the designer's layout/IA and the DesignSystem — outside "원본 유지 + 수정본에서 통일·가독성 수정" scope without the user's say. Decision: stop the loop here and gate on user approval of the stills (Cook rule: no final deliverable before approval). Structural items handed to the user as an optional next round.
