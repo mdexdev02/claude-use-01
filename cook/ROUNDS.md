@@ -113,3 +113,15 @@ Other screens keep the gray page background (user asked about this page); pendin
   - Removed redundancy: 맨 위로 button, AI composer "한성대학교 자료 기반" chip (subtitle and footer already say it), "미래관을 지도에 표시했어요", settings "마이페이지 >" and mypage "설정 >" header buttons (sidebar has both), academic "1 / 3" (stepper shows it), 13 row chevrons in course/facility lists (row click opens the right panel).
   - Facility header links borderless; course active filters outlined (blue text, no fill); mypage track rows flat with one hairline divider; academic track values text-1; settings column 720px so toggles sit next to their labels.
 - Not changed (UX or content from v2): schedule/lecture data on home, onboarding 이전 button, settings captions, planner drop targets, login split layout.
+Critic r13 (fresh agent, a = looks hand-designed / b = polish): home 6/7, planner 5.5/6, drag 5.5/5.5, course 7/7.5, AI 6.5/6.5, facility 6/6.5, mypage 5/5.5, settings 6/7, login 5/7, academic 6/7. Up from r12 (a: 4–7).
+Critic claims checked and rejected: AI send button is already bottom-right (misread); Kakao map tiles are the original asset (kept).
+
+## Round 14 (14:05) critic fixes
+- One page grid on every screen (measured in Figma): main padding 40 / 48 / 48, header 44px with centered content, so titles sit at the same y as the sidebar logo (center 62) and content runs 296 → 1392 everywhere. Planner was 288 → 1408, facility title was 16px higher.
+- Secondary button (component, so every instance): light-blue pill → white with 1px color/line border and text-1 label (검색, 상담 신청하기, 이용 안내, 이전, A분반 수업계획서 보기). One blue filled button per view.
+- color/text-3 #8A93A6 → #6B7385 (contrast on white about 3.2:1 → 4.8:1, computed from WCAG luminance) so captions, axis labels and statuses pass AA.
+- Course: table row A highlight → color/bg so only the selected course in the list is blue.
+- Academic: hairline between each label/value row (46px rows).
+- Mypage: profile card and right column now end at the same y (372px each).
+- Drag: header shows "15 / 130학점"; the +3 stays only in the column header.
+- Not changed: planner drop targets (UX from the original), facility map, login split layout.
