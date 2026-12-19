@@ -152,5 +152,39 @@ Changes:
 - 온보딩 CTA: 화살표를 라벨 뒤로, 건너뛰기 대비 상향
 
 Stills: `cook/stills/r02/` | Side by side: `cook/compare/r02/`
-Scores: pending (2 critics running)
+Scores (A opus / B sonnet, mean):
+
+| Shot | layout | type | color | comp | read |
+|---|---|---|---|---|---|
+| S01 | 71 | 71 | 73 | 65 | 65 |
+| S02 | 71 | 74 | 75 | 72 | 73 |
+| S03 | 75 | 76 | 75 | 71 | 76 |
+| S04 | 71 | 74 | 75 | 66 | 71 |
+| S05 | 71 | 76 | 76 | 71 | 76 |
+| S06 | 69 | 72 | 73 | 67 | 66 |
+| S07 | 71 | 75 | 72 | 69 | 72 |
+| S08 | 77 | 79 | 79 | 78 | 76 |
+| S09 | 70 | 74 | 74 | 67 | 71 |
+
+Calibration note: critic B moved +0~+6 vs r01 on most shots; critic A (fresh opus) scored 12-20 lower than r01's opus on the same-or-better screens (S08 was untouched and dropped 86→68). That gap is critic variance, not regression. Real new findings taken into r03: weekday 10.21=수 (fixed), hour labels centered between lines (ambiguous axis), table rows not time-sorted, notification 12h vs 24h format, login copy 카카오-only with Apple button, KPI '진행중' vs tab '작업중'.
 Known/deferred: 작업목록 배너 "대기함이 비었어요"(빈 상태 디자인으로 보고 유지), 문서 아이콘(사용자 보류).
+
+---
+
+## Round 03
+
+Time: 17:33 to 17:38 | Focus: 두 비평가 r02 실측 지적 중 사실 확인된 것
+
+Changes:
+- 날짜 통일: 2026.10.21은 수요일 → "(토)"를 "(수)"로 19곳, 진행보드 "2026년 12월 18일 (오늘)"을 "2026년 10월 21일 (오늘)"로 5곳 (한 화면 세트 = 같은 '오늘')
+- 타임테이블 시간축: 라벨을 칸 가운데에서 시각선 왼쪽 정렬로(09:00 글자 = 09:00 선) 67개
+- 진행보드·작업목록 시간 열을 오름차순으로 정렬(45)
+- 알림함: 24시간제로 통일(15:15 등, 24곳), '어제' 항목 날짜 10.01→10.20, 시각을 서로 다르게, 읽지 않은 2건만 연보라 바탕 + 메시지 굵게
+- KPI "진행중"→"작업중"(탭·칩과 같은 용어, 5)
+- 새 작업 등록 모달: 채워진 삼각형 캐럿 33개 → 다른 화면과 같은 선형 꺾쇠, 헤더 오른쪽 닫기(X) 4개
+- 타임테이블 배정됨 칩 파랑(다른 화면과 같은 색) 7, 작업목록 배너 "대기함이 비었어요"→"대기 5건 · 거절 1건"(같은 화면에 거절 행이 있어 모순 제거)
+- 로그인: "카카오 계정으로"→"소셜 계정으로"(Apple 버튼 공존), 안내 박스 본문 회색 118→88로 대비 상향
+- 자체 오류 수정: 알림 연보라 바탕이 읽은 2건에도 들어간 것 되돌림
+
+Stills: `cook/stills/r03/` | Side by side: `cook/compare/r03/`
+Scores: pending
