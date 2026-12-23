@@ -165,3 +165,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Rejected: Kakao map tile labels and POIs (original asset); raising every 12px caption (text-3 #6B7385 is 4.76:1 on white, computed, passes AA); 4px taller rule on the highlighted schedule item (all three rules are 3×40 in Figma, measured); right column empty under settings AI card (two equal cards on top read better than a stretched one).
 - Notes frame 269:958 updated (data consistency line, new "가독성 정리 (r3–r4)" item).
 - Critic: not re-run after round 4.
+
+## v4 Round 5 (2026-12-23) user request: career roadmap screen
+- User: "진로 로드맵은 개정 디자인에 없어?" → "만들어". v3/v4 had the sidebar item but no screen (v2 only, 3766px wide map).
+- New frame 303:957 "14-1 진로 로드맵 · v4", built from the v4 planner frame so the sidebar, header grid and spacing match; sidebar active item moved to 진로 로드맵.
+- Fits 1440×900: track tabs (same pattern as mypage tabs), header "이수한 학점 24 / 39학점", 4 year columns × 2 semester cards (232px each, 36px course rows).
+- States, one each: past semesters "이수" (grey course names), current 2학년 2학기 "수강 중" (primary border, same courses as home), "계획" chip only on courses already in the planner (마케팅조사론, 경영과학, 소비자행동론, 경영전략), "전필" tag for required courses. No legend or explanatory text.
+- Data check: completed track courses 8 × 3학점 = 24 (matches mypage 24 / 39학점).
+- Critic: not run.
