@@ -12,4 +12,4 @@ r3: 14 플래너 232:1177 · 14 드래그 232:1520 · 17 시설 230:829 · 19 �
 component board 265:910 · v4/Sidebar 265:3592 · sets renamed v4/NavItem, v4/Button, v4/Chip (cloned) · icons still instances of v3 icons
 new variables (collection 한성잇 v3): color/aqua 266:948 (#0E9384), color/aqua-soft 266:949 (#E2F5F2) · text style v4/Display S:010b8fd6.. (ExtraBold 32/40, -3%)
 screens: 13 홈 265:962 · 16 강의 265:1685 · 18-1 AI 265:1869 · 17 시설 265:1913 · 19 마이 265:2074 · 20 설정 265:2142 (1068 tall) · 14 플래너 265:2181 · 14 드래그 265:2337 · 01 로그인 265:2499 · 05 학적 265:2525 · 변경 노트 269:958
-- v4 진로 로드맵 (new, 2026-12-23): 303:957 "14-1 진로 로드맵 · v4" at 1540,2000
+- v4 진로 로드맵 (2026-12-23, planner format): 305:1036 "14-1 진로 로드맵 · v4" at 1540,2000 (replaces 303:957)

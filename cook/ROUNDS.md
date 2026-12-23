@@ -173,3 +173,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - States, one each: past semesters "이수" (grey course names), current 2학년 2학기 "수강 중" (primary border, same courses as home), "계획" chip only on courses already in the planner (마케팅조사론, 경영과학, 소비자행동론, 경영전략), "전필" tag for required courses. No legend or explanatory text.
 - Data check: completed track courses 8 × 3학점 = 24 (matches mypage 24 / 39학점).
 - Critic: not run.
+
+## v4 Round 6 (2026-12-23) user feedback: same format as the planner
+- User: "플래너랑 로드맵이랑 형식을 똑같이 가져가려해 플래너 틀에 맞게 만들어봐"
+- Frame 303:957 (year grid) removed; rebuilt as 305:1036 from the planner frame and its own column/group/item nodes (cloned, not redrawn): semester column 186px, head "학기 + 학점", groups 수강 과목 / 비교과 / 자격증 with counts, item cards with name + "구분 · 학점" or issuer.
+- Roadmap-only differences, kept to one each: no grip icon and no drop targets (read-only); "이수" / "수강 중" next to the semester name; 2학년 2학기 column has a primary border; "계획" chip on items already in the planner (3학년 1학기 마케팅조사론·경영과학·취업 역량 특강·컴퓨터활용능력 1급, 3학년 2학기 소비자행동론·선배 멘토링, 4학년 1학기 경영전략); 전공필수 shows in the item's sub line instead of a separate tag.
+- 8 semesters × 186px + 7 × 12px = 1,572px > 1,096px content width, so the board scrolls sideways (5 columns plus part of the 6th visible) with a semester jump row under it; the planner's "학기 추가" button slot holds the track switch.
+- Long names broken at word boundaries (Korean otherwise breaks mid-word in a 142px text box).
+- Critic: not run.
