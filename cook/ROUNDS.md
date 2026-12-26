@@ -340,3 +340,8 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner had changed three values in the major table to the portal notation, 24 / (39). The rest of that table follows. The general education tables keep 2 / 2.
 - New logout icon in the Icon set (42). It replaces the owner's temporary icon at the top right of 17 교내 시설 and the loose copy of 14-5A. Both open the logout popup: clicked in the player, pass.
 - Critic: not run.
+
+## v4 Round 23 (2026-12-26) one notation for credits
+- The owner chose "24 / 39학점, 8 / 10강". Every credit on 14-5D is now done / required with the unit and no brackets, including the three values the owner had put in brackets.
+- Credit cells widened to 72 so the unit fits. Measured: every text is narrower than its cell; no bracketed count is left on the v4 page.
+- Critic: not run.
