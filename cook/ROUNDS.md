@@ -265,3 +265,14 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - 10 chips on the last-week screen used the static "Pretendard" font, changed to "Pretendard Variable" to be able to set the line height.
 - Left as is: archive sections, the owner's loose samples on the page.
 - Check: scan of every text on the v4 screens at 110%, 0 cut off, 0 overlapping.
+
+## v4 Round 15 (2026-12-26) selection colour of chips
+- User: asked whether sub-choices should be tinted primary or black ("너무 남발하는것 같아서"), saw other services, then approved the rule: place = pale blue, one-line filter = black fill, form choice = black outline, main button = solid primary.
+- Filter Chip set reworked: 쓰임 필터/입력 x 상태 기본/선택, plus an optional count. The solid blue variant is gone; the 30 chips that used it on v4 now use the outline.
+- Moved to black fill: 25 TO-DO filter chips (now component instances), 17 roadmap term rows, tabs in 5 popups, facility search chips, credit history filter on 14-5A/B/C (its box removed).
+- Prototype fix: in the to-do forms the 과제 chip stayed selected when another category was pressed. 212 category chips in 53 rows now follow the category variable.
+- Found by clicking, then fixed: hidden forms in the registration popup were wider than the popup, so input text was cut on the left. Facility search had no selected look on 전체.
+- Clicked in the real player: TO-DO filter 과제, popup category 비교과, page category 수업 and 직접 추가, facility search opening state. Other chips checked by script and by image only.
+- Left as is: the owner's chips on 13-T-W-1 (#000000, ours is #172033), their loose modal 528:25208 apart from its form chips.
+- Still open: 부족한 요건 on 14-5A/B/C has no click action; the preview card on 13-T-A keeps showing 과제 when the category changes; home has two solid blue buttons (할 일 추가, 상담 신청하기).
+- Critic: not run.
