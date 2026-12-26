@@ -304,3 +304,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner had changed the 13-L title (20) and tabs (underline) by hand; kept, and mirrored on 13-L-1. Their tab count 4/6 did not match the eight assignments listed, so it is 4/8.
 - Bug found by clicking: an opened card carried its state and colour to the same course on the other tab. Fixed with separate layer names, clicked again: pass.
 - Critic: not run.
+
+## v4 Round 19 (2026-12-26) second study of the 헤루 page, then learning progress as a table
+- User: study the web design on the 헤루 page again, properly, and put it at the top of the references for future work.
+- Opened all 25 screens and popups at 60 to 100% size. New section 8-9 in docs/design-system.md (share of white, grey, black and colour per screen, how parts look, why it looks the way it does) and a new section 0 with the order of references: 헤루 for structure, the dashboards for mood.
+- Then the user sent a learning analytics screenshot: "이 레이아웃 참고해서 다시 만들어줘". Only the layout was used: summary with one bar, filter band, table.
+- New components Course Row (569:1576, 진행 없음/절반/전부 × 접힘/펼침) and Progress Summary (569:1611). 13-L and 13-L-1 use them; Course Card stays in the library, unused.
+- Filter chips 전체/남음/완료 work through the variable collection "13-L · 학습 진도 필터". The choice is kept when changing tabs.
+- The owner's title and tab row were left as they were.
+- Clicked in the real player: 남음 and 완료 on lectures, back to 전체, opening and closing rows, both tab directions, filter kept across tabs: pass. The other chips on the assignment screen were not clicked one by one.
+- Critic: not run.
