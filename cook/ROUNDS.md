@@ -385,3 +385,25 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Checked in the player: slot opens the panel, card click opens the semester popup, real drag to the drag state, drop to 14-E, year chips 1 and 2 to 3, scroll to 3학년 inside the board. Pass. Measured on 19 screens: no text wider than its box, no text without a style.
 - Known: the selected year chip does not follow when the board scrolls; the 비교과 and 자격증 tabs of the panel have no screen; S14.1 to S14.3 still show the old form.
 - Critic: not run.
+
+## v4 Round 30 (2026-12-26) panel tabs and the S14 state sheets
+- With the owner's yes: new screens 14-A1 (extracurricular tab) and 14-A2 (certificate tab). The course panel now lists 12 courses, so every former recommendation is visible again.
+- 268 links written: tabs between the three screens, empty slots to the matching tab, planned cards to the semester popup, list cards to the add popup.
+- S14.1, S14.2 and S14.3 now use clones of the real board columns, panels, dragged card and Toast instead of old hand-made boxes. The sample course is 브랜드관리 into 4학년 2학기, the same as in 14-D and 14-E.
+- Period summary on S14.3 corrected from the board (six of ten cells had wrong counts).
+- Dropped: the old variable-driven drag simulation on S14.2, because 14-A to 14-E already play it, and the per-group add buttons, which the board no longer has. Their popups now open from the group names on S14.1.
+- Player checks: tabs in both directions and the year chip pass. Scan of the three sheets: no text wider than its box, no text without a style, no dead link. S14.x links were not clicked in the player.
+- Known: S14.1 shows fold arrows, the board itself has none.
+- Critic: not run on these sheets.
+
+## v4 Round 31 (2026-12-26) home with the top menu: order, emphasis, line charts
+- The owner asked for a review of hierarchy, necessity, emphasis and style, and for charts in the feel of a reference photo (thin line, large light number, one bright stretch between two dots, dashed target line). Only the owner's copy with the top menu was changed.
+- Order is now by urgency: today, this week, accumulated numbers, advising. Before, credits sat above today's schedule.
+- Removed: status words repeated beside the schedule, the footer line under it, the week number in every lecture row, the sentence repeating the chart, blue dots on every weekday, the solid blue button at the bottom, about 250 blue heat map cells.
+- Bars and heat map became thin lines. Weekly and yearly lines share the same daily sums. Friday was 4h10 on the card and 3h45 in the popup: the popup's value is used, its rows add up to 18h30.
+- The bell opened nothing useful (navigation without a target): it now opens the notification popup.
+- Critic (one fresh reader, before / after, first version): hierarchy 5 / 7, readability 7 / 7, necessity 5 / 6, emphasis 5 / 6.5, not dated 5 / 6.5, charts 5 / 5.5. Fixed after it: one week that differed between the charts, a second highlighted stretch that was not the highest, unlabelled average, cramped labels, next class too quiet. Not scored again.
+- Seen, not changed: study time of today (3h15) is long for 10:20 in the morning; the student is 김한성 here and 한성인 elsewhere, and the professor is also 김한성; this copy has no add button for to-dos.
+- The link to learning progress did not move at the first click test: an inner link to the portal covered it. Removed, clicked again, moves now.
+- Seen, not changed: assignments are 4 / 6 here and 4/8개 on 13-L.
+- Player checks, pass: bell, weekly study popup, next class popup, link to learning progress.
