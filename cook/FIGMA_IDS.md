@@ -20,3 +20,10 @@ screens: 13 홈 265:962 · 16 강의 265:1685 · 18-1 AI 265:1869 · 17 시설 2
 - 보관 355:9604: pre-merge planner 265:2181, 265:2337 and roadmap 305:1036
 - 14 (planner + roadmap merged): 14 354:3115 · 14-1 354:3874 · 14-A 항목 추가 355:3926 · 14-D 드래그 355:4239 · 14-2 355:4565 · 14-3 355:4876 · 14-3A 355:5203 · 14-3B 355:5524 · 14-4 355:5845 · 14-5A/B/C 351:4205/4469/4726 · 14-1F 354:4592 · 14-1M-1..6 355:6177/6472/6780/7139/7454, 354:5212
 - text styles renamed to role/size (Display/Large … Number/Medium, 15 in total; v3 page shares them) · new variables: space/2 359:7322, radius/4 359:7323, radius/full 359:7324
+
+## Design system page (2026-12-26): 382:7151
+- 파운데이션 416:29536: 타이포그래피 387:62 · 컬러 387:189 · 레이아웃 가이드 388:62
+- 컴포넌트 416:29543: 액션 버튼 391:497 · 아이콘 389:7279 · 모달 416:29059 · 내비게이션 416:28741 · 입력 416:28911 · 기타 416:28995
+- sets: Icon 411:16247 · Icon / 학교 바로가기 411:16331 · Button 391:448 · Modal 391:875 · Nav Item 265:933 · Tab 413:148 · Segment 413:153 · Segmented Control 413:10174 · Text Link 413:194 · Text Field 413:209 · Search Field 413:224 · Select 413:237 · Option 413:244 · Checkbox 413:250 · Toggle 413:255 · Filter Chip 413:268 · Tag 413:293 · Toast 413:302 · Item Card 354:3114 · To-do Item 416:28994
+- colour steps collection 한성잇 색상 단계 408:144 · primary-hover 391:62 · primary-pressed 391:63 · space/48 220:87
+- 364:7025 is now an archive section (old guide DS-1..4); Sidebar master 265:3592 is still inside it

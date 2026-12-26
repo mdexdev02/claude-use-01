@@ -201,3 +201,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Check: rescan found 0 old names outside 14-1M-6, and 76 of 76 "course (room)" labels match the timetable.
 - Still different: 데이터통계분석과 비즈니스 is on the roadmap but not on the timetable (5 of 6 current courses are); home's to-do card and the TO-DO screens list different non-course items for 12.14; mypage 교양 필수 18 / 18 vs 교양필수 11 / 13 on the graduation screens; home's longest study day is 4시간 10분 but the P13-7 table says 225분; S14.2 and S14.3 show only some of a term's courses.
 - Critic: not run. Click links not tested by hand.
+
+## v4 Round 9 (2026-12-26) design system page, responsive auto-layout, prototype
+- User: design system page with Foundation and Component sections, everything auto-layout and componentised, 4px spacing, 24px icons, icon kind changeable from the panel, pill segmented control back on the roadmap panel, clickable prototype.
+- Decisions: "시네마틱" read as 시맨틱 (semantic colours). Component section has six cards (the three asked for plus navigation, input, misc). Sidebar master stays on the v4 page because prototype links only reach frames on the same page. Track and semester selectors became the same pill; My page keeps underline tabs.
+- Done: components on page 382:7151; v4 page has 10,380 auto-layout frames and 3,848 instances; gaps and radii 0 off-grid; 458 paddings rounded; home to-do set converted (64 rows, 64 interactions kept); roadmap board now fills, so the side panel stays visible at 1280.
+- Prototype: 1,039 navigate, 894 overlay, 369 URL actions, 0 broken targets, 4 starting points, 210 of 213 frames reachable (unreached: colour legend, 05-1, 구조도).
+- Not linked, no screen exists: home bell, 학기 추가, 학점 상세 접기, step-10 alarm choice. Popups have no dimmed background or outside-click close (read-only in the API).
+- Unslop audit (signs list, 9,053 visible texts): 0 emoji, 0 exclamation marks, 0 hype copy, gradients only under the opening pictures. Removed 13 decorative 01-08 badges on 15-2 and 15-3. Left as suggestions: greeting headline on 18, slightly negative tracking (-1%) on small text.
+- Width test on temporary copies: 37 main screens at 1280, a few at 1920. Tablet and mobile not designed.
+- Critic: not run. Prototype links checked by script, not clicked by hand.
