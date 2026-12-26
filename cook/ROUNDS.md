@@ -429,3 +429,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks: opening another course, closing the blue one, opening a finished course on the assignment tab.
 - Seen, not changed: the filter chips and tab counts still differ between the two screens.
 - Critic: not run.
+
+## v4 Round 35 (2026-12-26) course cards on one surface, a new home layout
+- The owner rejected Round 34: no unity, information not visible. Cause: three card surfaces in one list, the same week number leading every row, one fact told three times (count, bar, tag).
+- Course Row now has one white surface. Course name first, week column hidden, dates and results aligned with the columns, thin strip and text weight carry the state, no tags.
+- Both progress screens share filters, tab counts and head. This replaced the owner's small tab count on 13-L with the home version.
+- The owner also found the home layout dull. A separate proposal was added beside it: next class and a day line large, to-do beside it, other rows 736 + 360. The owner's home is unchanged.
+- Player checks pass: next class popup, link to learning progress, opening a second course on the assignment tab.
+- Critic: not run.
