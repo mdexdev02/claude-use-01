@@ -220,3 +220,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Not changed: two dropdown menus on 14-1M-2 and 14-1M-3 (menus, not modals); list rows inside some of the 54 popups are not components.
 - User: study the web designs on the 헤루 page and add to the design notes. Result in docs/design-system.md section 8. All frames there are 1440 wide, so the breakpoint table is a proposal, not a reading.
 - Critic: not run. Links checked by script, not clicked by hand.
+
+## v4 Round 11 (2026-12-26) user feedback: modal buttons too large, restyle to the references
+- User: "이거 레퍼런스 모달 스타일 다 학습하고 이런 레이아웃으로 디자인 수정해줘. 지금 모달은 버튼이 너무 크고 어색해." (3 images)
+- Taken from the references, layout only: header, body and footer split by full-width hairlines, small title, buttons as wide as their label, cancel far left and action far right, compact inputs and rows, no lines in a plain confirm. Colours, texts and brand not taken; primary stays blue.
+- Modal set: 확인 480 to 400, 정보 and 입력 544 to 480, title 20 to 16, buttons 48 filling the width to 40 hugging the label, padding 32 to 20.
+- Popups: inputs, tabs and semester cells to 40, option rows to 44. Choice lists where every row was pale blue now mark only the selected row. P16-11 and P16-12 use the real button area instead of a drawn one.
+- Two buttons that had no link got one: P14-14 직접 추가 opens P14-2, P16-10 전체 강의 보기 closes the popup.
+- Check by script on 131 Modal instances: 139 of 139 footer buttons 40 high, 0 wrapped labels, 0 icons in the wrong colour, 0 off-grid paddings, 0 overlaps, 0 footer buttons without a click action. All popup sections viewed as images.
+- Decision: on P16-7 the first row (가나다순) is shown as selected; before, both rows looked selected.
+- Critic: not run. Links not clicked by hand.
