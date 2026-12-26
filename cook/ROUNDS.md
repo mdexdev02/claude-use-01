@@ -492,3 +492,17 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Not checked: screens after the last height fix on the track list were seen as a render only. Not every link was clicked.
 - Seen, not changed: the requirement panel still has a grey search field and two sample chips (Ethereum, Arbitrum) the owner placed. 14-5A is being reworked by the owner and still has the old menu.
 - Critic: not run.
+
+## v4 Round 41 (2026-12-26) one look for both roadmaps, add panel, to-do screens unified
+- To-do: the owner named which part to take from which screen. All views now share one item row, one day tab strip and one chip row.
+- Career roadmap: the credit status card moved to the top. Other tracks are a text link to a list screen, no longer a filter window. The requirement panel became an add panel: search, pick kinds, chips, then drag a card into a semester. Built for both tracks.
+- Graduation roadmap: same three top rows as the career roadmap.
+- The owner then picked the bordered board of 14-1-2 as the design and asked for a grey chip on elective courses. Applied to every career and graduation roadmap: grey head band, no blue dot, solid grey connector, blue chip for required courses, grey chip for the rest. Chip colours are the owner's own.
+- Graduation cards and tables use the same box. The fold button of the credit table is now a chevron in the head. A grey chip vanished on the grey head, so the met state is white there.
+- Owner's own versions of 14-1 (dot grid) and 14-5A are kept as copies outside the sections.
+- Fixed on the way: hidden day lists were 22px narrower, which pushed titles off the left line when opened.
+- Player checks, pass: day tabs, category chip, checking an item, previous and next week, month view, add and cancel; add panel search, chips, drag and drop on both tracks; other track list and back; four graduation tabs; fold and unfold on 14-5B; semester chip and sideways scroll on 14-1 and 14-1-2.
+- Link audit on the roadmap, graduation and to-do screens: 1,479 links, none without a destination.
+- Known gap: an item checked in place turns grey but does not get the strike-through in the player. Items that were already finished do show it.
+- Not checked: the fold arrows on graduation requirement cards have no action. Not every link was clicked.
+- Critic: not run.
