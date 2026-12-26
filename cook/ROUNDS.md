@@ -361,3 +361,10 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner prefers "11학점 필요" to "11학점 남음". All 18 texts on the v4 page changed (14-5A and its copy, 14-5B, 14-5C, 14-5D, S14.1, P14-7, P14-8, 19). Searched after: 0 left.
 - The owner keeps "미완료" for 교양. 총학점 was "진행 중" with a pale blue bar although it is unmet as well: now "미완료" with the same grey bar and text, on both 14-5A frames.
 - Critic: not run.
+
+## v4 Round 27 (2026-12-26) credit unit on the remaining screens
+- With the owner's yes for S14.1, and because they show the same numbers, also on 14-3, 14-3A, 14-3B and the popups P14-7, P14-8, P14-9: 27 credit counts got the unit ("24 / 39학점"), one stray space removed ("68 / 130학점").
+- Left as they are: XP (40/100), page numbers of notices (2 / 3), assignment counts.
+- Measured on those seven frames: no credit text wraps or passes its box.
+- Seen, not changed: the same requirement is called 전공지정, 전공필수, 전공지정 필수 and 전공지정(필수) on different screens.
+- Critic: not run.
