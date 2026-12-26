@@ -517,3 +517,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: open the first lecture card, switch to the assignment tab, open and close 마케팅관리, open 재무관리 and scroll.
 - Not clicked: 제출하기 and 강의 듣기 (they leave for the school site), the finished rows.
 - Critic: not run.
+
+## v4 Round 43 (2026-12-26) learning progress: no fold, one row per item
+
+- Owner on the named arrow of Round 42: "도대체 이게 뭐야. 이거 내리면 뭐가잇음". Naming the arrow did not help.
+- The fold hid one or two items per course, among them an unfinished assignment (마케팅관리 과제 4). The fold is gone. Every lecture and assignment is its own row, sorted by deadline, so "4개" at the top matches four rows.
+- New component Study Task Row (급함, 남음, 완료). Progress Row is kept as an earlier shape.
+- Corrected: 경영통계 said 2일 남음 for 12.18 while another item on the same date said 4일. Both say 4일 now.
+- Player checks, pass: switching both tabs, scrolling both screens to the end.
+- Not clicked: 제출하기 and 강의 듣기 (they open the school site).
+- Critic: not run.
