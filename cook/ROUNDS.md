@@ -551,3 +551,26 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Not clicked: 늦게 듣기 (opens the school site), item selection on the add-item screens. The school site refused an automated look, so the two curriculum addresses were not confirmed by reading the pages.
 - Open: the add-item example drops 진로 탐색 워크숍 into 1학년 2학기, which now reads as a past semester.
 - Critic: not run.
+
+## v4 Round 46 (2026-12-26) add-item example in a coming semester, one name for 전공지정, blue selected chips
+
+- Owner said yes to three questions: move the example, 숨김 means hidden by the student (already built that way), one name for the required major.
+- The add-item example now drops into 3학년 1학기 on both tracks. The board on all eight add-item screens opens at the current and next semester; past semesters are reached by scrolling left.
+- 전필 is now 전지 on the roadmaps. The tag 전공필수 on home and learning progress is 전공지정. The archived roadmap copy keeps its old wording. 트랙필수 on the 모바일소프트웨어 screen is the school page's own word and stays.
+- Owner sent the grey chips 비교과 and 자격증 and a pale blue chip: use the second colour for the selected ones. The component Selected Chip now has the same fill and text colours as the other selected chips. All 24 instances follow, 8 of them hidden.
+- Fixed on the way: the ruler jumped to the top of the board, and the dragged card sat 975 px outside the board after the shift.
+- Critic: not run.
+- Player checks, pass: 항목 추가 opens at the current semester, drag to the slot and drop on both tracks, search opens and closes, the panel closes.
+- Not clicked: item selection on the shifted boards, the semester chips under them.
+
+## v4 Round 47 (2026-12-26) late submission is a state of handed-in work
+
+- Owner: remove the check in front of 제출; "늦게 제출" stood on an assignment that was not handed in, which is wrong; the chip lacks urgency.
+- The words sat on a button of the overdue row and read as a state. The button is 제출하기 now. New row state 늦게 제출 in Study Task Row: handed in after the deadline, white text on solid red. Sample: 조직행동론 토론 보고서. Handed in stays at 4 and the week total at 4 of 8.
+- Same reason on the lecture screen: 늦게 듣기 on an unheard lecture is 강의 듣기 now.
+- The check icon is gone from finished lectures too, since they use the same row. The home card keeps its own check.
+- White on this red measures about 3.9 to 1, a little under the 4.5 target for small text.
+- Critic: not run.
+- Owner on the home consultation card: show the hour too. A time now sits under each date, level with the title. 15:00, 14:00 and 11:00 are sample values; no other screen carried a time for them. Two older home copies outside the sections were left alone.
+- Player checks, pass: scroll the assignment screen, switch from lectures to assignments.
+- Not clicked: 제출하기 on the overdue row, the home card (no link changed).
