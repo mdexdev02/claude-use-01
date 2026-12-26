@@ -368,3 +368,10 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Measured on those seven frames: no credit text wraps or passes its box.
 - Seen, not changed: the same requirement is called 전공지정, 전공필수, 전공지정 필수 and 전공지정(필수) on different screens.
 - Critic: not run.
+
+## v4 Round 28 (2026-12-26) one name for the designated major requirement
+- With the owner's yes: 전공필수, 전공지정 필수 and 전공지정(필수) are now all 전공지정, the name on the school portal. 140 texts including hidden ones inside instances, layer names too. Searched after: 0 left.
+- One sentence needed a new particle (15-3, "전공지정과 교양필수 수업은 제외돼요"). It sums up a school notice: the wording of the original notice was not checked.
+- "N과목 남음" became "N과목 필요", following the owner's rule from Round 26.
+- Checked by eye: 14-1, 14-5B, 15-3, 16, P14-7. No changed text wraps.
+- Critic: not run.
