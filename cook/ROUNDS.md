@@ -351,3 +351,8 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Now plain text at the right: "20 / 31학점" grey, "11학점 남음" SemiBold. Same for 전공. "남음" is the word the other screens already use.
 - 14-5A still has the red "필요" tags: the owner is reworking that screen, left alone.
 - Critic: not run.
+
+## v4 Round 25 (2026-12-26) remaining credits on 14-5A
+- With the owner's yes: the red tags "62학점 필요" and "11학점 필요" on 14-5A and its loose copy are now text, "62학점 남음" and "11학점 남음" (14 SemiBold).
+- The line under 교양 lost its second "11학점 남음". Nothing else on the owner's screen was changed. No "학점 필요" is left on the v4 page (searched).
+- Critic: not run.
