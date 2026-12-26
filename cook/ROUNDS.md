@@ -447,3 +447,16 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Seen, not changed: two courses are counted in both tracks, the specification allows one; the semester popup lets a student pick any semester without a reason; the state guides show no credit row.
 - Player checks: drop, undo, opening and closing the requirement panel from the credit row.
 - Critic: not run.
+
+## v4 Round 37 (2026-12-26) roadmap header: controls next to what they change
+- The owner: the selector at the top right looks awkward, think about hierarchy and layout. /cook /unslop.
+- Audit: a 50 high outlined pill and a 48 high solid button outweighed the 16 title and the key number; own tracks and the browser for other tracks shared one control; the selector was far from both the board and the credits it changes; two rows of pale blue pills competed.
+- Now: title and one 40 high button, then the total, then one control row on the board. The switch holds only the two own tracks, each with its earned credits. Other tracks is a plain text button. Year links lost the pale blue fill. 21 screens.
+- New parts: Track Switch, Track Segment, Other Track Button, a jump style in Filter Chip. Credit Summary lost its track part.
+- The names dropped the words 제1트랙 and 제2트랙. The order still shows it.
+- 14-3A showed the credits of the first track while the second was selected: now correct.
+- While other tracks are being browsed the board still shows the own track, so the own track stays selected. Pressing the button again closes the panel.
+- Critic (one fresh reader, before / after, first version): hierarchy 5.5 / 7, grouping 4.5 / 7.5, spacing 6 / 6.5, calm 6 / 6.5, clarity 5.5 / 6. Below the bar of 9. Fixed after it: missing word 이수, year links jumping when a panel opens, two blue items in one row, the requirement link far from its figures. Not scored again.
+- Known, from the critic: the credit row counts both tracks (in progress 18), the board shows one (12), and nothing on the screen says so.
+- Player checks, pass: both tracks, other tracks open and close, first year, requirement panel, add button. The fourth year link only scrolls and showed no visible move, because the board already fits. The remaining links were read from the file, not clicked.
+- Seen, not changed: the requirement panel on 14-2 has a grey search field and two sample chips (Ethereum, Arbitrum) that this work did not add.
