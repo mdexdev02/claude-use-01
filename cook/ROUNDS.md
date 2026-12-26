@@ -284,3 +284,14 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Checked: scan of v4 found no selected chip component in black and no overflow; the two roadmap exports differ from the Round 14 exports by 0 pixels; clicked 수업 and 비교과 in the popup and 과제 in the TO-DO filter in the real player.
 - Left as is: the owner's own black chips on the home section, and the frames they were adding during this round.
 - Critic: not run.
+
+## v4 Round 17 (2026-12-26) learning progress: tabs, then a new preferred style
+- User: showing online lectures and assignments together is confusing; remove the status bar at the top, put a tab bar above and only the matching items below.
+- 13-L is now online lectures only and the new 13-L-1 (549:13653) is assignments only. The summary card with two bars and the heading 과목별 진도 are gone. Courses with something left come first.
+- Then the user sent four dashboard screenshots: "난 이런 디자인스타일을 무척 선호해", asked to learn them, update the md file, use the style first from now on, and apply it to the page just made.
+- Learned rules are in docs/design-system.md section 9. Added variable radius/24 and text style Number/Display (28 Light).
+- Applied to both screens: grey cards without outline, white rows, thin numbers, tick rulers, one blue gradient card for the nearest deadline, pill tabs.
+- Fixed on the way: secondary text on the grey card was 4.4:1, now text-2.
+- Checked: both tabs clicked in the real player, no text overflow, counts add up to 8/10 and 4/8.
+- Left as is: on home the 전체 보기 link in the progress card has an inner link to the school portal, so it may not reach 13-L; the home tab for assignments does not change the list.
+- Critic: not run.
