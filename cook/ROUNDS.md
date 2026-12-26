@@ -324,3 +324,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Checked: every row text equals its property, filled cells equal the counts, all three filters, opening and closing and the tab links in the real player: pass.
 - Left as is: the owner made the 전체 chip on 13-L black by hand; the other chips are pale blue when selected.
 - Critic: not run.
+
+## v4 Round 21 (2026-12-26) missing requirements screen
+- User, with a screenshot of the school portal's credit table: use this layout, not its design, for the page in the graduation roadmap that shows what is still missing.
+- New screen 14-5D: general education on the left, majors on the right, two course and credit pairs per row, only the gaps coloured. Numbers match 14-5A/B/C: 20/31, 24/39, 18/39, 68/130.
+- General education course and area names come from the portal screenshot. Which of them is missing is sample data chosen to fit 11/13, 9/15 and 3 of 4 areas.
+- First render had 13 red cells. Subtotals are plain bold now, 8 red cells are left.
+- 부족한 요건 on 14-5B and 14-5C opens the screen, back goes to 14-5A: clicked in the player, pass. 14-5A has no such button now, the owner is reworking it, so it was not touched.
+- New components: Credit Cell (3), Credit Course (2) in a new card 이수 현황.
+- Critic: not run.
