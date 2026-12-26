@@ -375,3 +375,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - "N과목 남음" became "N과목 필요", following the owner's rule from Round 26.
 - Checked by eye: 14-1, 14-5B, 15-3, 16, P14-7. No changed text wraps.
 - Critic: not run.
+
+## v4 Round 29 (2026-12-26) roadmap board back to the drag-and-drop form
+- The owner sent the earlier planner drag screen and asked for the career roadmap in that form, improved. 16 screens reworked, 3 added (14-0 and 14-1-0 past semesters, 14-E after the drop).
+- Removed from the board: dashed recommendation cards with the blue plus (180 instances), "추천 N" counts, the blue outline of the current semester, 4 of 8 semester chips. The course panel now lists six courses, four of them former recommendations with their semester as text ("3학년 1학기 권장"). The other recommended courses are no longer drawn on any roadmap screen.
+- Every future semester has the same three groups, with a dashed slot when empty. New component Semester Slot (2). The panel uses underline tabs and Item Card instances.
+- Column 186: four columns fill the board beside a panel, five plus the add-semester button fill the full width.
+- Left out from the owner's picture: the line "학기로 끌어 놓아 보세요", because the slots already say it. Completed and current courses have no grip.
+- Checked in the player: slot opens the panel, card click opens the semester popup, real drag to the drag state, drop to 14-E, year chips 1 and 2 to 3, scroll to 3학년 inside the board. Pass. Measured on 19 screens: no text wider than its box, no text without a style.
+- Known: the selected year chip does not follow when the board scrolls; the 비교과 and 자격증 tabs of the panel have no screen; S14.1 to S14.3 still show the old form.
+- Critic: not run.
