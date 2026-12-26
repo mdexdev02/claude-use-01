@@ -24,6 +24,8 @@ screens: 13 홈 265:962 · 16 강의 265:1685 · 18-1 AI 265:1869 · 17 시설 2
 ## Design system page (2026-12-26): 382:7151
 - 파운데이션 416:29536: 타이포그래피 387:62 · 컬러 387:189 · 레이아웃 가이드 388:62
 - 컴포넌트 416:29543: 액션 버튼 391:497 · 아이콘 389:7279 · 모달 416:29059 · 내비게이션 416:28741 · 입력 416:28911 · 기타 416:28995
-- sets: Icon 411:16247 · Icon / 학교 바로가기 411:16331 · Button 391:448 · Modal 391:875 · Nav Item 265:933 · Tab 413:148 · Segment 413:153 · Segmented Control 413:10174 · Text Link 413:194 · Text Field 413:209 · Search Field 413:224 · Select 413:237 · Option 413:244 · Checkbox 413:250 · Toggle 413:255 · Filter Chip 413:268 · Tag 413:293 · Toast 413:302 · Item Card 354:3114 · To-do Item 416:28994
+- sets: Icon 411:16247 · Icon / 학교 바로가기 411:16331 · Button 391:448 · Modal 391:875 (시설 425:10940, 건물 425:10953) · Modal Row 425:10985 · Nav Item 265:933 · Tab 413:148 · Segment 413:153 · Segmented Control 413:10174 · Text Link 413:194 · Text Field 413:209 · Search Field 413:224 · Select 413:237 · Option 413:244 · Checkbox 413:250 · Toggle 413:255 · Filter Chip 413:268 · Tag 413:293 · Toast 413:302 · Item Card 354:3114 · To-do Item 416:28994
 - colour steps collection 한성잇 색상 단계 408:144 · primary-hover 391:62 · primary-pressed 391:63 · space/48 220:87
 - 364:7025 is now an archive section (old guide DS-1..4); Sidebar master 265:3592 is still inside it
+
+- 2026-12-26: all 121 popups on the v4 page are top-level Modal instances (same names as before); the old popup frame IDs no longer exist.

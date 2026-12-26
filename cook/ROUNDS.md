@@ -211,3 +211,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Unslop audit (signs list, 9,053 visible texts): 0 emoji, 0 exclamation marks, 0 hype copy, gradients only under the opening pictures. Removed 13 decorative 01-08 badges on 15-2 and 15-3. Left as suggestions: greeting headline on 18, slightly negative tracking (-1%) on small text.
 - Width test on temporary copies: 37 main screens at 1280, a few at 1920. Tablet and mobile not designed.
 - Critic: not run. Prototype links checked by script, not clicked by hand.
+
+## v4 Round 10 (2026-12-26) user feedback: modal component not applied
+- User: "아니 모달 컴포넌트 적용 안됐잖아"
+- Cause: 67 facility and building popups (17-04 to 17-66, 17-B1 to B4) were still plain frames, and the other 54 had the Modal inside a wrapper frame, so clicking a popup selected a frame.
+- Done: Modal variants 시설 676 and 건물 1152 added; Modal Row set added (274 rows in use); 67 popups rebuilt, 54 unwrapped; 121 of 121 popups are now top-level Modal instances. 900 links moved to the new popups, 0 broken targets. Two drawn previews on S01 replaced with instances.
+- Decision: the "아래로 스크롤해 더 보기" hint is gone; the list shows half of the next row instead.
+- Not changed: two dropdown menus on 14-1M-2 and 14-1M-3 (menus, not modals); list rows inside some of the 54 popups are not components.
+- User: study the web designs on the 헤루 page and add to the design notes. Result in docs/design-system.md section 8. All frames there are 1440 wide, so the breakpoint table is a proposal, not a reading.
+- Critic: not run. Links checked by script, not clicked by hand.
