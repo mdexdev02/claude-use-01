@@ -356,3 +356,8 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - With the owner's yes: the red tags "62학점 필요" and "11학점 필요" on 14-5A and its loose copy are now text, "62학점 남음" and "11학점 남음" (14 SemiBold).
 - The line under 교양 lost its second "11학점 남음". Nothing else on the owner's screen was changed. No "학점 필요" is left on the v4 page (searched).
 - Critic: not run.
+
+## v4 Round 26 (2026-12-26) "필요" everywhere, one name for unmet requirements
+- The owner prefers "11학점 필요" to "11학점 남음". All 18 texts on the v4 page changed (14-5A and its copy, 14-5B, 14-5C, 14-5D, S14.1, P14-7, P14-8, 19). Searched after: 0 left.
+- The owner keeps "미완료" for 교양. 총학점 was "진행 중" with a pale blue bar although it is unmet as well: now "미완료" with the same grey bar and text, on both 14-5A frames.
+- Critic: not run.
