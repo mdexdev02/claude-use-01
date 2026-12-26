@@ -295,3 +295,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Checked: both tabs clicked in the real player, no text overflow, counts add up to 8/10 and 4/8.
 - Left as is: on home the 전체 보기 link in the progress card has an inner link to the school portal, so it may not reach 13-L; the home tab for assignments does not change the list.
 - Critic: not run.
+
+## v4 Round 18 (2026-12-26) learning progress: accordion cards
+- User: make it easier to read; first show only which course it is and which week of the term this is, expand a card for details, and show progress more simply.
+- New components Course Card (559:1617: 급함/남음/완료 × 접힘/펼침) and Study Item (559:1446) on the design system page, section 학습 진도.
+- 13-L and 13-L-1 now list five full-width cards. Closed: course, room, 15주차 / 15주, "1강 남음" or 완료. The tick ruler and the large count are gone. The most urgent course starts open.
+- 15 weeks comes from the syllabus plan already in the file (총 15주); this week is 15 on home.
+- The owner had changed the 13-L title (20) and tabs (underline) by hand; kept, and mirrored on 13-L-1. Their tab count 4/6 did not match the eight assignments listed, so it is 4/8.
+- Bug found by clicking: an opened card carried its state and colour to the same course on the other tab. Fixed with separate layer names, clicked again: pass.
+- Critic: not run.
