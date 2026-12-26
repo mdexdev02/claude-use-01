@@ -255,3 +255,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Fixed after looking: settings rows 64 high, opening captions centred, modal title with a tag no longer wraps, professor table column aligned, to-do form buttons 48.
 - Correction to Round 12: "0 broken targets" missed 5 back links covered by a dead click on their text (15-2, 15-3, 15-4, 15-5, 17-02), and 15-1 had no back link at all. Fixed.
 - Left alone: the owner's own work on 13-T-W-1 (black chip, new controls), which was changing during this round.
+
+## v4 Round 14 (2026-12-26) line height 110%
+- User: "폰트 행간을 모두 110%로 변경"
+- All v4 text styles and all texts without a style on the v4 screens and the design system page are at 110%.
+- Label/Small was shared with 3 texts on v2, so the old one is now v2/Label/Small (13/18) and v4 uses a new Label/Small. v2 and v3 kept their values.
+- Kept the height of 750 controls (chips, tabs, menu rows, tags) that would have shrunk with the text. Moved 611 freely placed texts down 1 to 5 px to their old visual centre. 41 frames no longer cut the corner of their text.
+- Modal title with a tag was stored at a fixed width again, now hugs its text in the component and in every instance.
+- 10 chips on the last-week screen used the static "Pretendard" font, changed to "Pretendard Variable" to be able to set the line height.
+- Left as is: archive sections, the owner's loose samples on the page.
+- Check: scan of every text on the v4 screens at 110%, 0 cut off, 0 overlapping.

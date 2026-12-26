@@ -7,22 +7,25 @@ Figma `디자인 시스템` 페이지(파운데이션, 컴포넌트 두 섹션)�
 
 이름은 `역할/크기` 순서입니다. 글꼴은 모두 Pretendard Variable.
 
-| 이름 | 크기 / 줄 높이 | 굵기 | 쓰는 곳 |
+| 이름 | 크기 / 행간 | 굵기 | 쓰는 곳 |
 |---|---|---|---|
-| Display/Large | 28 / 36 | Bold | 오프닝 그림 위 문구. 일반 화면에서는 쓰지 않음 |
-| Headline/Large | 20 / 28 | Bold | 로그인 제목, 오프닝의 학년 안내 |
-| Headline/Medium | 18 / 26 | Bold | AI 첫 화면, 부기 도감 제목 |
-| Title/Large | 16 / 24 | SemiBold | **화면 제목**, 모달 제목, 화면 안 큰 묶음 제목 |
-| Title/Small | 15 / 22 | SemiBold | 카드 제목 |
-| Body/Large | 14 / 22 | Regular | 여러 줄로 읽는 안내 문단 |
-| Body/Medium | 14 / 20 | Regular | 기본 본문, 메뉴 |
-| Body/Small | 13 / 18 | Regular | 보조 설명 |
-| Label/Large | 14 / 20 | SemiBold | 버튼, 목록 항목 이름 |
-| Label/Medium | 14 / 20 | Medium | 표 항목, 작은 버튼 |
-| Label/Small | 13 / 18 | Medium | 칩, 묶음 이름, 표 머리글 |
-| Label/XSmall | 12 / 16 | Medium | 학점·시간·출처. 가장 작은 글자 |
-| Number/Large | 24 / 32 | Bold | 화면의 핵심 수치 하나 |
-| Number/Medium | 18 / 26 | Bold | 카드 안 수치 |
+| Display/Large | 28 / 110% | Bold | 오프닝 그림 위 문구. 일반 화면에서는 쓰지 않음 |
+| Headline/Large | 20 / 110% | Bold | 로그인 제목, 오프닝의 학년 안내 |
+| Headline/Medium | 18 / 110% | Bold | AI 첫 화면, 부기 도감 제목 |
+| Title/Large | 16 / 110% | SemiBold | **화면 제목**, 모달 제목, 화면 안 큰 묶음 제목 |
+| Title/Small | 15 / 110% | SemiBold | 카드 제목 |
+| Body/Large | 14 / 110% | Regular | 여러 줄로 읽는 안내 문단 |
+| Body/Medium | 14 / 110% | Regular | 기본 본문, 메뉴 |
+| Body/Small | 13 / 110% | Regular | 보조 설명 |
+| Label/Large | 14 / 110% | SemiBold | 버튼, 목록 항목 이름 |
+| Label/Medium | 14 / 110% | Medium | 표 항목, 작은 버튼 |
+| Label/Small | 13 / 110% | Medium | 칩, 묶음 이름, 표 머리글 |
+| Label/XSmall | 12 / 110% | Medium | 학점·시간·출처. 가장 작은 글자 |
+| Number/Large | 24 / 110% | Bold | 화면의 핵심 수치 하나 |
+| Number/Medium | 18 / 110% | Bold | 카드 안 수치 |
+
+행간은 모든 글자가 110%입니다. 두 줄 이상 쓰는 안내 문단도 같습니다.
+칩, 탭, 메뉴, 입력칸의 높이는 행간과 따로 정합니다. 행간이 줄어도 누르는 크기는 그대로입니다.
 
 제목은 크기가 아니라 굵기, 색, 빈 자리로 구분합니다. 화면 제목 16, 카드 제목 15, 항목 14, 보조 13과 12.
 화면 제목의 세로 가운데는 위에서 64, 뒤로 가기가 있는 화면은 뒤로 가기 56, 제목 약 104입니다.
