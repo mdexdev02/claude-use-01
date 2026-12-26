@@ -314,3 +314,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner's title and tab row were left as they were.
 - Clicked in the real player: 남음 and 완료 on lectures, back to 전체, opening and closing rows, both tab directions, filter kept across tabs: pass. The other chips on the assignment screen were not clicked one by one.
 - Critic: not run.
+
+## v4 Round 20 (2026-12-26) font styles, one cell per item, course cards with a colour strip
+- User: the font styles are in Noto Sans KR, change them to Pretendard Variable. Changed the six old shared styles (H1, H2, H3, Body x2, Caption). 488 texts on v1 follow; 2559 v1 texts without a style keep Noto Sans KR, so v1 now mixes both. v2 and v3 do not use these styles and did not change.
+- v4: no Noto Sans KR left. Two 학습 진도 titles use Headline/Large, four week titles on the TO-DO screens use Title/Large.
+- User: lectures are counted, so split the bar into cells instead of a percentage. Progress Summary now has 10 and 8 cells, the small bars in the rows have one cell per item. The percentage is gone.
+- User, with a screenshot of a list with colour strips: tell the courses apart like this. Course Row is now a separate card with a strip: blue on pale blue for the nearest deadline (new property 임박), dark for left, grey for done.
+- Found by looking at the render, then fixed: the new variants had lost their text links, so 마케팅관리 showed as 경영통계; empty cells on the pale blue card showed as filled.
+- Checked: every row text equals its property, filled cells equal the counts, all three filters, opening and closing and the tab links in the real player: pass.
+- Left as is: the owner made the 전체 chip on 13-L black by hand; the other chips are pale blue when selected.
+- Critic: not run.
