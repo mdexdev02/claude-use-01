@@ -181,3 +181,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - 8 semesters × 186px + 7 × 12px = 1,572px > 1,096px content width, so the board scrolls sideways (5 columns plus part of the 6th visible) with a semester jump row under it; the planner's "학기 추가" button slot holds the track switch.
 - Long names broken at word boundaries (Korean otherwise breaks mid-word in a 142px text box).
 - Critic: not run.
+
+## v4 Round 7 (2026-12-26) user request: all v2 screens in v4, planner and roadmap merged, design system
+- User: "와이어 프레임 버전 2에 나온 화면 구조도랑 각 섹션별로 화면들 전부 반영해서 트랜드 반영한 버전 4 디자인으로 변경해줘. 버전 2랑 똑같이 섹션에 정리해. … 로드맵이랑 플래너는 합친 버전으로 해줘." and "각 잡은 여백이랑 디자인 시스템 가이드를 만들어야해. … 디자인 시스템을 만들어줘"
+- v2 sections cloned to the v4 page with the same names and layout, then restyled. The eight finished v4 screens replaced their v2 counterparts. v2 and v3 pages not edited (v3 shares the text styles, so it shows the new style names).
+- Merged 14 진로 로드맵: one board holds 이수 / 수강 중 / 계획 / 추천 cards; adding opens a side panel; the credit figure opens graduation requirements. Pre-merge screens kept in a 보관 section.
+- Tokens: 15 named text styles, 10 spacing and 5 radius steps bound across the page. Coverage measured by script: text 14,795/15,275, spacing 12,701/13,118 (auto-layout only), radius 4,834/6,337.
+- Guide section with four boards; its wording was corrected after measuring the home and roadmap frames (card gap is 24, not 16; title to content is 24, not 20).
+- Fixes from the visual check: 34 off-centre shortcut icons, overlays 17-01 and 13-T-P now show the screen behind them, 13-L last card width, missing "공지 목록" title on 15-5, broken footer link alignment on 14-5, 106 blank icon glyphs, grey fills on add buttons and the neutral chip replaced by a line, progress bars hidden in the roadmap state sheet.
+- Known gaps: v2 sample data still differs between some screens (home shows 마케팅관리, the weekly to-do screens show 자료구조 / 웹 프로그래밍); most v2 cross-section prototype links are gone (sidebar and structure map work as navigation); 달성 / 오류 chips and aqua text are below 4.5:1; inputs, tabs and popups are not components yet.
+- Critic: not run.
