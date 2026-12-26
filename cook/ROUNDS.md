@@ -527,3 +527,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: switching both tabs, scrolling both screens to the end.
 - Not clicked: 제출하기 and 강의 듣기 (they open the school site).
 - Critic: not run.
+
+## v4 Round 44 (2026-12-26) month calendar rows, view names, five assignment states
+
+- Owner drew the event style on 12.1: colour bar, name, time. Applied to all 47 events as the new component Calendar Event. 12.1 held two sample rows of 조직행동론; the second is 경영통계 14:00 again.
+- Owner: "년간 월로 되어있더라 고쳐". The menu said 주, 월, 년 while the button said 주간, 월간, 연간. All six to-do screens now use the same names. 연간 opened the year screen correctly from both the week and the month screen before this change.
+- Owner asked for five assignment states. Added as sections with counts. Late, closed and hidden rows are sample data from earlier weeks, so the week total stays 4 of 8.
+- Corrected: Round 43 had renamed today's assignment to 과제 3, which was already finished on 12.7. It is 과제 제출 again.
+- Player checks, pass: hide a closed assignment (hidden count 1 to 2), show a hidden one again (closed count 1 to 2), open the month menu.
+- Not clicked: 늦게 제출 (opens the school site), the renamed menu entries on the other five screens.
+- Critic: not run.
