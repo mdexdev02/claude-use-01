@@ -9,21 +9,24 @@ Figma `디자인 시스템` 페이지(파운데이션, 컴포넌트 두 섹션)�
 
 | 이름 | 크기 / 줄 높이 | 굵기 | 쓰는 곳 |
 |---|---|---|---|
-| Display/Large | 32 / 40 | ExtraBold, 자간 -3% | 예비. v4 화면에서는 쓰지 않음 |
-| Headline/Large | 28 / 36 | Bold | 화면 제목. 한 화면에 한 번 (홈, 할 일, 학습 진도는 16 SemiBold로 직접 조정됨) |
-| Headline/Medium | 24 / 32 | Bold | 단계 제목 |
-| Title/Large | 20 / 28 | SemiBold | 패널·섹션 제목 |
-| Title/Medium | 18 / 26 | SemiBold | 큰 카드와 표의 제목 |
-| Title/Small | 16 / 24 | SemiBold | 작은 카드·묶음 제목 |
-| Body/Large | 16 / 24 | Regular | 첫 화면과 팝업의 안내 문단 |
-| Body/Medium | 15 / 22 | Regular | 기본 본문 |
-| Body/Small | 14 / 20 | Regular | 표와 긴 목록의 본문 |
-| Label/Large | 15 / 22 | SemiBold | 버튼, 목록 항목 이름 |
+| Display/Large | 28 / 36 | Bold | 오프닝 그림 위 문구. 일반 화면에서는 쓰지 않음 |
+| Headline/Large | 20 / 28 | Bold | 로그인 제목, 오프닝의 학년 안내 |
+| Headline/Medium | 18 / 26 | Bold | AI 첫 화면, 부기 도감 제목 |
+| Title/Large | 16 / 24 | SemiBold | **화면 제목**, 모달 제목, 화면 안 큰 묶음 제목 |
+| Title/Small | 15 / 22 | SemiBold | 카드 제목 |
+| Body/Large | 14 / 22 | Regular | 여러 줄로 읽는 안내 문단 |
+| Body/Medium | 14 / 20 | Regular | 기본 본문, 메뉴 |
+| Body/Small | 13 / 18 | Regular | 보조 설명 |
+| Label/Large | 14 / 20 | SemiBold | 버튼, 목록 항목 이름 |
 | Label/Medium | 14 / 20 | Medium | 표 항목, 작은 버튼 |
 | Label/Small | 13 / 18 | Medium | 칩, 묶음 이름, 표 머리글 |
 | Label/XSmall | 12 / 16 | Medium | 학점·시간·출처. 가장 작은 글자 |
-| Number/Large | 32 / 40 | Bold | 화면의 핵심 수치 |
-| Number/Medium | 22 / 30 | Bold | 카드 안 수치 |
+| Number/Large | 24 / 32 | Bold | 화면의 핵심 수치 하나 |
+| Number/Medium | 18 / 26 | Bold | 카드 안 수치 |
+
+제목은 크기가 아니라 굵기, 색, 빈 자리로 구분합니다. 화면 제목 16, 카드 제목 15, 항목 14, 보조 13과 12.
+화면 제목의 세로 가운데는 위에서 64, 뒤로 가기가 있는 화면은 뒤로 가기 56, 제목 약 104입니다.
+v3 페이지는 바꾸기 전 값을 `v3/` 이름의 스타일로 따로 씁니다.
 
 고르는 순서: 역할을 먼저 정하고(제목인가, 읽는 글인가, 누르는 글인가), 그 자리의 폭에 맞는 크기를 고릅니다.
 
@@ -264,9 +267,9 @@ n열의 폭 = 117.67n − 12. 화면의 주요 단은 모두 이 식에 맞습�
 | 큰 덩어리 사이 | 40~48 | 32 | 24 |
 | 카드 안쪽 | 24 | 20 | 16 |
 | 카드 사이 | 24 | 16 | 12 |
-| 화면 제목 | 32 | 28 | 24 |
-| 핵심 수치 | 32 | 32 | 28 |
-| 본문 | 15 | 15 | 15 |
+| 화면 제목 | 16 | 16 | 16 |
+| 핵심 수치 | 24 | 24 | 22 |
+| 본문 | 14 | 14 | 15 |
 | 가장 작은 글자 | 12 | 12 | 12 |
 | 누르는 영역 | 40 이상 | 44 이상 | 48 이상 |
 

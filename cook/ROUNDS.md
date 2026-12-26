@@ -245,3 +245,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Dropped in onboarding: small wordmark, step counters that contradicted each other, loading dots on S03-1.
 - Owner edit seen during the round: titles on home, TO-DO weeks and learning progress set to 16 SemiBold from an outside style. Left as is. The home title was overwritten once and put back with the same size and weight in Pretendard Variable, because the plain Pretendard font is not available to the tool.
 - Still open: home to-dos and the 12.22 meeting are not on the month view; "연구동" vs "연구관" needs the real name; "틀린 곳 알리기" has no screen; picking a term in P14-23 closes the popup but adds no column; weak contrast on some 12px labels; no tablet or mobile.
+
+## v4 Round 13 (2026-12-26) smaller type for the web, page titles 16
+- User: "ㅇㅇ 내가 바꾼거임 고쳐줘. 그리고 전체적으로 좀 폰트 사이즈가 웹사이트 치고 큰것 같아." So 16 SemiBold is the page title size everywhere.
+- Scale: 32/28/24/22/20/18/16/15/14/13/12 became 28/24/20/18/16/15/14/13/12. 28 only on the illustrated opening, 24 only on the weekly study figure. 12 stays the smallest.
+- Title/Medium merged into Title/Small. Modal titles stay 16.
+- v3 kept as it was: its texts now use copies named v3/..., 658 texts compared before and after the copy, 0 moved. v2 uses only Label/Small (3 texts), whose value did not change.
+- Title position lined up: 64 from the top, or 104 under a back link at 56, after the owner's edited screens.
+- Fixed after looking: settings rows 64 high, opening captions centred, modal title with a tag no longer wraps, professor table column aligned, to-do form buttons 48.
+- Correction to Round 12: "0 broken targets" missed 5 back links covered by a dead click on their text (15-2, 15-3, 15-4, 15-5, 17-02), and 15-1 had no back link at all. Fixed.
+- Left alone: the owner's own work on 13-T-W-1 (black chip, new controls), which was changing during this round.
