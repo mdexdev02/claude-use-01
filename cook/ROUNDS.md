@@ -276,3 +276,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Left as is: the owner's chips on 13-T-W-1 (#000000, ours is #172033), their loose modal 528:25208 apart from its form chips.
 - Still open: 부족한 요건 on 14-5A/B/C has no click action; the preview card on 13-T-A keeps showing 과제 when the category changes; home has two solid blue buttons (할 일 추가, 상담 신청하기).
 - Critic: not run.
+
+## v4 Round 16 (2026-12-26) selected chips back to pale blue
+- User, with a screenshot of the earlier registration form: "걍 이것처럼 다시 전처럼 바꿔줘".
+- Filter Chip selected look (filter and form) is pale blue with blue text again; unselected text is dark again. Popup tabs and facility search returned too, hidden states included.
+- Kept from Round 15: one chip component, only the pressed chip is selected, form width fix, 32px filter height.
+- Checked: scan of v4 found no selected chip component in black and no overflow; the two roadmap exports differ from the Round 14 exports by 0 pixels; clicked 수업 and 비교과 in the popup and 과제 in the TO-DO filter in the real player.
+- Left as is: the owner's own black chips on the home section, and the frames they were adding during this round.
+- Critic: not run.
