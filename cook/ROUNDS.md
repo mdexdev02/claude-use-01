@@ -506,3 +506,14 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Known gap: an item checked in place turns grey but does not get the strike-through in the player. Items that were already finished do show it.
 - Not checked: the fold arrows on graduation requirement cards have no action. Not every link was clicked.
 - Critic: not run.
+
+## v4 Round 42 (2026-12-26) learning progress: both totals at the top, named fold control
+
+- Owner's question: what is behind the arrow on the right, and the top should show how many lectures and assignments are left.
+- The two totals were split over two tabs. One summary (new component Study Summary) now sits above the tabs on both screens: 2 lectures left, 4 assignments left, each with its cells. The count chips on the tabs repeated those numbers and are hidden.
+- The bare arrow now has a name: 강의 목록 or 과제 목록. The week moved to the title line.
+- The first lecture card had been detached and could not open. It is a working row again; the owner's red for the nearest deadline and the blue button are kept.
+- Progress cells had two thicknesses (8 and 4) between row states. All 4 now.
+- Player checks, pass: open the first lecture card, switch to the assignment tab, open and close 마케팅관리, open 재무관리 and scroll.
+- Not clicked: 제출하기 and 강의 듣기 (they leave for the school site), the finished rows.
+- Critic: not run.
