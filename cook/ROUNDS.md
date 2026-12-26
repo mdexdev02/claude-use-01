@@ -537,3 +537,17 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: hide a closed assignment (hidden count 1 to 2), show a hidden one again (closed count 1 to 2), open the month menu.
 - Not clicked: 늦게 제출 (opens the school site), the renamed menu entries on the other five screens.
 - Critic: not run.
+
+## v4 Round 45 (2026-12-26) owner's learning design applied, lecture states, roadmap spacing, past and coming semesters
+
+- Owner edited the online lecture screen and asked for that design. It is now the Study Summary component and is used on every learning progress screen: white card with a line, no divider, thin cells, "8강 / 10강" at the right.
+- Corrected in the owner's version: the card said 2 assignments left and 8 of 10, the assignment list has 4 left of 8. It says 4 now. The owner's version is kept in the Figma history.
+- New screen 13-L-2: online lectures by the same five states as assignments. Late, closed and hidden rows are sample data and stay out of the week total.
+- Owner: the status card on the roadmap felt cramped next to other screens. Padding 14/24 to 24/32, name to number 4 to 12, card height 76 to 107, gap between rows 16 to 20. Applied to 15 roadmap screens. Two tabs on the graduation roadmap were 38 high and touched the outline; all are 32 now.
+- Semesters: past is a grey card, current has a blue line and blue head, planned is white. Each also carries a word, so colour is not the only sign. 111 semester cards updated.
+- Selecting an item: pale blue row, blue name. Course rows did not select at first because each also opened the school site. That link was removed from 458 rows; the same page is still behind 교육과정 원문 at the top.
+- Corrected: 교육과정 원문 on the first-track screens opened the second track's page. The other-track screen now opens the page named in its own source line.
+- Player checks, pass: select and unselect a course in a past semester, select in the current and a planned one, select on the second track, fold past and current semesters, both track tabs, two graduation tabs, hide and show again on 13-L-2, home to 13-L-2 and between both learning tabs.
+- Not clicked: 늦게 듣기 (opens the school site), item selection on the add-item screens. The school site refused an automated look, so the two curriculum addresses were not confirmed by reading the pages.
+- Open: the add-item example drops 진로 탐색 워크숍 into 1학년 2학기, which now reads as a past semester.
+- Critic: not run.
