@@ -407,3 +407,10 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The link to learning progress did not move at the first click test: an inner link to the portal covered it. Removed, clicked again, moves now.
 - Seen, not changed: assignments are 4 / 6 here and 4/8개 on 13-L.
 - Player checks, pass: bell, weekly study popup, next class popup, link to learning progress.
+
+## v4 Round 32 (2026-12-26) counts in the tabs of the home progress card
+- The owner found "온라인 수강 8 / 10강" and "과제 제출 4 / 6" awkward: name and count had the same size and colour and read as one phrase. The owner had started a grey count chip beside the name; that idea is now finished on both tabs.
+- Name 14, chip 20 high with the count at 12 (was 10). The chip of the tab that is not selected is lighter.
+- Assignments corrected to 4 / 8개: the list on 13-L-1 adds up to 4 of 8.
+- Seen, not changed: the tabs on 13-L and 13-L-1 mix chip and plain text; the assignment tab on the home card has no list yet.
+- Critic: not run.
