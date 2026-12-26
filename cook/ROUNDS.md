@@ -477,3 +477,18 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Found on the way: on the home ruler the first class started at 08:45 and its name was cut. Moved to its real time, 09:00 to 10:15.
 - Left in 2D: the login picture (the 3D source is about 430px high, too small there), the growth spec sheet S13.1, and the owner's loose copies.
 - Checked in the player: collection tab and growth popup. The home and the other screens were checked as renders or read from the file. No critic was run.
+
+## v4 Round 40 (2026-12-26) planner and roadmap split again, learning progress rebuilt, 16px icons
+- The owner asked for the version 2 planning layout and its information as is, in a refined look. The merged board of Rounds 30 to 37 is replaced: planner and roadmap are separate screens. The credit row went with it, because version 2 has none.
+- Planner: three semester columns, add panel, drag and drop states, period summary. Blocks fold. Cards carry small outlined tags, after the owner's reference.
+- Roadmap: a horizontal path of eight semesters joined by dashed lines, fold per semester and block, semester chips, requirement panel, a window for other tracks under its button. One extra frame shows the full four years unfolded.
+- All screens now share the top bar and the left menu.
+- Learning progress was called unreadable. It now starts with what is left, then the courses to do, then the finished ones.
+- Added: track list filter tabs with a sort line, counselling timeline on home, course type tags. Day tabs moved to the top of the timetable card.
+- Icons went from 24 to 16 with a 1.3 line. Press areas are kept: icons pressed on their own sit in a 24 frame. Version 3 was restored to its own sizes.
+- Found by clicking: an opened course listed the same lecture twice as not taken. Its rows now have their own text, from the values used before the rebuild.
+- Player checks, pass: planner fold, tabs, close, drag, drop, summary and back; roadmap chip, other track window to an example track, requirement panel open and close; three college tabs, own tracks, sort; learning progress tabs and rows; home day popup.
+- Link audit: 6,996 links. Nine have no destination, all on icons in the owner's own loose copies.
+- Not checked: screens after the last height fix on the track list were seen as a render only. Not every link was clicked.
+- Seen, not changed: the requirement panel still has a grey search field and two sample chips (Ethereum, Arbitrum) the owner placed. 14-5A is being reworked by the owner and still has the old menu.
+- Critic: not run.
