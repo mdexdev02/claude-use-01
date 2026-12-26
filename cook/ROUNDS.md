@@ -230,3 +230,18 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Check by script on 131 Modal instances: 139 of 139 footer buttons 40 high, 0 wrapped labels, 0 icons in the wrong colour, 0 off-grid paddings, 0 overlaps, 0 footer buttons without a click action. All popup sections viewed as images.
 - Decision: on P16-7 the first row (가나다순) is shown as selected; before, both rows looked selected.
 - Critic: not run. Links not clicked by hand.
+
+## v4 Round 12 (2026-12-26) unslop and learned layout rules on the whole v4 page, prototype gaps, modals inside screens
+- User: "버전 4 페이지 /unslop /cook 적용시켜, 그리고 아까 학습한 디자인 스타일도 적용시켜줘", "프로토타입 왜 연결 안되어있어?", "로그인 화면에 온보딩 화면에서 모달 왜 컴포넌트 적용안되어있어?"
+- Unslop level: light slop, so polish mode. Existing brand, palette and features kept.
+- Direction. Product: one place for a Hansung student to see credits, classes and campus facilities. Character: exact, calm, friendly. World: timetable, transcript, campus map. Moments: the turtle (login, opening, collection), the study chart on home, the campus map. Signature: "how much is left" is always written as a number with its unit.
+- Audit, main findings: greeting headline and logo tile on the AI screen, 286 blue category tags, 106 blue data texts, page titles at 32 ExtraBold, grey segmented controls, helper sentences beside features, equal things at different sizes, coloured calendar blocks, a developer placeholder on the notice screens.
+- Changed: titles 28 Bold; tags outlined; data texts ink; segmented control outlined; AI, my page, settings, tracks, certification, notices, facility search and learning progress relaid; 14 helper sentences hidden; roadmap groups count added and suggested items apart.
+- Modals inside screens: 20 more became Modal instances (10 onboarding, 4 on S01, 13-T-P, 17-01, 17-03A, 17-03B, 2 samples). A shadow scan of the screen sections leaves only 355:6767 and 355:7128, which are dropdown menus.
+- Prototype: cause of "not connected" was that a popup left the rest of the screen looking active while only its X answered, plus buttons with no action. Popups now dim the page and close on an outside click. New popups P13-10 (bell) and P14-23 (add term). 91 buttons that only stored a value now also move or close. 213 frames reachable, 0 broken targets.
+- Clicked in the real player this round: login to consent to welcome to school check to opening, bell, open and close popups, AI suggestion, notice rows, facility search open and close, search result X, credit detail fold and unfold, my page row, add term. Other links checked by script only.
+- Critics (2, fresh context, 18 screens, before the last fixes): A composition 6.5, spacing 6, colour 6.5, type 7, copy 6.5; B clarity 7, consistency 6, readability 6.5. Not scored again after the fixes, and below the 9 bar.
+- Fixed from the critics: cropped turtle, empty notice panel, card widths, search background, filter chips, calendar colours, graduation tags (now credits left), certification stats, Sunday dot, 3.5 vs 3.62 grade average.
+- Dropped in onboarding: small wordmark, step counters that contradicted each other, loading dots on S03-1.
+- Owner edit seen during the round: titles on home, TO-DO weeks and learning progress set to 16 SemiBold from an outside style. Left as is. The home title was overwritten once and put back with the same size and weight in Pretendard Variable, because the plain Pretendard font is not available to the tool.
+- Still open: home to-dos and the 12.22 meeting are not on the month view; "연구동" vs "연구관" needs the real name; "틀린 곳 알리기" has no screen; picking a term in P14-23 closes the popup but adds no column; weak contrast on some 12px labels; no tablet or mobile.

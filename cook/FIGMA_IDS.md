@@ -29,3 +29,7 @@ screens: 13 홈 265:962 · 16 강의 265:1685 · 18-1 AI 265:1869 · 17 시설 2
 - 364:7025 is now an archive section (old guide DS-1..4); Sidebar master 265:3592 is still inside it
 
 - 2026-12-26: all 121 popups on the v4 page are top-level Modal instances (same names as before); the old popup frame IDs no longer exist.
+
+## Round 12 (2026-12-26)
+- popups: P13-10 알림 474:12985 · P14-23 추가할 학기 선택 474:13047 · in-page search modals 464:12767, 474:13403, 474:13521
+- collection 재생 상태: 팝업 배경 보이기 455:11810 · 화면 안 모달 배경 468:12924 · 학점 상세 펼침 474:13333 / 접힘 474:13334 · 공지 (트랙) 제목, 분류, 날짜, 줄 색

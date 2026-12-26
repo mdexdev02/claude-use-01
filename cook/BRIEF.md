@@ -10,3 +10,5 @@ Time: cap 4h. Started: 2026-12-19 11:55 UTC.
 Deliverable: ① docs/ux-analysis.md ② 레퍼런스 목록 ③ Figma v3 페이지. 라운드마다 캡처 전달.
 Permissions: Figma — 새 페이지에만 쓰기. git push — 작업 브랜치만. 외부 공개 없음.
 User's words: "지금 올라와있는 페이지 ux랑 ui화면 분석해주고 우리 서비스와 비슷한 유사 레퍼런스 찾아줘 … 최대한 깔끔한 디자인으로 원본 유지하고 따로 개선 페이지 만들어줘 기존 페이지에 있던 ux도 참고해주고" / "엥 안만든거아냐?" → 기본값으로 진행.
+
+Round 12 scope (2026-12-26): unslop nine passes and docs/design-system.md section 8 on the whole v4 page 265:909. User said to apply directly, so no question before editing. v2 and v3 pages stay untouched.
