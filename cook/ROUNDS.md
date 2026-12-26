@@ -189,5 +189,15 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Tokens: 15 named text styles, 10 spacing and 5 radius steps bound across the page. Coverage measured by script: text 14,795/15,275, spacing 12,701/13,118 (auto-layout only), radius 4,834/6,337.
 - Guide section with four boards; its wording was corrected after measuring the home and roadmap frames (card gap is 24, not 16; title to content is 24, not 20).
 - Fixes from the visual check: 34 off-centre shortcut icons, overlays 17-01 and 13-T-P now show the screen behind them, 13-L last card width, missing "공지 목록" title on 15-5, broken footer link alignment on 14-5, 106 blank icon glyphs, grey fills on add buttons and the neutral chip replaced by a line, progress bars hidden in the roadmap state sheet.
-- Known gaps: v2 sample data still differs between some screens (home shows 마케팅관리, the weekly to-do screens show 자료구조 / 웹 프로그래밍); most v2 cross-section prototype links are gone (sidebar and structure map work as navigation); 달성 / 오류 chips and aqua text are below 4.5:1; inputs, tabs and popups are not components yet.
+- Known gaps: v2 sample data still differed between some screens (fixed in Round 8); most v2 cross-section prototype links are gone (sidebar and structure map work as navigation); 달성 / 오류 chips and aqua text are below 4.5:1; inputs, tabs and popups are not components yet.
 - Critic: not run.
+
+## v4 Round 8 (2026-12-26) user request: same sample courses on every screen
+- User: "예시 과목부터 화면마다 똑같이 맞춰줘."
+- One timetable, taken from the home screen and the roadmap's 2학년 2학기: 마케팅관리 월·수 09:00 진리관 302호, 재무관리 월·수 13:00 405호, 조직행동론 화·목 10:30 301호, 경영통계 화·목 14:00 407호, 글로벌시대 경영학 프리캡스톤 금 13:00 403호.
+- 309 texts replaced in the first pass (자료구조, 웹 프로그래밍, 데이터베이스, 운영체제, 컴퓨터 네트워크 and their assignments), plus layer names. Only 14-1M-6 keeps them: it shows the 모바일소프트웨어 track.
+- Counts and dates that depend on the courses: assignments 4/6 → 4/8 on home, 13-L and P13-9 (the week view lists 4 still due); 13-L gained the two missing rows and its bars now match the numbers; wrong weekdays on 13-L and the wrong week number on 13-T-W-1 fixed; home 내일 2 → 1; 모레 list is now 12.16; the weekly popup lists every item of each day; P13-2B moved to 화요일, P13-2D is now 조직행동론 사례 과제.
+- Roadmap: S14.1, S14.2, S14.3 and P14-15 use the board's courses and term totals; the second 재무관리 on track 2 (3학년 1학기) removed and 경제학원론 marked as planned, so 계획한 학점 stays 6; remaining required courses use names that exist on the board; mypage track 2 is 18 / 39 (was 12 / 39).
+- Check: rescan found 0 old names outside 14-1M-6, and 76 of 76 "course (room)" labels match the timetable.
+- Still different: 데이터통계분석과 비즈니스 is on the roadmap but not on the timetable (5 of 6 current courses are); home's to-do card and the TO-DO screens list different non-course items for 12.14; mypage 교양 필수 18 / 18 vs 교양필수 11 / 13 on the graduation screens; home's longest study day is 4시간 10분 but the P13-7 table says 225분; S14.2 and S14.3 show only some of a term's courses.
+- Critic: not run. Click links not tested by hand.
