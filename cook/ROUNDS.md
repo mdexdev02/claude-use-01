@@ -437,3 +437,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner also found the home layout dull. A separate proposal was added beside it: next class and a day line large, to-do beside it, other rows 736 + 360. The owner's home is unchanged.
 - Player checks pass: next class popup, link to learning progress, opening a second course on the assignment tab.
 - Critic: not run.
+
+## v4 Round 36 (2026-12-26) credits left to plan on the roadmap
+- Source: the owner's technical specification. Its first done criterion is that a newcomer adds one course and sees the remaining credits change. The board showed only the credits of one track.
+- A credit row now sits under the title on 19 board screens: 130 - 68 earned - 18 in progress - 18 planned = 26 left to add. The in-progress and planned numbers are the sums of both track boards (12 + 6 each).
+- Drag state: 26 to 23, plan 18 to 21, semester 0 to 3. Semesters where the course is not offered are faded and state the reason. After the drop the toast has an undo action.
+- New parts: Credit Summary set, a blocked state in Semester Slot, an undo switch in Toast.
+- The offering term used for 브랜드관리 is an example, not checked against the curriculum.
+- Seen, not changed: two courses are counted in both tracks, the specification allows one; the semester popup lets a student pick any semester without a reason; the state guides show no credit row.
+- Player checks: drop, undo, opening and closing the requirement panel from the credit row.
+- Critic: not run.
