@@ -469,3 +469,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The add link used to ask for a term before any course was chosen. It now opens the roadmap with the add panel.
 - One extra screen shows the same collection with the 3D pictures the owner placed under this section. The source file is not changed; faint haze was removed from copies.
 - Checked in the player: both tabs, settings, first track, add link, XP rules popup. Other links were read from the file, not clicked. No critic was run.
+
+## v4 Round 39 (2026-12-26) 3D mascot everywhere in the app
+- The owner approved the 3D version. The collection screen, the growth popup and the profile picture now use one 3D set. The comparison screen from Round 38 was removed.
+- Profile: full body and a cut out head were both tried and looked wrong at 32px. Final is head and shoulders on pale blue. It lives in the shared sidebar, so 59 instances follow it. The home top bar uses the same picture.
+- Popup stage names now match the screen (it said 부화, 크로스백 and so on).
+- Found on the way: on the home ruler the first class started at 08:45 and its name was cut. Moved to its real time, 09:00 to 10:15.
+- Left in 2D: the login picture (the 3D source is about 430px high, too small there), the growth spec sheet S13.1, and the owner's loose copies.
+- Checked in the player: collection tab and growth popup. The home and the other screens were checked as renders or read from the file. No critic was run.
