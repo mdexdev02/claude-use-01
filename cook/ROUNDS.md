@@ -460,3 +460,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Known, from the critic: the credit row counts both tracks (in progress 18), the board shows one (12), and nothing on the screen says so.
 - Player checks, pass: both tracks, other tracks open and close, first year, requirement panel, add button. The fourth year link only scrolls and showed no visible move, because the board already fits. The remaining links were read from the file, not clicked.
 - Seen, not changed: the requirement panel on 14-2 has a grey search field and two sample chips (Ethereum, Arbitrum) that this work did not add.
+
+## v4 Round 38 (2026-12-26) my page rebuilt from the owner's older layout, in the home style
+- The owner sent the two older my page screens: use this layout again, in the current home style, and think about what matters.
+- Kept from it: title with a settings button, two tabs, full width stacked cards, collection before level. Kept the sidebar, because the picture has it and every other screen uses it; the new home has a top menu.
+- Academic record: one grey key card (68 credits, 62 needed, two activity figures), my tracks 712 beside other requirements 360, then student details. The profile card is gone, since the sidebar already shows it.
+- Collection: five stages without boxes, the current one wider on pale blue. Level card with the home ruler, 5 XP per tick. The earning rules are now on the page, not only in the popup.
+- The add link used to ask for a term before any course was chosen. It now opens the roadmap with the add panel.
+- One extra screen shows the same collection with the 3D pictures the owner placed under this section. The source file is not changed; faint haze was removed from copies.
+- Checked in the player: both tabs, settings, first track, add link, XP rules popup. Other links were read from the file, not clicked. No critic was run.
