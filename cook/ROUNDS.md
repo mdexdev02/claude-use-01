@@ -414,3 +414,18 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Assignments corrected to 4 / 8개: the list on 13-L-1 adds up to 4 of 8.
 - Seen, not changed: the tabs on 13-L and 13-L-1 mix chip and plain text; the assignment tab on the home card has no list yet.
 - Critic: not run.
+
+## v4 Round 33 (2026-12-26) graduation status beside the accumulated points
+- The owner found the grey chip "졸업 기준 달성" odd: it looked like a disabled button, and "1,532 / 800점" is a fraction above its own limit.
+- Now "1,532점" and one plain line with a blue check, "졸업 기준 800점 충족", on the baseline of the unit.
+- Shortened after the owner's next message to "졸업기준 충족".
+- The owner has moved the numbers back above the week strip and given the yearly chart a gradient fill: both kept.
+- Critic: not run.
+
+## v4 Round 34 (2026-12-26) course cards: the two styles merged
+- The owner sent both card sets and asked for a mix. From the table row: aligned columns, one cell per lecture, dark strip. From the card: tonal surfaces, one blue gradient card, white items inside.
+- Three states now differ by surface as well: blue (nearest deadline), grey with a dark strip (left to do), white with a line (done). Radius 16 outside, 8 inside.
+- Changed in the Course Row set, so both progress screens (13-L, 13-L-1) follow. No text or count on them was changed. The former row is kept as "Course Row 이전 (1번)", Course Card is untouched.
+- Player checks: opening another course, closing the blue one, opening a finished course on the assignment tab.
+- Seen, not changed: the filter chips and tab counts still differ between the two screens.
+- Critic: not run.
