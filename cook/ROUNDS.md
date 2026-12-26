@@ -333,3 +333,10 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - 부족한 요건 on 14-5B and 14-5C opens the screen, back goes to 14-5A: clicked in the player, pass. 14-5A has no such button now, the owner is reworking it, so it was not touched.
 - New components: Credit Cell (3), Credit Course (2) in a new card 이수 현황.
 - Critic: not run.
+
+## v4 Round 22 (2026-12-26) table levels on the missing requirements screen, logout icons
+- The owner reworked the 교양필수 table by hand (table title, small column header, 16 inset, whole pair filled dark) and asked for the same everywhere. Applied to 배분이수, 자율선택, 트랙별 학점 and 남은 전공지정 과목. The components carry the dark fill now.
+- In the owner's table only the columns were lined up (학점 header over its numbers, 소계 number) and the hand-made dark pair is a component instance again.
+- The owner had changed three values in the major table to the portal notation, 24 / (39). The rest of that table follows. The general education tables keep 2 / 2.
+- New logout icon in the Icon set (42). It replaces the owner's temporary icon at the top right of 17 교내 시설 and the loose copy of 14-5A. Both open the logout popup: clicked in the player, pass.
+- Critic: not run.
