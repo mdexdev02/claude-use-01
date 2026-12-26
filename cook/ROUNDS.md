@@ -345,3 +345,9 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The owner chose "24 / 39학점, 8 / 10강". Every credit on 14-5D is now done / required with the unit and no brackets, including the three values the owner had put in brackets.
 - Credit cells widened to 72 so the unit fits. Measured: every text is narrower than its cell; no bracketed count is left on the v4 page.
 - Critic: not run.
+
+## v4 Round 24 (2026-12-26) card heads on the missing requirements screen
+- The owner found the head vague, above all the red tag "11학점 필요". It looked like a button or an error, sat far from "20 / 31학점", and could be read as "11 credits are required".
+- Now plain text at the right: "20 / 31학점" grey, "11학점 남음" SemiBold. Same for 전공. "남음" is the word the other screens already use.
+- 14-5A still has the red "필요" tags: the owner is reworking that screen, left alone.
+- Critic: not run.
