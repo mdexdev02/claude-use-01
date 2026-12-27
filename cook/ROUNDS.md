@@ -861,3 +861,18 @@ Owner's requests of this round, grouped, and what was done.
 - Component Roadmap Marker added, unused Roadmap Bar removed. Four home screens and the loading card changed.
 - Player checks, pass: roadmap arrow on the default, folded and full screens. Not run: a critic, the arrow on the open school links screen.
 - Dates are examples. Whether the cut content is fixed is still not confirmed by the owner.
+
+## v4 Round 90 (2026-12-27) thinner roadmap, and a review of every screen
+
+- Owner: make the semester roadmap thinner, then check the whole design against the function spec, for readability and for information order.
+- Roadmap card: path 28 to 8 high on a 2px grey line, no hatching, knob 18 to 14, names 14 and 18 to 13 and 15. Four home screens and the loading card.
+- Spec check: written up in docs/spec-check.md. Of the 13 must-have features, 5 are partly there, 2 are done another way, 6 are missing. The spec is an early draft and older than the version 2 plan that v4 follows.
+- Added from the spec: requirement card on top of the planner (9 screens and loading), two blocked or warned cases when adding a course, the line about the final decision with the time of the grades.
+- Readability and order: no text under 12 on the screens, course name as the title in learning progress, room moved off the title in to-do, notices newest first, own score first on the certificate page, my page and graduation tables now add up to the total (15 + 21 + 11 + 15 = 62).
+- Critics, two fresh readers with images only before and two others after. On the same 15 screens: readability 7.0 to 7.6, hierarchy 6.0 to 7.0. Different readers, so read the gap loosely. The bar of 8 is not reached. Four more screens were scored only before.
+- Fixed after the second reading: building count wording, certification row on my page, credits that did not add up, four left edges in the notice list, a repeated label. These fixes were not scored again.
+- Left as they are: example data that contradict each other (listed in docs/spec-check.md, section 3), empty right side of long rows, five empty rows in the plan summary.
+- By mistake one row was added to a loose copy that belongs to the owner, and taken out again in the next step.
+- Player checks, pass: roadmap arrow, more buildings, notice button, plan summary, common tab, to-do row, my page general education and other credits rows, major row, building row, drop in the planner. Two rows open outside pages and were not followed.
+- Overlap check over all sections: only the archive section has an old overlap.
+- Not refreshed: exports of the other roadmap states, the loading overview picture.
