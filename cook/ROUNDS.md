@@ -748,3 +748,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The six course rows do not toggle: credits come from the school record, so a self-made check would disagree with the numbers above it. Open question for the owner.
 - Fixed: the category text at the right of three rows was wider than the panel and cut off.
 - Player checks, pass: on and off in the empty middle of the row, both tracks, count 2, 3, 2, 3, and 3 on the missing requirements tab. Critic: not run.
+
+## v4 Round 80 (2026-12-27) temporary logo, square checks, course rows that lead somewhere
+
+- Owner said yes to the course row proposal, asked for the existing square check in place of the round one, and sent a temporary logo to put in place.
+- Logo: redrawn as a vector over the 282 px picture (overlap 0.924 by intersection over union; differences are at the edges). Component Logo in blue and white. In the top bar (all inner screens), login, eight sign-up steps and the old sidebar.
+- Checks: Check Row now uses the Checkbox component of the to-do list.
+- Course rows: six rows lose the circle, get an arrow and open the add-item screen of their own track with the course filter on.
+- Player checks, pass: course row from all three tabs, square check and count, logo to home. Critic: not run.
+- Open: the three missing courses already stand on the roadmap board as planned, so the add panel does not list them. Other exported stills still show the old text logo.
