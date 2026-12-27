@@ -1073,3 +1073,15 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, in the player: open, choose, close by pressing outside, sort, filter with a changed status, day change, last week, next week, full screen, folded menu, filtered screen; status field in the popup and on the page, there and back; the syllabus popup from the course info screen. All changed screens were rendered and looked at.
 - Known: on last week, next week and the full screen a changed status does not re-sort the list. Choosing a status in the add form does not add a new row to the table.
 - Not run: the buttons of the section boards in the player, a critic.
+
+## v4 Round 107 (2026-12-27) campus map: nothing preselected, building info changes in place
+
+- Owner asked whether the screen opens with a building already chosen, then agreed: first only the map; choosing a building changes the right side instead of opening a popup.
+- New components: Building Detail (18 buildings, facility rows or floor rows) and Campus Map (large, small, small wide). Three new screens: building chosen, all buildings with one chosen, chosen with the folded menu.
+- Also changed: by-use list, search, search results, no result, empty, full, loading, folded menu. The search results no longer show a building nobody chose.
+- Row highlight uses colour variables per building, two collections because a collection takes ten modes at most.
+- Found and fixed: old links on the text inside facility and professor rows opened the popup of another building, on every facility list. Cafe pins opened the building popup instead of the cafe.
+- Checks, pass, in the player: four buildings in a row from list and map, photo card on hover, floor guide popup, facility popup from the card and from the by-use list, tab back to the plain map, fold while a building is chosen, both folded screens, all-buildings list, full state, cafe pin.
+- Not run: a critic; each of the 18 buildings one by one; the reservation links; the way in from the side menu (its link target did not change).
+- The map picture is enlarged from small tiles, so it looks slightly soft at the large size.
+- Owner asked what the difference is between the status card and the tabs on the graduation roadmap. Read, not changed: the cells lead to the same three screens as the tabs.
