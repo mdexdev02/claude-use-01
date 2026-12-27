@@ -876,3 +876,20 @@ Owner's requests of this round, grouped, and what was done.
 - Player checks, pass: roadmap arrow, more buildings, notice button, plan summary, common tab, to-do row, my page general education and other credits rows, major row, building row, drop in the planner. Two rows open outside pages and were not followed.
 - Overlap check over all sections: only the archive section has an old overlap.
 - Not refreshed: exports of the other roadmap states, the loading overview picture.
+
+## v4 Round 91 (2026-12-27) text links back, graduation dates, one credit total, login position, dated roadmap bars
+
+- Owner, four asks: round arrow buttons back to a "view all" text link; yes to the graduation dates table, the least number of semesters for points, and one credit total; the picture and title position of the login screen on the other sign-up screens; the semester roadmap in the style of two dated timelines.
+- Text link: new component View All Link on every home screen, a dark see-through version on the picture card.
+- Graduation dates (F-24): folded row on 14-5A, open on 14-5E, first on the page for a fourth-year student on 14-5F. The dates come from notice text already in the file. Not read again on the school site.
+- Points sentence (F-07): shown only while the points are short, so on the empty states. The sample student already has 1,532 of 800.
+- Credits: 54 of 130 everywhere (18 + 15 + 18 + 3). Planner past semesters are 18 each, this semester is 15.
+- Sign-up: ten screens use the login picture size, title at y 308, step bar above. The back arrow moved to the left of the title, because its old place is now on the rocket island.
+- Roadmap: months, a day scale every seven days, a today line, and one bar per event from start to deadline. One shape, two looks (done, nearest). Primary blue kept, the dark background of the references not taken. Home, open links, folded, full and loading. Component Roadmap Bar added, unused Roadmap Marker removed.
+- The full screen is 32 taller, so five rows do not sit on each other.
+- Decision: the wide strip on the career roadmap and planner keeps its curve. It shows semesters, not dates. Left as a question for the owner.
+- Checks, pass: text size, text outside the screen and overlapping labels on eight screens; player clicks on the roadmap link (default, folded, full), credit link, next class link, dates table open and close, back arrows on two sign-up screens.
+- Found on the last look: the gauge on the default home was drawn at 75% while the text said 54 of 130. Set to 42%, like the other home screens.
+- First try of the roadmap link missed the link by about 100 px, nothing happened. Second try on the link passed.
+- Not run: a critic. External links were not followed. Five of the ten sign-up screens were looked at.
+- Start dates on the bars are examples. The career roadmap still has a semester of 27 credits.
