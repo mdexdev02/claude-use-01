@@ -12,3 +12,5 @@ Permissions: Figma — 새 페이지에만 쓰기. git push — 작업 브랜치
 User's words: "지금 올라와있는 페이지 ux랑 ui화면 분석해주고 우리 서비스와 비슷한 유사 레퍼런스 찾아줘 … 최대한 깔끔한 디자인으로 원본 유지하고 따로 개선 페이지 만들어줘 기존 페이지에 있던 ux도 참고해주고" / "엥 안만든거아냐?" → 기본값으로 진행.
 
 Round 12 scope (2026-12-26): unslop nine passes and docs/design-system.md section 8 on the whole v4 page 265:909. User said to apply directly, so no question before editing. v2 and v3 pages stay untouched.
+
+Round 110-111 scope (2026-12-27): finish all open fixes, rebuild the design system page from what the v4 screens use, delete unused parts the agent made, compare with the spec, walk every flow and fix duplicates. Parts the owner made stay. v1, v2 and v3 pages stay untouched.

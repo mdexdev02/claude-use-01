@@ -1102,3 +1102,26 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, pass, in the player: card cells and link on two screens; chip colour after ticking, on other days, next week and the full state; the kind filter menu opens with the coloured chips; the main learning screen without the icon.
 - Not run: choosing a kind in the filter after the chip change; the other learning screens in the player (rendered and looked at, except the folded assignment screen, which was only read); a critic.
 - Known: the home to-do rows, the add form and the month and year views still show the kind in their earlier style.
+
+## v4 Round 110 (2026-12-27) kind colours everywhere, status and add flow, login details
+
+- Owner sent a series of fixes and all were done: kind chips in the month colours on the home to-do card, the add form and the month view; home "view all" opened the school portal and now opens the weekly to-do; credit chips on my page end on one line; track names no longer link; the month calendar keeps its spacing when a day is chosen; the chart's zero label sits on the date row; an eye icon replaces the word "view" on password fields; the input form sits where the login screen has it, on 13 screens; modal descriptions have 128% line height.
+- To-do status: an arrow beside the chip shows that it can be changed, and the whole cell reacts.
+- Adding a to-do: the inline quick row and its "register in detail" link are gone. "+ add" opens the popup at once. A toast offers undo for 6 seconds, and own entries have a delete button.
+- Egg and island pictures: the subject now keeps one centre from screen to screen.
+- Checks, pass, in the player: add an assignment and a class, undo of adding, undo of deleting, the toast closes by itself, close button, add from the default, folded and empty weekly screens, eye icon on three screens, login to terms.
+- Known: a newly added row is not affected by the filters. The empty home keeps its empty to-do card after adding. The full text of the terms popup stays at 160%.
+
+## v4 Round 111 (2026-12-27) design system rebuilt from the screens, spec comparison, flow walk
+
+- Owner asked to finish open fixes, then rebuild the components and the design system from the current screens, delete what is not used, compare with the spec for missing and excess information, and above all walk the flows and fix duplicate or confusing ones.
+- Design system: 13 components and 68 variants without any use were deleted, all made by the agent. 14 component cards and a foundation section built from what the screens use. Text Link, Facility Row and Page Title are new or reworked. 149 hand-made links became Text Link, 877 texts were tied to styles. Components that carry links to screens keep their originals on the screen page.
+- Nine screens and popups that had been replaced moved to an archive section, not deleted.
+- Flows fixed: skip on the egg screens, straight to the student's own island, to-do and learning progress in the side menu, planner search inside its panel, status popup rows linked, notices as an outside link instead of a tab, log out in one place, 41 fold arrows that opened nothing removed, one arrow rule (inside or outside).
+- Fresh-context critic, 24 screens, before the fixes: flow 6, consistency 6, polish 7 of 10, 20 findings. Its findings were fixed, except those listed in docs/spec-check.md as team decisions or missing information. Not scored again after the fixes.
+- Found and fixed at the end: the last line was cut on three graduation roadmap screens; requirement chips were 16 off the line on seven screens; one side menu was taller than its screen; a building name was spelled two ways.
+- The owner had put a dotted background on one roadmap board by hand. The other 27 roadmap and planner boards and their two loading screens now have it too.
+- docs/spec-check.md: of 13 must-have features 1 is there, 5 partly, 2 differ, 5 are missing. New lists of missing, removed and corrected information.
+- Checks, pass, in the player: home links, day tabs, bell popup, side menu, month filters and past events, status list, track comparison, facility popup, AI start, planner folds and search, search panel on both career roadmap tracks, egg to island to home. Folds and search were pressed again after the dotted background was added. About 35 screens rendered and looked at. Link scan of 36,457 actions found no missing target.
+- Not run: a second critic score; the chat's more menu; adding an extracurricular or own entry; delete after ticking; last week, next week and full to-do screens; outside links; folded and loading copies after the subtitle change.
+- Known: 721 texts (about 3%) have no text style, mostly modal titles and board labels. Exports of nine loading screens, the open menus and some state screens still show an earlier side menu.
