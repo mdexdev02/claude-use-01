@@ -899,3 +899,15 @@ Owner's requests of this round, grouped, and what was done.
 - Owner said yes to both open questions. Island titles: KIMM Bold. All four already had it at 56 in the file, set by the owner, and the two comparison frames were gone, so nothing was changed in Figma.
 - The curve strip on the career roadmap and planner stays. The question could be read both ways, and I followed my own recommendation, which was to keep it. Reported to the owner so it can be corrected.
 - Exports of the four island screens refreshed. Checks: fonts, sizes and positions of the four titles read, four screens looked at.
+
+## v4 Round 93 (2026-12-27) linked semesters, course rows in learning progress, bar schedule on the home
+
+- Owner, with pictures: semester columns linked by a line and nodes again, everywhere; learning progress as one row per course that opens a list; the semester roadmap as a dated bar plan; the earlier gradient schedule card with the date strip shown again.
+- Career roadmap and planner: the curve strip is gone. Second-semester columns sit 40 lower, a grey elbow line and 8 px nodes join the headers. All full, state, folded-menu and loading boards.
+- Learning progress: new components Study Course (closed, open) and Study Line (six states). Six screens and the loading skeleton. The urgent item stays on top, unfinished courses are open, finished ones closed.
+- The sample picture had "1 / 2" next to "done" and a check next to "not watched". Counts and checks were made to agree instead of copied.
+- Home roadmap: bars 44 high with name and tag inside, a "today" tag with a small mark and a line, only the nearest event in strong blue. Layout and method taken, not the dark look. It replaced two shapes made earlier the same day.
+- The date-strip card is a second version of the home in the reference section. The default home keeps the sea card until the owner decides.
+- The owner changed the credit summary card to plain white during this round. Kept, documented, and all exports with that card refreshed.
+- Checks, pass: text under 12, overlapping text and text outside the frame on the five home roadmaps and six learning screens; section size after screens grew; player: fold, unfold, tab switch, home link to the roadmap on both homes, past-semester button, add-item panel, selecting a course.
+- Not run: a critic. Start dates of events are examples. One semester still holds 27 credits.
