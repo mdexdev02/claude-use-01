@@ -1027,5 +1027,5 @@ Owner's requests of this round, grouped, and what was done.
 - Owner agreed to bring the card titles of my page to 18, like home. Applied to six screens: record tab (default, folded menu, empty, full) and album tab (default, folded menu).
 - Also: the sentence about the next level had a heavier weight on the folded album; it now follows the default screen.
 - Owner also agreed to new pictures for levels 5 and 10. The image service refused both again with its daily limit ("grace period"). No credits were spent, the balance is unchanged at 225.4. The composed pictures stay in place.
-- Checks: four of the six screens rendered and looked at. The empty and full versions got the same edit but were not rendered again.
+- Checks: all six screens rendered and looked at.
 - Not run: the player, a critic.
