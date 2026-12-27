@@ -850,3 +850,14 @@ Owner's requests of this round, grouped, and what was done.
 - Seen, not changed: about 11,000 hugging frames on the other v4 screens have the same setting.
 - Player checks, pass: roadmap arrow on the default screen, folded screen opens. Not run: a critic.
 - Start dates on the bars are examples.
+
+## v4 Round 89 (2026-12-27) the semester roadmap as one rising path
+
+- Owner: the bar version is very ugly.
+- Cause, my reading: parts from four pictures in one card. Four rows in four looks, a black tag and line, hatching over text, and a long course bar that said little.
+- Three sketches drawn first (even pills, fading bars, one path with rising markers). Chosen: the path. One shape repeated, one accent, and the rise reads as progress.
+- Built: one 28 high path, a segment per event, a marker standing on each deadline, higher for later ones. The nearest one is larger and blue with the days left. Today is a white knob on the path.
+- The course bar is gone, courses are in the learning progress card. Count is 2 of 3 again, 4 of 5 on the full screen.
+- Component Roadmap Marker added, unused Roadmap Bar removed. Four home screens and the loading card changed.
+- Player checks, pass: roadmap arrow on the default, folded and full screens. Not run: a critic, the arrow on the open school links screen.
+- Dates are examples. Whether the cut content is fixed is still not confirmed by the owner.
