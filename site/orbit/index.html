@@ -196,10 +196,10 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 
 /* sections */
 .part{padding-top:clamp(88px,9vw,128px)}
-.head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
+.head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:start;margin-bottom:clamp(36px,4.5vw,64px)}
 h2{font-size:clamp(32px,4.4vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:650}
 h2 span{color:var(--mute)}
-.head>p{color:var(--soft);max-width:27em}
+.head>p{color:var(--soft);max-width:27em;padding-top:.7em}
 
 /* features: sticky stage (desktop), stacked (narrow) */
 .feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);align-items:start}
@@ -235,7 +235,7 @@ h2 span{color:var(--mute)}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
-.mst{display:none;margin-top:24px}
+.mst{display:none;margin-top:24px}@media (max-width:600px){.mst{margin-inline:-20px;border-radius:0;padding:16px 0 0 16px}}
 
 /* more */
 .part,.xtra,.end-band{scroll-margin-top:72px}
@@ -325,7 +325,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
    <div class="head">
     <h2>매일 여는<br><span>세 개의 화면.</span></h2>
-    <p>배정은 타임테이블, 현황은 진행 보드, 기록은 작업 목록. 화면마다 한 가지 일만 하고, 상태와 숫자는 어디서 보든 같습니다.</p>
+    <p>배정은 타임테이블, 현황은 진행 보드, 기록은 작업 목록. 화면마다 한&nbsp;가지 일만 하고, 상태와 숫자는 어디서 보든 같습니다.</p>
    </div>
    <div class="feat">
     <div class="steps" id="steps"></div>
