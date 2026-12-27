@@ -722,3 +722,16 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The old right half is hidden on the screen, not deleted.
 - Player checks, pass: all four tabs in turn, back to the missing requirements, scroll to the end.
 - Critic: not run.
+
+## v4 Round 77 (2026-12-27) floating island login, folding while dragging, one summary gradient
+
+- Owner said yes to four proposals from the last report.
+- Graduation roadmap: the step bars under the tables of three tabs are hidden (not deleted), they repeated the numbers of the table. Frames are now 900, 900 and 946 high.
+- Dragging: groups that cannot take the item fold by themselves, on the planner and on both roadmap tracks. The roadmap drop slot moved from about y 1008 to y 557, so it is on the first screen of a 900 px high window. After the drop the courses of the target semester stay folded, so the new item is visible.
+- The owner's gradient from the 1st track is now in the summary component, used by 14 screens. The archived copy keeps its white card.
+- Login: a new picture of a floating island with the mascot and a path past sprout, tree, flag and rocket. Two images generated, 4 credits, the second one is used.
+- The dark round spot behind the form is replaced by a sky that deepens to the right. White text measured 3.3 to 4.0 at first, then 4.7 to 5.2 in the export before the edge was softened.
+- The other onboarding steps keep the egg picture, because they lead to the hatching.
+- Player checks, pass: four graduation tabs and back, drag and drop on the planner and on both roadmap tracks, login to terms.
+- Critic: not run.
+- Owner, during the round: icons at 16 px. Counted on the page: 3,788 of 3,795 set icons already were. Fixed: six 12 px arrows on my page, six on the two home screens, eight 24 px icons on the AI answer guide, three 20 px search icons, and 15 lines from 1.2 to 1.3. Left: round arrows on the picture screens keep a 2 px line, the 28 px picture of the empty search result, the school shortcut set, and the owner's loose copies.
