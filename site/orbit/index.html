@@ -51,6 +51,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .try b{color:var(--ink);font-weight:600}
 .link{font-size:15px;font-weight:600;color:var(--ink);padding:10px 0;border-radius:4px}
 .link:hover{color:var(--brand)}.link:active{opacity:.6}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 16px;border-radius:999px;background:var(--bg);font-size:14.5px;font-weight:600;color:var(--ink);transition:background-color .15s,transform .1s}.pill svg{width:11px;height:11px}.pill:hover{background:#e9e9ee}.pill:active{transform:scale(.97)}
 
 /* stage + mock scaling */
 .stage{background:var(--surf);border-radius:var(--r);padding:clamp(20px,4.4vw,64px) clamp(20px,4.4vw,64px) 0;overflow:hidden;position:relative}
@@ -197,11 +198,16 @@ h2 span{color:var(--mute)}
 .step{transition:opacity .35s}
 .step:not(.on){opacity:.32}.step:not(.on):hover{opacity:.6}
 .step .k{display:block;width:100%;padding-top:20px;box-shadow:inset 0 2px 0 var(--line);transition:box-shadow .3s;border-radius:0}
-.step.on .k{box-shadow:inset 0 2px 0 var(--ink)}
+.step.on .k{box-shadow:inset 0 2px 0 var(--line)}
 .step h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.035em;font-weight:650;line-height:1.25}
 .step p{font-size:17px;margin-top:12px;max-width:24em;color:var(--soft)}
 .step ul{list-style:none;margin:20px 0 0;padding:0;font-size:16px;color:var(--soft)}
-.step li{padding:7px 0}
+.step li{padding:7px 0;cursor:default;transition:color .25s}
+.step.on li{cursor:pointer}.step.on li:not(.at){color:#9a9aa3}.step.on li:not(.at) b{color:#6b6b74}.step.on li:hover{color:var(--soft)}
+.step .k{position:relative}.step .k::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--ink);transition:width .5s}
+.step.on .k::after{width:var(--p,0%)}
+.spot{position:absolute;z-index:3;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 0 2px var(--brand),0 0 0 100vmax rgba(255,255,255,.4);transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.spot.on{opacity:1}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
 .pin{position:sticky;top:max(96px,calc(50vh - 300px));margin-right:calc((min(1280px,100vw - 2*max(5vw,20px)) - 100vw)/2)}
 .pin .stage{border-radius:var(--r) 0 0 var(--r)}
@@ -211,7 +217,7 @@ h2 span{color:var(--mute)}
 
 /* more */
 .xtra{background:var(--surf);margin-top:clamp(96px,10vw,152px);padding-block:clamp(72px,8vw,120px)}
-.mh{font-size:clamp(28px,3vw,44px)}
+.mh{font-size:clamp(32px,4.4vw,64px)}
 .more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,3vw,44px)}
 .col{display:grid;gap:12px;grid-template-rows:1fr 1fr}
 .card{background:var(--bg);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
@@ -222,15 +228,18 @@ h2 span{color:var(--mute)}
 .nl{display:flex;flex-direction:column;gap:6px}
 .nt{background:var(--surf);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;color:var(--soft)}
 .nt div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt{align-items:start}.nt i{margin-top:8px}.nt .ns{display:block;font-size:13.5px;color:#8e8e96;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.nt.new{background:#f4f2ff}
 .nt b{color:var(--ink);font-weight:600;margin-right:8px}
 .nt i{width:8px;height:8px;border-radius:50%}
-.nt small{font-size:13px;color:var(--mute);white-space:nowrap}
+.nt small{font-size:13px;color:var(--mute);white-space:nowrap;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
 .chips button:hover{background:var(--line)}.chips button:active{transform:scale(.96)}
 .chips button{transition:background-color .15s,transform .1s;height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips button.on,.chips button.on:hover{background:#ebe6ff;color:#5b45f5;font-weight:600}
-.sso{display:flex;gap:6px;margin-top:auto;padding-top:20px}
-.sso span{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:13.5px;font-weight:600}
+.sso{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:20px;max-width:360px}.sso .cd{grid-column:1/-1}
+.sso span{height:40px;padding:0 16px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.sso .cd{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:#9a9aa3;font-weight:500;justify-content:flex-start}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:#111;color:#fff}
 
 /* closing */
@@ -282,7 +291,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
   <div class="wrap">
-   <div class="stage"><div class="try"><p id="try-msg"></p><button class="link" id="try-btn" type="button">대신 보여 주기</button></div><div class="fit" data-crop=".8495"><div class="scene" id="hero-scene"></div></div></div>
+   <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="fit" data-crop=".8495"><div class="scene" id="hero-scene"></div></div></div>
   </div>
  </section>
 
@@ -304,14 +313,14 @@ footer a:hover{color:#fff}
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span>새 알림 2</span></div>
-      <div class="nt"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요</div><small>방금</small></div>
-      <div class="nt"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요</div><small>12분 전</small></div>
-      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요 · 일정 중복</div><small>25분 전</small></div>
-      <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요</div><small>40분 전</small></div>
+      <div class="nt new"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요<span class="ns">에어컨 설치 · 오늘 11:00 - 13:00</span></div><small>방금</small></div>
+      <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 · 10:30 - 12:00</span></div><small>12분 전</small></div>
+      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 · 일정 중복, 대기함으로 돌아감</span></div><small>25분 전</small></div>
+      <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 · 09:00 - 10:00</span></div><small>40분 전</small></div>
      </div></article>
     <div class="col">
      <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></article>
-     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오</span><span class="ap">Apple</span></div></article>
+     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오로 시작</span><span class="ap">Apple로 시작</span><span class="cd">회사 코드 입력</span></div></article>
     </div>
    </div>
    <p class="note">화면 속 이름과 일정은 예시입니다.</p>
@@ -379,6 +388,7 @@ const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class=
  `</tbody></table></div><div class="pgn">24건 중 7건 표시<div><span>${ic('l','width:12px;height:12px')}</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>${ic('r','width:12px;height:12px')}</span></div></div>`,'','s-ls');
 
 /* features */
+const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs'],['.tb .ctl:not(.sp):not(.dk)','.band','.tb .sp']];
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
@@ -386,7 +396,18 @@ const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,92,430,470]},{dsw:1280,d:[0,0,1280,6
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
-const show=i=>{if(i===cur)return;const first=cur<0;cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out')},first?0:180)};
+const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');requestAnimationFrame(()=>{spotAt(0);cycle()})},first?0:180)};
+const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';pf.appendChild(spot);
+let si=0,stmr=0;
+const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
+ const els=[...fs.querySelectorAll(SP[cur][j])];if(!els.length||innerWidth<=1080){spot.classList.remove('on');return}
+ const r0=pf.getBoundingClientRect();let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;els.slice(0,j===0&&cur===2?5:1).forEach(e=>{const r=e.getBoundingClientRect();x1=Math.min(x1,r.left);y1=Math.min(y1,r.top);x2=Math.max(x2,r.right);y2=Math.max(y2,r.bottom)});
+ const pad=8,w=x2-x1;if(w<20){x1-=(20-w)/2;x2=x1+20}
+ const L=Math.max(x1-r0.left-pad,2),T=Math.max(y1-r0.top-pad,2);spot.style.left=L+'px';spot.style.top=T+'px';spot.style.width=Math.min(x2-x1+pad*2,r0.width-L-2)+'px';spot.style.height=Math.min(y2-y1+pad*2,r0.height-T-2)+'px';spot.classList.add('on')};
+const cycle=()=>{clearInterval(stmr);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stmr=setInterval(()=>spotAt((si+1)%3),2800)};
+steps.addEventListener('pointerover',e=>{const l=e.target.closest('.step.on li');if(!l)return;spotAt([...l.parentElement.children].indexOf(l));clearInterval(stmr)});
+steps.addEventListener('pointerout',e=>{if(e.target.closest('.step.on ul')&&!e.relatedTarget?.closest?.('.step.on ul'))cycle()});
+addEventListener('resize',()=>spotAt(si));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
 [...steps.children].forEach(s=>io.observe(s));
 steps.addEventListener('click',e=>{const b=e.target.closest('.k');if(!b||innerWidth<=1080)return;const s=b.closest('.step');show(+s.dataset.i);s.scrollIntoView({block:'center'})});
@@ -419,14 +440,14 @@ function place(){
  toast('send','최유나 기사님께 배정했어요','기사 앱으로 알림을 보냈어요 · 에어컨 설치 11:00');
  msg('<b>배정 완료.</b> 기사가 수락하면 상태가 작업전으로 바뀝니다.');
  timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('ok','최유나 기사님이 작업을 수락했어요','에어컨 설치 · 11:00 - 13:00 · 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
- $('try-btn').textContent='다시 해 보기';
+ $('try-btn').lastChild.textContent='다시 해 보기';
 }
 const auto=()=>{if(done)return;$('hint').classList.add('gone');$('path').classList.add('gone');const d=rel(drop),c=rel(card);card.classList.add('back','held');cursor.style.opacity=0;card.style.left=(d.x+(d.w-c.w)/2)+'px';card.style.top=(d.y+(d.h-c.h)/2)+'px';drop.classList.add('hot');setTimeout(place,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
 function hero(){
  clearTimeout(timer);done=false;start=null;
  const sc=$('hero-scene');sc.innerHTML=timetable(true);
  brw=sc.firstElementChild;card=$('card');drop=$('drop');cursor=$('cur');
- msg('<b>직접 해 보세요.</b> 대기함의 작업을 기사의 빈 칸에 놓으면 배정됩니다.');$('try-btn').textContent='대신 보여 주기';
+ msg('<b>직접 해 보세요.</b> 대기함의 작업을 기사의 빈 칸에 놓으면 배정됩니다.');$('try-btn').lastChild.textContent='자동으로 보기';
  card.addEventListener('pointerdown',e=>{e.preventDefault();$('hint').classList.add('gone');$('path').classList.add('gone');card.setPointerCapture(e.pointerId);card.classList.add('held');card.classList.remove('back');cursor.style.opacity=0;start={px:e.clientX,py:e.clientY,x:parseFloat(card.style.left),y:parseFloat(card.style.top),m:0}});
  card.addEventListener('pointermove',e=>{if(!start)return;start.m=Math.max(start.m,Math.abs(e.clientX-start.px)+Math.abs(e.clientY-start.py));card.style.left=(start.x+(e.clientX-start.px)/K)+'px';card.style.top=(start.y+(e.clientY-start.py)/K)+'px';drop.classList.toggle('hot',over())});
  const up=()=>{if(!start)return;const tap=start.m<6;start=null;card.classList.remove('held');if(tap){auto();return}if(over()){place();return}drop.classList.remove('hot');card.classList.add('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.opacity=1};
