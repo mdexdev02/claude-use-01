@@ -41,7 +41,7 @@ nav .end{margin-left:auto;display:flex;gap:8px}
 /* hero */
 .hero{padding-top:clamp(40px,6vw,88px)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
-h1{font-size:clamp(44px,6.1vw,88px);line-height:1.04;letter-spacing:-.045em;font-weight:650}
+h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
 .lede{font-size:clamp(16px,1.3vw,18px);color:var(--soft);max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
@@ -58,7 +58,13 @@ h1{font-size:clamp(44px,6.1vw,88px);line-height:1.04;letter-spacing:-.045em;font
 .fit.crop{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 .scene{position:absolute;left:0;top:0;width:1280px;height:764px;transform-origin:0 0;transition:opacity .25s}
 .scene.out{opacity:0}
-.fit[data-main] .scene{width:1080px}.fit[data-main] .side{display:none}.fit[data-main] .app{grid-template-columns:minmax(0,1fr)}
+.fit[data-main] .scene{width:1080px}
+.ph .pg{padding:20px 18px 0}.ph .pg h4{font-size:19px}.ph .url{min-width:180px;transform:none}
+.ph .tb .ctl:not(.dk):nth-child(n+3){display:none}.ph .tb .ctl.dk{margin-left:auto}
+.ph .kp{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.ph .kp strong{margin-top:14px;font-size:28px}
+.ph .tabs{gap:14px;white-space:nowrap;overflow:hidden}.ph .live{flex-wrap:wrap;gap:4px 12px}
+.ph .s-bd .tbl :is(th,td):nth-child(2),.ph .s-bd .tbl :is(th,td):nth-child(5),.ph .s-ls .tbl :is(th,td):nth-child(n+4){display:none}
+.ph .band{font-size:12.5px;padding:0 14px;gap:8px}.ph .pgn div span:nth-child(n+5){display:none}.fit[data-main] .side{display:none}.fit[data-main] .app{grid-template-columns:minmax(0,1fr)}
 
 /* browser */
 .brw{position:absolute;inset:0;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 40px 90px -40px rgba(20,20,60,.35);overflow:hidden;color:#17171c;font-size:13px;letter-spacing:-.01em;line-height:1.4}
@@ -184,42 +190,45 @@ h2 span{color:var(--mute)}
 .steps{display:flex;flex-direction:column}
 .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
 .step:first-child{min-height:56vh;justify-content:flex-start;padding-top:12px}
-.step .k{display:block;width:100%;padding-top:20px;box-shadow:inset 0 1px 0 var(--line);color:var(--mute);transition:color .3s,box-shadow .3s;border-radius:0}
-.step .k:hover{color:var(--soft)}
-.step.on .k{color:var(--ink);box-shadow:inset 0 2px 0 var(--ink)}
+.step{transition:opacity .35s}
+.step:not(.on){opacity:.32}.step:not(.on):hover{opacity:.6}
+.step .k{display:block;width:100%;padding-top:20px;box-shadow:inset 0 2px 0 var(--line);transition:box-shadow .3s;border-radius:0}
+.step.on .k{box-shadow:inset 0 2px 0 var(--ink)}
 .step h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.035em;font-weight:650;line-height:1.25}
 .step p{font-size:17px;margin-top:12px;max-width:24em;color:var(--soft)}
 .step ul{list-style:none;margin:20px 0 0;padding:0;font-size:15px;color:var(--soft)}
-.step li{padding:10px 0;border-top:1px solid var(--line)}
+.step li{padding:7px 0}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
 .pin{position:sticky;top:max(96px,calc(50vh - 270px))}
-.pin .stage,.mst{padding:clamp(20px,3vw,44px) clamp(20px,3vw,44px) 0}
+.pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
+.pin .brw,.mst .brw{border-radius:14px 0 0 0}
 .mst{display:none;margin-top:24px}
 
 /* more */
-.more{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:clamp(72px,8vw,120px)}
-.card{background:var(--surf);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;min-height:clamp(300px,26vw,360px);overflow:hidden}
-.card h3{font-size:18px;font-weight:650;letter-spacing:-.02em}
-.card p{font-size:15px;color:var(--soft);margin-top:6px;max-width:22em}
-.card .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:28px}
-.big{font-size:clamp(56px,5.4vw,80px);font-weight:250;letter-spacing:-.05em;line-height:.9}
-.big small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--mute);margin-left:8px}
-.frag{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.nt{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.nt i{width:7px;height:7px;border-radius:50%;flex:none}
-.nt:nth-child(2){opacity:.7}.nt:nth-child(3){opacity:.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:180px}
-.chips span{height:32px;padding:0 13px;border-radius:999px;background:var(--bg);font-size:13px;display:inline-flex;align-items:center;color:var(--soft)}
+.mh{font-size:clamp(28px,3vw,44px);margin-top:clamp(96px,10vw,152px)}
+.more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,3vw,44px)}
+.col{display:grid;gap:12px}
+.card{background:var(--surf);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card.wide{gap:28px;justify-content:space-between}
+.card h3{font-size:20px;font-weight:650;letter-spacing:-.025em}
+.card p{font-size:15.5px;color:var(--soft);max-width:24em}
+.nl{display:flex;flex-direction:column;gap:6px}
+.nt{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px 1fr auto;gap:14px;align-items:center;color:var(--soft)}
+.nt b{color:var(--ink);font-weight:600;margin-right:8px}
+.nt i{width:8px;height:8px;border-radius:50%}
+.nt small{font-size:13px;color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.chips span{height:34px;padding:0 14px;border-radius:999px;background:var(--bg);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips span.on{background:#ebe6ff;color:#5b45f5;font-weight:600}
-.sso{display:flex;flex-direction:column;gap:6px;width:150px}
-.sso span{height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600}
+.sso{display:flex;gap:6px;margin-top:auto;padding-top:20px}
+.sso span{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:13.5px;font-weight:600}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:#111;color:#fff}
 
 /* closing */
 .end-band{margin-top:clamp(96px,12vw,176px);background:var(--navy);color:#f4f4f7}
-.close{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(72px,9vw,136px)}
+.close{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(64px,7vw,104px)}
 .close h2{font-size:clamp(36px,5vw,76px)}
-.close h2 span{color:#8c8b9e}
+.close h2 span{color:#a3a2b8}
 .close p{color:#b3b2c2;margin-bottom:24px;max-width:26em}
 .close .cta{margin:0}
 footer{border-top:1px solid #2e2d3c;padding-block:28px 36px;font-size:13px;color:#8c8b9e;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
@@ -233,11 +242,11 @@ footer a:hover{color:#fff}
  .pin{display:none}.mst{display:block}
  .step,.step:first-child{min-height:0;padding:0 0 56px}
  .step .k{cursor:default}
- .step .k,.step.on .k{color:var(--ink);box-shadow:inset 0 2px 0 var(--ink)}
+ .step:not(.on){opacity:1}.step .k,.step.on .k{box-shadow:inset 0 2px 0 var(--ink)}
 }
 @media(max-width:760px){
  nav ul{display:none}
- .more{grid-template-columns:minmax(0,1fr);gap:20px}
+ .more{grid-template-columns:minmax(0,1fr)}.nt{grid-template-columns:8px 1fr;font-size:14px}.nt small{grid-column:2}
  :root{--r:22px}
 }
 @media(max-width:480px){nav .end .sec{display:none}.cta .btn{flex:1 1 100%}}
@@ -276,15 +285,21 @@ footer a:hover{color:#fff}
    </div>
    <div class="feat">
     <div class="steps" id="steps"></div>
-    <div class="pin"><div class="stage"><div class="fit" data-crop="1" data-main="1"><div class="scene" id="feat-scene" role="img"></div></div></div></div>
+    <div class="pin"><div class="stage"><div class="fit" data-main="1" data-key="0"><div class="scene" id="feat-scene" role="img"></div></div></div></div>
    </div>
+   <h2 class="mh">알림부터 로그인까지,<br><span>필요한 만큼만.</span></h2>
    <div class="more">
-    <article class="card"><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오면 바로 알려 줍니다.</p>
-     <div class="foot"><div class="big">5<small>가지 알림</small></div><div class="frag" aria-hidden="true"><div class="nt"><i style="background:#5b45f5"></i>최유나 기사님이 수락했어요</div><div class="nt"><i style="background:#ee9a12"></i>보일러 교체 시간이 바뀌었어요</div><div class="nt"><i style="background:#3a9a2a"></i>후드 청소를 마쳤어요</div></div></div></article>
-    <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p>
-     <div class="foot"><div class="big">3<small>가지 유형</small></div><div class="chips" aria-hidden="true"><span>설치</span><span class="on">점검</span><span>수리</span></div></div></article>
-    <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p>
-     <div class="foot"><div class="big">2<small>개 계정</small></div><div class="sso" aria-hidden="true"><span class="kk">카카오로 시작</span><span class="ap">Apple로 시작</span></div></div></article>
+    <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
+     <div class="nl" aria-label="알림 예시">
+      <div class="nt"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요</div><small>방금</small></div>
+      <div class="nt"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요</div><small>12분 전</small></div>
+      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요 · 일정 중복</div><small>25분 전</small></div>
+      <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요</div><small>40분 전</small></div>
+     </div></article>
+    <div class="col">
+     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="chips" aria-hidden="true"><span>설치</span><span class="on">점검</span><span>수리</span><span>A/S</span></div></article>
+     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오</span><span class="ap">Apple</span></div></article>
+    </div>
    </div>
    <p class="note">화면 속 이름과 일정은 예시입니다.</p>
   </div>
@@ -313,7 +328,7 @@ const ic=(n,s='')=>`<svg class="ic" viewBox="0 0 16 16" style="${s}" aria-hidden
 const side=on=>`<aside class="side"><div class="logo"><i style="background:#fff"></i>Orbit</div><div class="srch">${ic('srch')}검색</div>`+
  [['cal','타임테이블'],['list','작업 목록'],['board','진행 보드'],['ppl','조직 설정']].map(([i,t])=>`<div class="mi ${t===on?'on':''}">${ic(i)}${t}</div>`).join('')+
  `<hr><div class="mi">${ic('bell')}알림함</div><div class="mi">${ic('user')}마이페이지</div><div class="prof"><em>${ic('user')}</em><div>오르빗<small><b>총 관리자</b> · OO건설</small></div>${ic('out','margin-left:auto;width:18px;height:18px;color:#9a9aa8')}</div></aside>`;
-const browser=(url,on,body,extra='')=>`<div class="brw"><div class="chrome"><i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${url}</div></div><div class="app">${side(on)}<div class="pg">${body}</div></div>${extra}</div>`;
+const browser=(url,on,body,extra='',cls='')=>`<div class="brw ${cls}"><div class="chrome"><i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${url}</div></div><div class="app">${side(on)}<div class="pg">${body}</div></div>${extra}</div>`;
 
 /* timetable: hours 09-17 */
 const X=h=>(h-9)/8*100;
@@ -334,7 +349,7 @@ const timetable=hero=>{
  const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
   `<div class="hint" id="hint">빈 칸으로 끌어 놓아 보세요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
   `<div class="toast" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
- return browser('timetable','타임테이블',body,extra);
+ return browser('timetable','타임테이블',body,extra,'s-tt');
 };
 const chip=k=>`<span class="c c-${{등록:'reg',배정됨:'asg',작업전:'rdy',작업중:'doing',완료:'done',거절:'no',지연:'no'}[k]}">${k}</span>`;
 const board=()=>browser('board','진행 보드',`<h4>진행 보드</h4><div class="live">2026년 10월 21일 (오늘)<span style="display:inline-flex;align-items:center;gap:6px"><i></i>실시간 갱신 중</span></div>`+
@@ -342,23 +357,23 @@ const board=()=>browser('board','진행 보드',`<h4>진행 보드</h4><div clas
  `<div class="sub">작업 상태</div><div class="tabs">${[['전체',24],['배정됨',2],['작업전',2],['작업중',8],['완료',10]].map(([t,n],i)=>`<span class="${i?'':'on'}">${t}<b>${n}</b></span>`).join('')}</div>`+
  `<table class="tbl"><thead><tr><th>상태</th><th>고객</th><th>작업</th><th>시간</th><th>담당 기사</th></tr></thead><tbody>`+
  [[['등록'],'박서준','인덕션 수리','09:00 - 11:00','박대리 기사'],[['배정됨'],'김하늘','에어컨 설치','09:30 - 10:30','김주임 기사'],[['작업전'],'이도현','배관 점검','10:00 - 12:00','이과장 기사'],[['작업중','지연'],'최수아','보일러 교체','10:30 - 11:30','최대리 기사'],[['작업중'],'정민호','식기세척기 설치','13:00 - 15:00','정주임 기사'],[['완료'],'오지환','정수기 점검','15:00 - 17:00','오과장 기사'],[['거절'],'서유진','가스레인지 교체','16:00 - 17:00','서주임 기사']]
- .map(([s,c,n,t,w])=>`<tr><td>${s.map(chip).join('')}</td><td class="m">${c}</td><td class="n">${n}</td><td class="m">${t}</td><td class="m">${w}</td></tr>`).join('')+`</tbody></table>`);
+ .map(([s,c,n,t,w])=>`<tr><td>${s.map(chip).join('')}</td><td class="m">${c}</td><td class="n">${n}</td><td class="m">${t}</td><td class="m">${w}</td></tr>`).join('')+`</tbody></table>`,'','s-bd');
 const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class="tb">${['상태','담당기사','작업유형','기간','등록자'].map(t=>`<span class="ctl">${t} ${ic('chev')}</span>`).join('')}<span class="ctl sp">작업내역 출력</span><span class="ctl dk">${ic('plus')}새 작업 등록</span></div>`+
  `<div class="band">${ic('box','width:18px;height:18px')}대기함 잔여 · 거절 작업<span>대기 5건 · 거절 1건</span></div>`+
  `<div class="lst"><table class="tbl"><thead><tr><th>작업명</th><th>상태</th><th>담당기사</th><th>작업유형</th><th>예정시간</th><th>등록자</th><th>최근 수정일</th></tr></thead><tbody>`+
  [['배관 설치',['배정됨'],'박대리 기사','설치','09:00 - 11:00','10분 전'],['에어컨 설치',['배정됨'],'김주임 기사','설치','09:30 - 10:30','1시간 전'],['인덕션 설치',['등록','거절'],'이과장 기사','설치','10:00 - 12:00','3시간 전'],['보일러 설치',['등록'],'최대리 기사','설치','10:30 - 11:30','어제'],['후드 설치',['작업전'],'정주임 기사','설치','13:00 - 15:00','2일 전'],['정수기 점검',['작업중'],'오과장 기사','점검','14:00 - 15:30','2일 전'],['온수기 수리',['완료'],'한대리 기사','수리','15:00 - 16:00','3일 전']]
  .map(([n,s,w,k,t,u])=>`<tr><td class="n" style="font-weight:500">${n}</td><td>${s.map(chip).join('')}</td><td>${w}</td><td>${k}</td><td class="m">${t}</td><td class="m">김운영</td><td class="m">${u}</td></tr>`).join('')+
- `</tbody></table></div><div class="pgn">24건 중 7건 표시<div><span>${ic('l','width:12px;height:12px')}</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>${ic('r','width:12px;height:12px')}</span></div></div>`);
+ `</tbody></table></div><div class="pgn">24건 중 7건 표시<div><span>${ic('l','width:12px;height:12px')}</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>${ic('r','width:12px;height:12px')}</span></div></div>`,'','s-ls');
 
 /* features */
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
+const VIEW=[{d:[0,0,820,560],p:[0,92,430,470]},{d:[0,0,820,560],p:[0,0,440,600],sw:440},{d:[0,0,820,560],p:[0,0,440,560],sw:440}];
 const steps=$('steps'),fs=$('feat-scene');
-steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-crop="1" data-main="1"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
+steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
-const show=i=>{if(i===cur)return;cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out')},cur<0?0:180)};
-show(0);
+const show=i=>{if(i===cur)return;const first=cur<0;cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out')},first?0:180)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
 [...steps.children].forEach(s=>io.observe(s));
 steps.addEventListener('click',e=>{const b=e.target.closest('.k');if(!b||innerWidth<=1080)return;const s=b.closest('.step');show(+s.dataset.i);s.scrollIntoView({block:'center'})});
@@ -369,13 +384,14 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild,dm=!!f.dataset.main,narrow=!dm&&w<760,k=dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph&&V.sw||1080,k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);return}const dm=!!f.dataset.main,narrow=!dm&&w<760,k=dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
+show(0);
 
 /* drag-to-assign demo */
 let card,drop,brw,cursor,home={x:0,y:0},done=false,start=null,timer=0;
 const rel=el=>{const a=el.getBoundingClientRect(),b=brw.getBoundingClientRect();return{x:(a.left-b.left)/K,y:(a.top-b.top)/K,w:a.width/K,h:a.height/K}};
-function park(){const t=$('toast');if(t){const narrow=VW<1200;t.style.right=narrow?'auto':'';t.style.left=narrow?(VX+(VW-340)/2)+'px':''}if(done||!drop)return;const d=rel(drop);home={x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';const h=$('hint');if(h){h.style.left=(home.x+4)+'px';h.style.top=(home.y-48)+'px'}}
+function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop);home={x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';const h=$('hint');if(h){h.style.left=(home.x+4)+'px';h.style.top=(home.y-48)+'px'}}
 const over=()=>{const c=rel(card),d=rel(drop),cx=c.x+c.w/2,cy=c.y+c.h/2;return cx>d.x-30&&cx<d.x+d.w+30&&cy>d.y-26&&cy<d.y+d.h+26};
 const msg=h=>{$('try-msg').innerHTML=h};
 const toast=(icn,h,sub)=>{const t=$('toast');t.classList.add('swap');setTimeout(()=>{$('t-ic').innerHTML=ic(icn,'width:18px;height:18px');$('t-h').textContent=h;$('t-s').textContent=sub;t.classList.remove('swap')},220)};
