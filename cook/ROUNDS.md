@@ -615,7 +615,7 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 ## v4 Round 67 (2026-12-27) island screens, full-screen pictures, one name
 
 - Owner: the island screen looks bad, research how games and agencies do it and design from that. Then: pictures should fill the whole background, not half. Name is 김한성, track is 1트랙 · 기업경영.
-- Looked at: 98 official screenshots of ten games, 15 store pictures of two apps, one award-level 3D website opened live. A screen library was not available (paid plan) and one site did not finish drawing here.
+- Looked at: 98 official screenshots of ten games, 12 store pictures of two apps, one award-level 3D website opened live. A screen library was not available (paid plan) and one site did not finish drawing here.
 - Taken from them: the place name lies on the ground or water of the scene itself, the next stages are marked on the map, one short line, one button. No card with paragraphs.
 - Changed: card removed on all four islands. The name is a thick toy letter shape on the sea, drawn in perspective. The other islands carry grade signs, white for passed years. Two of the three sentences are gone because the picture and the name already say them.
 - The 1st-year island now shows all four islands with the dotted path.
