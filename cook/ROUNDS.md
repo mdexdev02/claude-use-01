@@ -607,7 +607,7 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - 65: owner saw overlapping rows on 13-L again and called the two lists different designs. The old row component and the calendar are deleted. A new component, Study Card, is used for every state of lectures and assignments; only its background colour changes. Tabs are pills. No calendar: each card already carries its deadline.
 - The overlap was never reproduced here, so the cause is not proven. The parts that showed it no longer exist in the file.
 - 66: search field in the add-item panel is white. Credits and points are blue pills, the category a grey pill, the semester plain text. The planner uses the same card.
-- Player checks, pass: bell, name, log out, 건너뛰기 or 알림 설정하기 on the 3rd-year island, 시작하기 path, terms window, both learning tabs, hide and show again on both lists, open the add-item panel, drag on the roadmap and the planner.
-- Not clicked: links to the school site, islands of the 1st and 4th year.
+- Player checks, pass: bell, name, log out, 알림 설정하기 on the 3rd-year island, 요약으로 돌아가기, terms window, both learning tabs, hide and show again on both lists, open the add-item panel, drag on the roadmap and the planner.
+- Not clicked: links to the school site, 건너뛰기, 시작하기 on the check screen, islands of the 1st and 4th year.
 - Exports: the learning, add-item, planner, home and login pictures are current. The other pictures still show a thin outline on the selected sidebar row.
 - Critic: not run.
