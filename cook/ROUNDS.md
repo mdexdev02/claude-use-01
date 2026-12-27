@@ -735,3 +735,8 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: four graduation tabs and back, drag and drop on the planner and on both roadmap tracks, login to terms.
 - Critic: not run.
 - Owner, during the round: icons at 16 px. Counted on the page: 3,788 of 3,795 set icons already were. Fixed: six 12 px arrows on my page, six on the two home screens, eight 24 px icons on the AI answer guide, three 20 px search icons, and 15 lines from 1.2 to 1.3. Left: round arrows on the picture screens keep a 2 px line, the 28 px picture of the empty search result, the school shortcut set, and the owner's loose copies.
+
+## v4 Round 78 (2026-12-27) check circles at 16 px
+
+- Owner pointed at a 24 px check circle on the graduation roadmap and asked for 16. All 11 circles on the three tabs (1st track, 2nd track, missing requirements) changed, gap to the label 12 to 8. Row height stays 32, frame heights unchanged.
+- Looked at in still images only. Critic: not run.
