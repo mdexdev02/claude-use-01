@@ -772,4 +772,16 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 
 - Owner said yes: the blue lettering logo now uses the primary colour variable (#2855E5) in place of the picture's own #457CBD. All 66 placements follow (checked by reading the fills).
 - The header component's sample name is now 김한성 too; all 57 headers show it.
-- Player check, pass: header logo and the course row link. Critic: not run.
+- Player check, pass: the course row link, with the blue logo visible in the header. The logo press itself was last tested in round 81. Critic: not run.
+
+## v4 Round 83 (2026-12-27) menu with a card column beside it, new page header
+
+- Owner sent a dashboard picture and asked for the same shape for what opens beside the menu, the same header, and a similar menu.
+- New components: Side Row, Side Menu, Side Card, Side Panel (three states), Page Header. The 56 live screens were switched; the kept copy and the owner's loose copy still use the old parts.
+- Beside the menu: the grey panel widens from 248 to 476 and shows white cards; the opened row splits into a white pill and a round close button; the page behind is blurred.
+- Header: place pill, three icons (notices, to-do, learning progress), search at the right. No line, no logo. Name, photo and log out moved into the menu.
+- Card lines use figures already shown on other screens. A facility count was dropped because two screens disagree (44 in the list, 49 in the search window).
+- Fixed on the way: pressing an empty part of the opened menu closed it; the to-do pop-up screen had its background 67 px too high; ten "home" back links that repeated the new pill are hidden.
+- Player checks, pass: open all three groups, switch between groups, close by row, by outside press, empty press keeps it open, planner pill opens the panel, home pill, roadmap and course cards, notices, to-do, learning progress, search, log out, logo, name to my page, course row to the outlined course on both tracks.
+- Not checked: each of the 21 school links by pressing (their addresses were copied from the old list). All seven cards and the top right close icon were pressed, pass. Critic: not run.
+- Open: about 25 exported stills still show the older menu.
