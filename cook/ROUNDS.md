@@ -839,3 +839,14 @@ Owner's requests of this round, grouped, and what was done.
 - The owner's edit on the two points cards (number close to the title) was kept and copied to the other states.
 - Player checks, pass: next class, third class, roadmap arrow, default and folded screens. Audit: no text under 12, no unlocked hover layer, no arrow without a link.
 - Not run: a critic. Gone from home: the five-stage island path, the two track chips, the main-roadmap switch.
+
+## v4 Round 88 (2026-12-27) the semester roadmap as bars
+
+- Owner: the tick ruler is vague and does not suit a roadmap. Take the layout from their earlier bar timeline and the look from three reference pictures. Also: text and the ring look cut on their screen.
+- Built: months on top with weak dotted lines, bars from start to deadline stepping down, a dark "today" tag with a line, hatching on the part of a bar after today, "4 days left" beside the nearest bar.
+- Three states only: done (white, line, check), in progress (pale blue), nearest (solid blue). New component Roadmap Bar on the design system page.
+- Count is now 2 of 4, because the courses have a bar of their own and the count must match what is visible.
+- Cut content: inner layout frames had clipping on. Turned off on six home screens (464 frames, then the outer two on five screens), Study Time and Page Header. Server renders never showed the fault, so only the owner's editor can confirm it.
+- Seen, not changed: about 11,000 hugging frames on the other v4 screens have the same setting.
+- Player checks, pass: roadmap arrow on the default screen, folded screen opens. Not run: a critic.
+- Start dates on the bars are examples.
