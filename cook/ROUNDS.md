@@ -675,3 +675,25 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: arrow on both tracks and with the add-item panel open, also after scrolling to the right end. The other seven arrows were read back, not clicked. Home card looked at in the player; the second home screen only as an export.
 - The owner was editing the credit card on the 1st track screen at the same time (blue gradient). Left as it is.
 - Critic: not run.
+
+## v4 Round 73 (2026-12-27) login and onboarding without a card
+
+- Owner sent a game start screen: onboarding, with its input fields, should feel like that.
+- The white card is gone on login, terms, sign-up done and student record. Title, fields, a 200 px button and step dots sit straight on the picture. Round arrows at the sides go back and, on the four islands, both ways.
+- New components: Round Arrow, Step Dots, Onboarding Field, Onboarding Check, Onboarding Info Row.
+- The pictures are the ones we had. No new picture was generated.
+- Player checks, pass: login, agree to all, sign-up done, student record, terms window, three taps on the egg, hatching, islands forward to the 4th and back one. Also single terms and the arrow back to login. Not clicked: skip, and the arrow back from the student record.
+- Critic: not run.
+
+## v4 Round 74 (2026-12-27) learning progress table, roadmap cards
+
+- Owner on learning progress: the worst. The boxed cards grouped by state are replaced by one table: a row per course, a column per state, thin lines only. The summary and the tabs are now one pair of cards.
+- Every state is still there: due, due today, overdue, done, late, closed, hidden.
+- Owner on the roadmap: the current semester looks like the others, a selection is only an outline, and the items use the card of the add-item panel (handle, name, pills). Done on every live roadmap screen.
+- Credits per course are the example value 3학점. Categories of some extracurricular items are examples too. The "1학기" text was left out because the column title says it.
+- Found in the player and fixed: after selecting a semester the course names were cut off, because the name had no fixed height.
+- The handle is hidden on the read-only roadmap of another track.
+- Roadmap screens grew, so frames below y 5000 moved down 560 as one block, and the section 참고 / 14 로드맵 상태 grew upwards by 432.
+- Known: on a 900 px high window the drop slot on the 1st track is below the fold.
+- Player checks, pass: select a semester, select an item, fold and unfold, arrow to 1학년 1학기, add-item panel, drag and drop on both tracks, both learning tabs, 숨기기, back to home. The external buttons were pressed, the opened page was not looked at.
+- Critic: not run.
