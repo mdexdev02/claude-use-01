@@ -39,14 +39,14 @@ nav .end{margin-left:auto;display:flex;gap:8px}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
 
 /* hero */
-.hero{padding-top:clamp(32px,4.4vw,64px)}
+.hero{padding-top:clamp(28px,3.4vw,48px)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:end}
 h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
 .lede{font-size:clamp(16px,1.3vw,18px);color:var(--soft);max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 .try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:-8px 0 clamp(12px,1.6vw,20px);font-size:16px;color:var(--ink);min-height:44px}
-.hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px);padding-bottom:clamp(20px,4.4vw,64px)}
+.hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px);padding-bottom:clamp(20px,2.6vw,36px)}
 .hero .fit{border-radius:0 0 14px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 
 .try b{color:var(--ink);font-weight:600}
@@ -220,7 +220,7 @@ h2 span{color:var(--mute)}
 .pin{position:sticky;top:max(88px,calc(50vh - 250px))}
 .pin .stage{padding:20px!important}.pin .fit{--fb:0px;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
 .pin .scene{transition:opacity .3s,translate .3s,transform .9s cubic-bezier(.2,.7,.2,1)}
-#hero-scene:not(.hz) .brw{bottom:auto;height:649px}
+#hero-scene:not(.hz) .brw{bottom:auto;height:504px}#hero-scene:not(.hz) .mi{height:39px}#hero-scene:not(.hz) .side .logo{margin-bottom:12px}#hero-scene:not(.hz) .side{padding-bottom:12px}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
@@ -305,7 +305,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
   <div class="wrap">
-   <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="fit" data-crop=".8495"><div class="scene" id="hero-scene"></div></div></div>
+   <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="fit" data-crop=".66"><div class="scene" id="hero-scene"></div></div></div>
   </div>
  </section>
 
@@ -439,7 +439,7 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.58),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.58),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(hz?.85:(+f.dataset.crop||1)))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 show(0);
 
