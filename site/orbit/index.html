@@ -290,7 +290,7 @@ footer a:hover{color:#fff}
 }
 @media(max-width:760px){
  nav ul{display:none}
- .more{grid-template-columns:minmax(0,1fr)}.nt{font-size:14px;padding:13px 14px;gap:10px}
+ .more{grid-template-columns:minmax(0,1fr)}.nt{font-size:14px;padding:13px 14px;gap:10px}.nt div{white-space:normal}
  :root{--r:22px}
 }
 @media(max-width:480px){nav .end .sec{display:none}.cta .btn{flex:1 1 100%}}
@@ -419,7 +419,7 @@ const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs'],['.tb .ctl:not
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
-const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,600],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440}];
+const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,590],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392}];
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
