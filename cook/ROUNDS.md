@@ -1085,3 +1085,9 @@ Owner's requests of this round, grouped, and what was done.
 - Not run: a critic; each of the 18 buildings one by one; the reservation links; the way in from the side menu (its link target did not change).
 - The map picture is enlarged from small tiles, so it looks slightly soft at the large size.
 - Owner asked what the difference is between the status card and the tabs on the graduation roadmap. Read, not changed: the cells lead to the same three screens as the tabs.
+
+## v4 Round 108 (2026-12-27) graduation roadmap: status card is display only
+
+- Owner noticed that the status card and the tabs below it do the same thing, and agreed to keep the switch in the tabs only.
+- Removed the links from the card on ten graduation roadmap screens. The card on the career roadmap and planner keeps its links, because those pages have no such tabs.
+- Checks in the player: two cells on the common tab and one on the missing-requirements tab do nothing; the card on the career roadmap still opens the graduation roadmap; three tab presses change the screen. The other eight screens were checked by reading their links only.
