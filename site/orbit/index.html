@@ -128,6 +128,9 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .b-asg{background:#e8e8ec}.b-asg::before{background:#9a9aa2}.b-asg .st{background:#e2ecff;color:#2a62d4}
 .b-doing{background:#fdecd2}.b-doing::before{background:#ee9a12}.b-doing .st{background:#ee9a12;color:#fff}
 .b-done{background:#e3f3de}.b-done::before{background:#3a9a2a}.b-done .st{background:#cdebc4;color:#2d8420}
+.hz .side,.hz .rail,.hz .now,.hz .who em{display:none}.hz .app,.hz .tt{grid-template-columns:minmax(0,1fr)}
+.hz .gh,.hz .gr{grid-template-columns:84px minmax(0,1fr);overflow:hidden}.hz .who{padding:0 10px;font-size:13px;position:relative;z-index:2;background:#fff}.hz .gh>div:first-child{position:relative;z-index:2;background:#f3f3f6}
+.hz .lane,.hz .hrs{width:800px;margin-left:-100px}.hz .tb .seg,.hz .tb .dk{display:none}
 .now{position:absolute;top:40px;bottom:0;width:1.5px;background:#a99cff;pointer-events:none}
 .now::before{content:"";position:absolute;top:-3px;left:-2.25px;width:6px;height:6px;border-radius:50%;background:#7b69ff}
 .rail{background:var(--navy);border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:18px;gap:16px;font-size:12px;text-align:center;line-height:1.35}
@@ -431,7 +434,7 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.64),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,narrow=!dm&&w<760,k=dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.64),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 show(0);
 
@@ -452,7 +455,7 @@ function place(){
  const b=lane.lastElementChild;$('qn').textContent='4건';
  toast('send','최유나 기사님께 배정했어요','기사 앱으로 알림을 보냈어요 · 에어컨 설치 11:00');
  msg('<b>배정 완료.</b> 기사가 수락하면 상태가 작업전으로 바뀝니다.');
- timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('ok','최유나 기사님이 작업을 수락했어요','에어컨 설치 · 11:00 - 13:00 · 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
+ timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('grp','최유나 기사님이 작업을 수락했어요','에어컨 설치 · 11:00 - 13:00 · 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
  $('try-btn').lastChild.textContent='다시 해 보기';
 }
 const auto=()=>{if(done)return;$('hint').classList.add('gone');$('path').classList.add('gone');const d=rel(drop),c=rel(card);card.classList.add('back','held');cursor.style.opacity=0;card.style.left=(d.x+(d.w-c.w)/2)+'px';card.style.top=(d.y+(d.h-c.h)/2)+'px';drop.classList.add('hot');setTimeout(place,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
