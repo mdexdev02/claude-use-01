@@ -217,7 +217,7 @@ h2 span{color:var(--mute)}
 .pin{position:sticky;top:max(88px,calc(50vh - 250px))}
 .pin .stage{padding:20px!important}.pin .fit{border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
 .pin .scene{transition:opacity .3s,translate .3s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.pin .brw{border-radius:0!important}
+.pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
 .mst{display:none;margin-top:24px}
@@ -408,7 +408,7 @@ const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
 const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
-const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';
+const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';const fch=document.createElement('div');fch.className='chrome fch';fch.setAttribute('aria-hidden','true');pf.appendChild(fch);const URL3=['timetable','board','jobs'];
 let si=0,stmr=0;
 const off=el=>{let x=0,y=0;while(el&&el!==fs){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]};
 const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
@@ -418,8 +418,8 @@ const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySel
  if(x2-x1<20){const c=(x1+x2)/2;x1=c-10;x2=c+10}
  const pad=8,SL=Math.max(3,x1-pad),ST=Math.max(3,y1-pad);spot.style.left=SL+'px';spot.style.top=ST+'px';spot.style.width=Math.min(x2+pad,fs.offsetWidth-3)-SL+'px';spot.style.height=Math.min(y2+pad,677)-ST+'px';spot.classList.add('on');
  const W=pf.clientWidth,H=pf.clientHeight,SW=fs.offsetWidth,SH=680,k0=Math.max(W/SW,H/SH,W/(SW-200)),rw=x2-x1,rh=y2-y1;
- const z=Math.max(k0,Math.min(1,W/(rw+64),H/(rh+120)));
- let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if(x1>=200)tx=Math.min(tx,-200*z);tx=Math.max(tx,W-SW*z);const ty=Math.min(0,Math.max(H-SH*z,H/2-(y1+rh/2)*z));
+ const z=Math.max(k0,Math.min(1,W/(rw+64),(H-44)/(rh+100)));
+ let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if(x1>=200)tx=Math.min(tx,-200*z);tx=Math.max(tx,W-SW*z);const ty=Math.min(44-44*z,Math.max(H-SH*z,44+(H-44)/2-(y1+rh/2)*z));fch.innerHTML=`<i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${URL3[cur]}</div>`;
  fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;};
 const cycle=()=>{clearInterval(stmr);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stmr=setInterval(()=>spotAt((si+1)%3),2800)};
 steps.addEventListener('pointerover',e=>{const l=e.target.closest('.step.on li');if(!l)return;spotAt([...l.parentElement.children].indexOf(l));clearInterval(stmr)});

@@ -142,3 +142,11 @@ Time: 18:06 to 18:12 | total elapsed 1.1h
 Changes: 가장자리 흐림 제거, 틀 비율 0.58(확대 최소 배율이 사이드바를 항상 완전히 숨기도록 W/(1280-200)), 진행 보드는 카드 4개 전체를 한 번에(잘린 카드 없음), 활성 불릿 왼쪽에 보라 막대(화면의 보라 테두리와 연결), 무대 세로 가운데 조정.
 Measured: 오류 0, 가로 스크롤 없음, 끌기/탭/자동 통과.
 Decisions: 알림 점 색 5개는 상태 의미(거절 빨강, 완료 초록 등, 제품 칩과 같은 색)라 유지.
+Critics r14 (opus / sonnet): layout 80/74, typography 79/76, color 85/85, fidelity 84/82, staging 75/68, interaction 80/77.
+
+## Round 15
+
+Time: 18:09 to 18:14 | total elapsed 1.2h
+Changes: 기능 화면 주소창을 확대 레이어 밖으로 빼서 고정(확대해도 주소창이 잘리지 않음, 단계마다 주소가 timetable/board/jobs로 바뀜), 확대 가운데 기준을 주소창 아래 영역으로.
+Measured: 오류 0, 가로 스크롤 없음, 끌기/탭/자동 통과.
+Critics: not run this round (r14 점수 정체, 비용 조절로 두 라운드마다 실행).
