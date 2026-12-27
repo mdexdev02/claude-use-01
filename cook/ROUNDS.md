@@ -665,3 +665,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Trade-off: nothing on the left edge says that past semesters are there.
 - Player checks, pass: scroll left to 1학년 1학기 and right to 졸업 준비, both tabs, scroll on the other-track example, open the add-item panel, drag to the slot and drop on both tracks. After letting go, the prototype needs one click on the dragged card, as before.
 - Critic: not run.
+
+## v4 Round 72 (2026-12-27) time left on home, arrow to past semesters
+
+- Owner: the time left at the top right of the next class card is in an odd place. It now sits beside the label "다음 수업", right above 13:00. Two home screens.
+- Fixed on the way: the card said 2시간 40분, but the timeline says 10:18, so it is 2시간 42분.
+- Owner: also fix the missing hint for past semesters. A 28 px round arrow (new component Board Arrow) sits on the left edge of the board on 10 career roadmap screens and scrolls to 1학년 1학기.
+- Prototype limit: the arrow stays visible at the left end. In the product it should hide there.
+- Player checks, pass: arrow on both tracks and with the add-item panel open, also after scrolling to the right end. The other seven arrows were read back, not clicked. Home card looked at in the player; the second home screen only as an export.
+- The owner was editing the credit card on the 1st track screen at the same time (blue gradient). Left as it is.
+- Critic: not run.
