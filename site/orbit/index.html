@@ -201,6 +201,8 @@ h2 span{color:var(--mute)}
 .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
 .step:first-child{min-height:56vh;justify-content:flex-start;padding-top:12px}
 .step{transition:opacity .35s}
+@media (min-width:1081px){.step{justify-content:flex-start!important;padding-block:0!important;min-height:70vh!important}.si{position:sticky;top:calc(50vh - 110px);padding-block:24px}.step:last-child{min-height:50vh!important}}
+@media (max-width:1080px){.step li{padding-left:0!important}.step li::before{display:none}}
 .step:not(.on){opacity:.32}.step:not(.on):hover{opacity:.6}
 .step .k{display:block;width:100%;padding-top:20px;box-shadow:inset 0 2px 0 var(--line);transition:box-shadow .3s;border-radius:0}
 .step.on .k{box-shadow:inset 0 2px 0 var(--line)}
@@ -216,7 +218,7 @@ h2 span{color:var(--mute)}
 .spot.on{opacity:1}.spot.jump{transition:opacity .3s}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
 .pin{position:sticky;top:max(88px,calc(50vh - 250px))}
-.pin .stage{padding:20px!important}.pin .fit{border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
+.pin .stage{padding:20px!important}.pin .fit{--fb:0px;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
 .pin .scene{transition:opacity .3s,translate .3s,transform .9s cubic-bezier(.2,.7,.2,1)}
 #hero-scene:not(.hz) .brw{bottom:auto;height:649px}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
@@ -405,9 +407,9 @@ const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs'],['.tb .ctl:not
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
-const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,92,430,470]},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,600],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440}];
+const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,600],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440}];
 const steps=$('steps'),fs=$('feat-scene');
-steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
+steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
 const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
 const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';const fch=document.createElement('div');fch.className='chrome fch';fch.setAttribute('aria-hidden','true');pf.appendChild(fch);const URL3=['timetable','board','jobs'];
@@ -422,7 +424,7 @@ const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySel
  const W=pf.clientWidth,H=pf.clientHeight,SW=fs.offsetWidth,SH=680,k0=Math.max(W/SW,H/SH,W/(SW-200)),rw=x2-x1,rh=y2-y1;
  const z=Math.max(k0,Math.min(1,W/(rw+64),(H-44)/(rh+100)));
  let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if(x1>=200)tx=Math.min(tx,-200*z);tx=Math.max(tx,W-SW*z);const ty=Math.min(44-44*z,Math.max(H-SH*z,44+(H-44)/2-(y1+rh/2)*z));fch.innerHTML=`<i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${URL3[cur]}</div>`;
- fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;};
+ fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;pf.style.setProperty('--fb',ty>H-SH*z+2?'48px':'0px')};
 const cycle=()=>{clearInterval(stmr);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stmr=setInterval(()=>spotAt((si+1)%3),2800)};
 steps.addEventListener('pointerover',e=>{const l=e.target.closest('.step.on li');if(!l)return;spotAt([...l.parentElement.children].indexOf(l));clearInterval(stmr)});
 steps.addEventListener('pointerout',e=>{if(e.target.closest('.step.on ul')&&!e.relatedTarget?.closest?.('.step.on ul'))cycle()});
@@ -437,7 +439,7 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.58),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(w*.58),z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 show(0);
 
