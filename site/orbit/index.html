@@ -235,6 +235,7 @@ h2 span{color:var(--mute)}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
+.mst .rg{box-shadow:0 0 0 2px #fff,0 0 0 4px #5b45f5,0 0 0 9px rgba(91,69,245,.14);transition:box-shadow .3s}
 .mst{display:none;margin-top:24px}@media (max-width:600px){.mst{margin-inline:-20px;border-radius:0;padding:16px 16px 0}.mst .brw{border-radius:14px 14px 0 0}}
 
 /* more */
@@ -465,6 +466,13 @@ const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
 const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(Math.max(w*.58,Math.min(innerHeight-300,w*.68)));f.closest('.pin').style.top=Math.max(88,Math.round((innerHeight-H-40)/2+36))+'px';const z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(hz?.85:(+f.dataset.crop||1)))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
+/* phone: each step's mockup acts out its key verb once it is in view */
+const MA=[null,
+ m=>{const el=m.querySelector('.kp .late');if(el){el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl','rg')}},
+ m=>{const c=m.querySelector('.tb .ctl');if(c&&!c.classList.contains('fon')){c.dataset.h=c.innerHTML;c.classList.add('fon');c.innerHTML='상태: 등록 '+ic('chev');c.classList.add('rg')}m.querySelectorAll('.tbl tbody tr').forEach(tr=>tr.classList.toggle('dim',![...tr.children[1].querySelectorAll('.c')].some(x=>x.textContent==='등록')))}];
+const MR=[null,m=>m.querySelector('.kp .late')?.classList.remove('rg'),m=>{const c=m.querySelector('.tb .ctl.fon');if(c){c.innerHTML=c.dataset.h;c.classList.remove('fon','rg')}m.querySelectorAll('.tbl tr.dim').forEach(t=>t.classList.remove('dim'))}];
+const mio=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target,i=+m.dataset.i;if(!MA[i])return;clearTimeout(m._t);if(e.isIntersecting)m._t=setTimeout(()=>MA[i](m),700);else MR[i](m)}),{threshold:.6});
+document.querySelectorAll('.step').forEach(st=>{const m=st.querySelector('.mst');if(m){m.dataset.i=st.dataset.i;mio.observe(m)}});
 show(0);
 
 /* drag-to-assign demo */
