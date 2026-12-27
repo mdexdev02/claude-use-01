@@ -229,12 +229,14 @@ h2 span{color:var(--mute)}
 @keyframes mt{from{opacity:0;transform:translateY(-4px)}}.spot.jump{transition:opacity .3s}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
 .pin{position:sticky;top:max(88px,calc(50vh - 250px))}
-.pin .stage{padding:20px!important}.pin .fit{--fb:0px;--fr:0px;--fl:0px;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent),linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent),linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-composite:intersect;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
+.pin .stage{padding:20px 0 20px 20px!important}.pin .fit{border-radius:14px 0 0 14px!important}.pin .fit{--fb:0px;--fr:0px;--fl:0px;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent),linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 calc(100% - var(--fb)),transparent),linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-composite:intersect;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
 .pin .scene{transition:opacity .3s,translate .3s,transform .9s cubic-bezier(.2,.7,.2,1)}
 #hero-scene:not(.hz) .brw{bottom:auto;height:502px}#hero-scene:not(.hz) .mi{height:39px}#hero-scene:not(.hz) .side .logo{margin-bottom:12px}#hero-scene:not(.hz) .side{padding-bottom:12px}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
+.mst .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+.o-top{position:relative;z-index:6;overflow:visible!important;clip-path:inset(0 0 -64px 0)}
 .mst .rg{box-shadow:0 0 0 2px #fff,0 0 0 4px #5b45f5,0 0 0 9px rgba(91,69,245,.14);transition:box-shadow .3s}
 .mst{display:none;margin-top:24px}@media (max-width:600px){.mst{margin-inline:-20px;border-radius:0;padding:16px 16px 0}.mst .brw{border-radius:14px 14px 0 0}}
 
@@ -428,9 +430,9 @@ const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');a
 const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';const fch=document.createElement('div');fch.className='chrome fch';fch.setAttribute('aria-hidden','true');pf.appendChild(fch);const URL3=['timetable','board','jobs'];
 let si=0,stmr=0;
 const off=el=>{let x=0,y=0;while(el&&el!==fs){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]};
-const actTT=(on)=>{const b=fs.querySelector('.gr .blk');if(!b)return;const seg=fs.querySelectorAll('.seg span');
- if(on&&!b.dataset.l){b.dataset.l=b.style.left;b.dataset.t=b.querySelector('small').textContent;const g=document.createElement('div');g.className='gslot';g.style.left=b.style.left;g.style.width=b.style.width;b.before(g);b.style.left=X(11)+'%';b.querySelector('small').textContent='11:00 - 12:30';const t=document.createElement('div');t.className='mt';t.style.left=X(11)+'%';t.innerHTML='<i></i>김민수 기사님께 변경 알림을 보냈어요';b.after(t);seg[0]?.classList.remove('on');seg[1]?.classList.add('on')}
- if(!on&&b.dataset.l){b.style.left=b.dataset.l;b.querySelector('small').textContent=b.dataset.t;delete b.dataset.l;fs.querySelectorAll('.gslot,.mt').forEach(e=>e.remove());seg[1]?.classList.remove('on');seg[0]?.classList.add('on')}};
+const actTT=(on,r=fs)=>{const b=r.querySelector('.gr .blk');if(!b)return;const seg=r.querySelectorAll('.seg span');
+ if(on&&!b.dataset.l){b.dataset.l=b.style.left;b.dataset.t=b.querySelector('small').textContent;const g=document.createElement('div');g.className='gslot';g.style.left=b.style.left;g.style.width=b.style.width;b.before(g);b.style.left=X(11)+'%';b.querySelector('small').textContent='11:00 - 12:30';const t=document.createElement('div');t.className='mt';t.style.left=X(11)+'%';t.innerHTML='<i></i>김민수 기사님께 변경 알림을 보냈어요';b.after(t);b.parentElement.parentElement.classList.add('o-top');seg[0]?.classList.remove('on');seg[1]?.classList.add('on')}
+ if(!on&&b.dataset.l){b.style.left=b.dataset.l;b.querySelector('small').textContent=b.dataset.t;delete b.dataset.l;r.querySelectorAll('.gslot,.mt').forEach(e=>e.remove());r.querySelectorAll('.o-top').forEach(e=>e.classList.remove('o-top'));seg[1]?.classList.remove('on');seg[0]?.classList.add('on')}};
 const rowsBy=(col,word)=>{let n=0;[...fs.querySelectorAll('.tbl tbody tr')].forEach(tr=>{const v=!word||[...tr.children[col].querySelectorAll('.c')].some(c=>c.textContent===word);tr.classList.toggle('dim',!v);n+=v});const g=fs.querySelector('.pgn');if(g&&g.firstChild.nodeType===3)g.firstChild.textContent=word?`등록 상태 ${n}건 표시`:'24건 중 7건 표시'};
 const ACT={
  '0-1':{in:()=>actTT(true),out:()=>actTT(false),move:1},
@@ -449,7 +451,7 @@ let stw=0;const spotAt=(j,late)=>{si=j;if(innerWidth>1080&&!late&&act(cur+'-'+j)
  const W=pf.clientWidth,H=pf.clientHeight,SW=fs.offsetWidth,SH=680,k0=Math.max(W/SW,H/SH,W/(SW-200)),rw=x2-x1,rh=y2-y1;
  const z=Math.max(k0,Math.min(1,W/(rw+64),(H-44)/(rh+100)));
  let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if(x1>=200){tx=Math.min(tx,-200*z);if((x2+8)*z-200*z<=W-24||rw*z>W-48)tx=-200*z}tx=Math.max(tx,W-SW*z);const ty=Math.min(44-44*z,Math.max(H-SH*z,44+(H-44)*.42-(y1+rh/2)*z));fch.innerHTML=`<i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${URL3[cur]}</div>`;
- {const vr=(W-tx)/z-6,vl=-tx/z+6,cl=Math.max(SL,vl),cr=Math.min(Math.min(x2+pad,fs.offsetWidth-3),vr);spot.style.left=cl+'px';spot.style.width=Math.max(20,cr-cl)+'px'}fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;pf.style.setProperty('--fb',ty>H-SH*z+2?'48px':'0px');pf.style.setProperty('--fr',tx>W-SW*z+2?'40px':'0px');pf.style.setProperty('--fl',tx<-232*z-2?'48px':'0px')};
+ {const vr=(W-tx)/z-6,vl=-tx/z+6,cl=Math.max(SL,vl),cr=Math.min(Math.min(x2+pad,fs.offsetWidth-3),vr);spot.style.left=cl+'px';spot.style.width=Math.max(20,cr-cl)+'px'}fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;pf.style.setProperty('--fb',ty>H-SH*z+2?'48px':'0px');pf.style.setProperty('--fr','0px');pf.style.setProperty('--fl',tx<-232*z-2?'48px':'0px')};
 const cycle=()=>{clearInterval(stmr);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stmr=setInterval(()=>spotAt((si+1)%3),2800)};
 steps.addEventListener('pointerover',e=>{const l=e.target.closest('.step.on li');if(!l)return;spotAt([...l.parentElement.children].indexOf(l));clearInterval(stmr)});
 steps.addEventListener('pointerout',e=>{if(e.target.closest('.step.on ul')&&!e.relatedTarget?.closest?.('.step.on ul'))cycle()});
@@ -467,10 +469,10 @@ let K=1,VX=0,VW=1280;
 const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(Math.max(w*.58,Math.min(innerHeight-300,w*.68)));f.closest('.pin').style.top=Math.max(88,Math.round((innerHeight-H-40)/2+36))+'px';const z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(hz?.85:(+f.dataset.crop||1)))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 /* phone: each step's mockup acts out its key verb once it is in view */
-const MA=[null,
+const MA=[m=>actTT(true,m),
  m=>{const el=m.querySelector('.kp .late');if(el){el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl','rg')}},
  m=>{const c=m.querySelector('.tb .ctl');if(c&&!c.classList.contains('fon')){c.dataset.h=c.innerHTML;c.classList.add('fon');c.innerHTML='상태: 등록 '+ic('chev');c.classList.add('rg')}m.querySelectorAll('.tbl tbody tr').forEach(tr=>tr.classList.toggle('dim',![...tr.children[1].querySelectorAll('.c')].some(x=>x.textContent==='등록')))}];
-const MR=[null,m=>m.querySelector('.kp .late')?.classList.remove('rg'),m=>{const c=m.querySelector('.tb .ctl.fon');if(c){c.innerHTML=c.dataset.h;c.classList.remove('fon','rg')}m.querySelectorAll('.tbl tr.dim').forEach(t=>t.classList.remove('dim'))}];
+const MR=[m=>actTT(false,m),m=>m.querySelector('.kp .late')?.classList.remove('rg'),m=>{const c=m.querySelector('.tb .ctl.fon');if(c){c.innerHTML=c.dataset.h;c.classList.remove('fon','rg')}m.querySelectorAll('.tbl tr.dim').forEach(t=>t.classList.remove('dim'))}];
 const mio=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target,i=+m.dataset.i;if(!MA[i])return;clearTimeout(m._t);if(e.isIntersecting)m._t=setTimeout(()=>MA[i](m),700);else MR[i](m)}),{threshold:.6});
 document.querySelectorAll('.step').forEach(st=>{const m=st.querySelector('.mst');if(m){m.dataset.i=st.dataset.i;mio.observe(m)}});
 {const nn=$('nnew'),nc=$('ncount');if(nn&&nc&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');nn.classList.add('pre');nc.textContent='새 알림 1';
