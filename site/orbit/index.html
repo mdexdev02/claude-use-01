@@ -46,7 +46,8 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 .try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:-8px 0 clamp(12px,1.6vw,20px);font-size:16px;color:var(--ink);min-height:44px}
-.hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px)}
+.hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px);padding-bottom:clamp(20px,4.4vw,64px)}
+.hero .fit{border-radius:0 0 14px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 
 .try b{color:var(--ink);font-weight:600}
 .link{font-size:15px;font-weight:600;color:var(--ink);padding:10px 0;border-radius:4px}
@@ -322,6 +323,7 @@ footer a:hover{color:#fff}
       <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 · 10:30 - 12:00</span></div><small>12분 전</small></div>
       <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 · 일정 중복, 대기함으로 돌아감</span></div><small>25분 전</small></div>
       <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 · 09:00 - 10:00</span></div><small>40분 전</small></div>
+      <div class="nt"><i style="background:#9a9aa3"></i><div><b>배정</b>강지호 기사님께 보일러 교체를 배정했어요<span class="ns">보일러 교체 · 10:30 - 12:00</span></div><small>1시간 전</small></div>
      </div></article>
     <div class="col">
      <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="set"><div class="sr"><span>기사</span><div class="chips" aria-hidden="true"><i>김민수</i><i>최유나</i><i>이도윤</i><i>+4</i></div></div><div class="sr"><span>작업 유형</span><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></div></div></article>
@@ -413,7 +415,7 @@ const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySel
  const pad=8,SL=Math.max(3,x1-pad),ST=Math.max(3,y1-pad);spot.style.left=SL+'px';spot.style.top=ST+'px';spot.style.width=Math.min(x2+pad,fs.offsetWidth-3)-SL+'px';spot.style.height=Math.min(y2+pad,677)-ST+'px';spot.classList.add('on');
  const W=pf.clientWidth,H=pf.clientHeight,SW=fs.offsetWidth,SH=680,k0=Math.max(W/SW,H/SH),rw=x2-x1,rh=y2-y1;
  const z=Math.max(k0,Math.min(1,W/(rw+120),H/(rh+120)));
- let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if((x2+48)*z<=W)tx=0;else if(x1>=200)tx=Math.min(tx,-200*z);tx=Math.max(tx,W-SW*z);const ty=Math.min(0,Math.max(H-SH*z,H/2-(y1+rh/2)*z));
+ let tx=Math.min(0,Math.max(W-SW*z,W/2-(x1+rw/2)*z));if(x1>=200)tx=Math.min(tx,-200*z);tx=Math.max(tx,W-SW*z);const ty=Math.min(0,Math.max(H-SH*z,H/2-(y1+rh/2)*z));
  fs.style.transform=`translate(${tx}px,${ty}px) scale(${z})`};
 const cycle=()=>{clearInterval(stmr);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stmr=setInterval(()=>spotAt((si+1)%3),2800)};
 steps.addEventListener('pointerover',e=>{const l=e.target.closest('.step.on li');if(!l)return;spotAt([...l.parentElement.children].indexOf(l));clearInterval(stmr)});

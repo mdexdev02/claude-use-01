@@ -36,7 +36,7 @@ const URL = 'file:///home/user/claude-use-01/site/orbit/index.html';
   // tour: viewport shots while scrolling (true sticky behaviour)
   await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(400);
   const H = await p.evaluate(() => document.documentElement.scrollHeight); let k = 0;
-  for (let y = 0; y < H; y += 800) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(450); await p.screenshot({ path: `${out}/tour${String(k++).padStart(2, '0')}.png` }); }
+  for (let y = 0; y < H; y += 800) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(1300); await p.screenshot({ path: `${out}/tour${String(k++).padStart(2, '0')}.png` }); }
   console.log('desk height', await p.evaluate(() => document.documentElement.scrollHeight));
   // tablet + mobile
   for (const [n, w, h] of [['T1', 820, 1180], ['M1', 390, 844]]) {
