@@ -953,3 +953,16 @@ Owner's requests of this round, grouped, and what was done.
 - Six screens and the loading screen. The empty and offline screens have no card.
 - Checks, pass: counts against the lists, both tabs in the player, overlaps.
 - Not run: a critic.
+
+## v4 Round 98 (2026-12-27) period bars on the home roadmap, earned credits, past semesters disabled
+
+- Owner: the half ring looked as if 76 credits were filled. The big number is now 54, the value of the blue line, with "76 needed" below. The owner restyled the number on the default home meanwhile (54 dark, 76 blue); the other homes follow that.
+- Owner: write how many credits are there, not how many are needed, on the right of the four rows. Now 18 / 39, 15 / 39, 18 / 31, 3 / 21.
+- Owner: points do not show how long something took. The curve with points became one bar per item from start to end date. New component Roadmap Period. New screen 13-C with seven items, three of them running at once; the "full" home uses the same card. The loading home follows.
+- Owner: the arrow spacing of the "view all" links is off, and some still showed only an arrow. All homes in the file already held the text link; no arrow-only card was found on the pages searched (design, design system, references). The arrow stood 6 px inside the card edge and 10 px from the text. Fixed in the component.
+- Owner: past semesters should be disabled in the choices. Three popups: past ones are grey and do nothing; the current semester stays open.
+- The "to-do registration" screen in the home section moved down to make room for 13-C.
+- Found and fixed: the running bars were first filled past today; the colour now changes exactly at the today line.
+- Checks, pass, in the player: both card links on 13-C open the right roadmap; in "change semester" a past semester does nothing and 3rd year 1st semester closes the popup. No overlaps in the home section.
+- Not run: a critic; the other two semester popups were checked by reading their links, not by clicking.
+- Dates of the roadmap items are examples.
