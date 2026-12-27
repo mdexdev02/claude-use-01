@@ -39,15 +39,15 @@ nav .end{margin-left:auto;display:flex;gap:8px}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
 
 /* hero */
-.hero{padding-top:clamp(40px,6vw,88px)}
+.hero{padding-top:clamp(32px,4.4vw,64px)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
 h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
 .lede{font-size:clamp(16px,1.3vw,18px);color:var(--soft);max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 .try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:-8px 0 clamp(12px,1.6vw,20px);font-size:15px;color:var(--soft);min-height:44px}
-.hero .stage{margin-top:clamp(40px,5vw,72px);padding-top:clamp(16px,2.4vw,28px)}
-.hero .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(48px,8vw,120px);background:linear-gradient(rgba(243,243,245,0),var(--surf));pointer-events:none;z-index:2}
+.hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px)}
+
 .try b{color:var(--ink);font-weight:600}
 .link{font-size:15px;font-weight:600;color:var(--ink);padding:10px 0;border-radius:4px}
 .link:hover{color:var(--brand)}.link:active{opacity:.6}
@@ -56,8 +56,8 @@ h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font
 .stage{background:var(--surf);border-radius:var(--r);padding:clamp(20px,4.4vw,64px) clamp(20px,4.4vw,64px) 0;overflow:hidden;position:relative}
 .fit{position:relative;overflow:hidden}
 .fit.crop{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
-.scene{position:absolute;left:0;top:0;width:1280px;height:764px;transform-origin:0 0;transition:opacity .25s}
-.scene.out{opacity:0}
+.scene{position:absolute;left:0;top:0;width:1280px;height:764px;transform-origin:0 0;transition:opacity .3s,translate .3s}
+.scene.out{opacity:0;translate:0 8px}
 .fit[data-main] .scene{width:1080px}
 .ph .pg{padding:20px 18px 0}.ph .pg h4{font-size:19px}.ph .url{min-width:180px;transform:none}
 .ph .tb .ctl:not(.dk):nth-child(n+3){display:none}.ph .tb .ctl.dk{margin-left:auto}
@@ -135,8 +135,8 @@ h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font
 .drop.hot{animation:none;background:rgba(91,69,245,.12);border-color:#5b45f5}
 .drag{position:absolute;width:212px;height:64px;transform:rotate(-2.5deg) scale(1.08);box-shadow:0 18px 40px -12px rgba(30,20,90,.35),0 0 0 1px rgba(20,20,40,.08);border-radius:10px;z-index:3;cursor:grab;touch-action:none;transition:transform .2s,box-shadow .2s}
 .drag:hover{transform:rotate(-2.5deg) scale(1.12)}
-.hint{position:absolute;z-index:6;background:#17171c;color:#fff;font-size:13px;font-weight:600;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
-.hint::after{content:"";position:absolute;left:28px;bottom:-5px;width:10px;height:10px;background:#17171c;transform:rotate(45deg);border-radius:2px}
+.hint{position:absolute;z-index:6;background:#5b45f5;color:#fff;font-size:13px;font-weight:600;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.hint::after{content:"";position:absolute;left:28px;bottom:-5px;width:10px;height:10px;background:#5b45f5;transform:rotate(45deg);border-radius:2px}
 .hint.gone{opacity:0}
 .drag.held{cursor:grabbing;transform:rotate(-1deg) scale(1.05);box-shadow:0 28px 50px -14px rgba(30,20,90,.45),0 0 0 1px rgba(91,69,245,.3);transition:transform .2s,box-shadow .2s}
 .drag.back{transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),transform .2s}
@@ -146,7 +146,7 @@ h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font
 .land{animation:land .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes land{from{transform:scale(1.06);box-shadow:0 0 0 3px rgba(91,69,245,.35)}to{transform:none;box-shadow:0 0 0 0 rgba(91,69,245,0)}}
 .toast{position:absolute;right:96px;top:500px;width:340px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -16px rgba(20,20,60,.3),0 0 0 1px rgba(20,20,40,.06);display:grid;grid-template-columns:36px 1fr;gap:12px;z-index:5;font-size:12.5px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.toast.swap{transform:translateY(-8px);opacity:0}
+.toast.swap,.toast.wait{transform:translateY(-8px);opacity:0}
 .toast em{width:36px;height:36px;border-radius:10px;background:#ebe7ff;display:grid;place-items:center;color:#5b45f5}
 .toast b{display:block;font-size:13px;margin-bottom:2px}
 .toast small{color:#8a8a93}
@@ -196,10 +196,11 @@ h2 span{color:var(--mute)}
 .step.on .k{box-shadow:inset 0 2px 0 var(--ink)}
 .step h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.035em;font-weight:650;line-height:1.25}
 .step p{font-size:17px;margin-top:12px;max-width:24em;color:var(--soft)}
-.step ul{list-style:none;margin:20px 0 0;padding:0;font-size:15px;color:var(--soft)}
+.step ul{list-style:none;margin:20px 0 0;padding:0;font-size:16px;color:var(--soft)}
 .step li{padding:7px 0}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
-.pin{position:sticky;top:max(96px,calc(50vh - 270px))}
+.pin{position:sticky;top:max(96px,calc(50vh - 300px));margin-right:calc((min(1280px,100vw - 2*max(5vw,20px)) - 100vw)/2)}
+.pin .stage{border-radius:var(--r) 0 0 var(--r)}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
 .mst{display:none;margin-top:24px}
@@ -213,7 +214,8 @@ h2 span{color:var(--mute)}
 .card h3{font-size:20px;font-weight:650;letter-spacing:-.025em}
 .card p{font-size:15.5px;color:var(--soft);max-width:24em}
 .nl{display:flex;flex-direction:column;gap:6px}
-.nt{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px 1fr auto;gap:14px;align-items:center;color:var(--soft)}
+.nt{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;color:var(--soft)}
+.nt div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nt b{color:var(--ink);font-weight:600;margin-right:8px}
 .nt i{width:8px;height:8px;border-radius:50%}
 .nt small{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -225,7 +227,7 @@ h2 span{color:var(--mute)}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:#111;color:#fff}
 
 /* closing */
-.end-band{margin-top:clamp(96px,12vw,176px);background:var(--navy);color:#f4f4f7}
+.end-band{margin-top:clamp(80px,9vw,128px);background:var(--navy);color:#f4f4f7}
 .close{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(64px,7vw,104px)}
 .close h2{font-size:clamp(36px,5vw,76px)}
 .close h2 span{color:#a3a2b8}
@@ -246,7 +248,7 @@ footer a:hover{color:#fff}
 }
 @media(max-width:760px){
  nav ul{display:none}
- .more{grid-template-columns:minmax(0,1fr)}.nt{grid-template-columns:8px 1fr;font-size:14px}.nt small{grid-column:2}
+ .more{grid-template-columns:minmax(0,1fr)}.nt{font-size:14px;padding:13px 14px;gap:10px}
  :root{--r:22px}
 }
 @media(max-width:480px){nav .end .sec{display:none}.cta .btn{flex:1 1 100%}}
@@ -273,7 +275,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
   <div class="wrap">
-   <div class="stage"><div class="try"><p id="try-msg"></p><button class="link" id="try-btn" type="button">대신 보여 주기</button></div><div class="fit" data-crop=".86"><div class="scene" id="hero-scene"></div></div></div>
+   <div class="stage"><div class="try"><p id="try-msg"></p><button class="link" id="try-btn" type="button">대신 보여 주기</button></div><div class="fit" data-crop=".8495"><div class="scene" id="hero-scene"></div></div></div>
   </div>
  </section>
 
@@ -348,7 +350,7 @@ const timetable=hero=>{
  `<div class="now" style="left:calc(122px + (100% - 122px) * ${(50/60)/8})"></div></div><div class="rail"><svg class="ic" viewBox="0 0 16 16" style="width:18px;height:18px" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 2.5v11"/></svg><div><b ${hero?'id="qn"':''}>5건</b><br>대기함</div></div></div>`;
  const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
   `<div class="hint" id="hint">빈 칸으로 끌어 놓아 보세요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
-  `<div class="toast" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
+  `<div class="toast wait" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
  return browser('timetable','타임테이블',body,extra,'s-tt');
 };
 const chip=k=>`<span class="c c-${{등록:'reg',배정됨:'asg',작업전:'rdy',작업중:'doing',완료:'done',거절:'no',지연:'no'}[k]}">${k}</span>`;
@@ -369,7 +371,7 @@ const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class=
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
-const VIEW=[{d:[0,0,820,560],p:[0,92,430,470]},{d:[0,0,820,560],p:[0,0,440,600],sw:440},{d:[0,0,820,560],p:[0,0,440,560],sw:440}];
+const VIEW=[{d:[0,0,1080,600],p:[0,92,430,470]},{d:[0,0,1080,640],p:[0,0,440,600],sw:440},{d:[0,0,1080,640],p:[0,0,440,560],sw:440}];
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
@@ -394,7 +396,7 @@ const rel=el=>{const a=el.getBoundingClientRect(),b=brw.getBoundingClientRect();
 function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop);home={x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';const h=$('hint');if(h){h.style.left=(home.x+4)+'px';h.style.top=(home.y-48)+'px'}}
 const over=()=>{const c=rel(card),d=rel(drop),cx=c.x+c.w/2,cy=c.y+c.h/2;return cx>d.x-30&&cx<d.x+d.w+30&&cy>d.y-26&&cy<d.y+d.h+26};
 const msg=h=>{$('try-msg').innerHTML=h};
-const toast=(icn,h,sub)=>{const t=$('toast');t.classList.add('swap');setTimeout(()=>{$('t-ic').innerHTML=ic(icn,'width:18px;height:18px');$('t-h').textContent=h;$('t-s').textContent=sub;t.classList.remove('swap')},220)};
+const toast=(icn,h,sub)=>{const t=$('toast');t.classList.add('swap');t.classList.remove('wait');setTimeout(()=>{$('t-ic').innerHTML=ic(icn,'width:18px;height:18px');$('t-h').textContent=h;$('t-s').textContent=sub;t.classList.remove('swap')},220)};
 function place(){
  done=true;card.remove();cursor.style.opacity=0;drop.remove();
  const lane=$('lane-t');lane.insertAdjacentHTML('beforeend',blk(11,13,'asg','에어컨 설치','11:00 - 13:00','배정됨','land'));
