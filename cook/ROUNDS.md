@@ -785,3 +785,22 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: open all three groups, switch between groups, close by row, by outside press, empty press keeps it open, planner pill opens the panel, home pill, roadmap and course cards, notices, to-do, learning progress, search, log out, logo, name to my page, course row to the outlined course on both tracks.
 - Not checked: each of the 21 school links by pressing (their addresses were copied from the old list). All seven cards and the top right close icon were pressed, pass. Critic: not run.
 - Open: about 25 exported stills still show the older menu.
+
+## v4 Round 84 (2026-12-27) onboarding in the sea, roadmap line, study order, dialogs, states
+
+Owner's requests of this round, grouped, and what was done.
+
+- Login and sign-up (11 screens): first the right side was one flat tone; the owner then explained that the empty space should come from the picture itself, "그게 바다인거고". Now one picture: the owner's own island art, cut out, on a sea drawn in code that runs on to the right and gets calmer and deeper there. No image credits used. White text on that sea measures 5.15 to 1 at the lowest point. Form centred on the right half, logo centred at the top, translucent dark button as a component. Island screens lost the game look.
+- Roadmap, planner, home: layered curve in the primary colour with a today marker and a dark pill. The owner changed the blur and the pill on home; the same look was carried to the other boards.
+- Learning progress: nearest open deadline first and largest, then overdue in red, then the rest; finished work below. Tab counts match the visible rows. Home shows 4 / 9.
+- Dialogs rebuilt without full-width lines (radius 20, padding 24, buttons together at the right). Weekly schedule dialog rebuilt.
+- Header and menu: logo left, notices, name and log out right, no search. Menu can be folded; the state stays while moving between screens. Icons on all school links.
+- Three states per page: offline, empty, full (13 pages; settings only offline).
+- Hover and press through one State Layer on pressable parts. Page titles 20 Bold. Top gap inside cards 20.
+- Home: journey card, credit ring, semester line with month marks and days left. Certificates: one table instead of eight cards. Facility count 49.
+- Found while exporting: the menu ran past the page bottom on 22 screens, one screen stood outside its section, "인증 기준 보기" had no link. All fixed.
+- Player checks, pass: login, agree to all, sign-up done; certificate link; roadmap drag sideways and down on both tracks; planner drag; tabs, folds, retry, dialogs listed in earlier steps of this round.
+- Known limit: on the roadmap, dragging a card upward scrolls the list instead of lifting the card (prototype behaviour).
+- Typeface for island titles: the KIMM face exists only in Light and Bold and its guide forbids changing the weight, so no in-between weight was made. The owner is to choose.
+- Not checked: every one of the 21 school links, hover inside dialogs, other days of the weekly schedule. Critic: not run.
+- Open: the grey part of the home credit ring (owner's edit) stops at three quarters of the circle, so 68 of 130 looks larger than it is. Islands 1, 2 and 4, the menu and some other stills are from earlier rounds.
