@@ -1016,8 +1016,8 @@ Owner's requests of this round, grouped, and what was done.
 - The owner had already set one card title to 18 medium by hand, so the other titles follow that weight. New text style Title/Card.
 - Applied to seven home versions and the loading screen. The title row is 20 high, so the visible top gap is 20; before it was 12 plus a 32 high row.
 - Numbers of 24 and larger that were light are medium now, also outside home: my page, learning progress, track comparison, certification, map cards. The text styles Number/Hero and Number/Display changed with them.
-- Found and fixed: the big number turned light again after moving the roadmap to another semester; the two activity scores on my page stood 14 px apart in height; a cut month label showed at the right end of the roadmap card on three homes.
-- Checks: a script measured the distance of every card's content to its edges on all eight screens, none closer than 20. In the player: roadmap moved to the next semester, "see all" of roadmap and learning progress, hover on two map buildings.
+- Found and fixed: the big number turned light again after moving the roadmap to another semester; the two activity scores on my page stood 18 px apart in height; a cut month label showed at the right end of the roadmap card on three homes.
+- Checks: a script checked the left, right and bottom distance of every card's direct content on all eight screens, with 1 px tolerance, and found none under 20; the top was checked by eye. In the player: roadmap moved to the next semester, "see all" of roadmap and learning progress, hover on two map buildings.
 - Known, not from this round: the tomorrow and day-after tabs of the to-do card have no link yet.
 - Not run: a critic.
 - Card titles outside home stay at 15.
