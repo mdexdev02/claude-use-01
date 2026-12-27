@@ -574,3 +574,40 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Owner on the home consultation card: show the hour too. A time now sits under each date, level with the title. 15:00, 14:00 and 11:00 are sample values; no other screen carried a time for them. Two older home copies outside the sections were left alone.
 - Player checks, pass: scroll the assignment screen, switch from lectures to assignments.
 - Not clicked: 제출하기 on the overdue row, the home card (no link changed).
+
+## v4 Rounds 48 to 58 (2026-12-27) folder tabs, header, sidebar, roadmap, AI, graduation tables
+
+- 48: owner sent a folder-tab picture for the track switch. The selected track opens into the board below it.
+- 49: header layout from a site picture. The middle menu it brought was removed again in Round 62.
+- 50 and 56: grey sidebar with groups, a tree and a white selected row. The level and profile left the sidebar and live on 마이페이지.
+- 51: learning progress laid out like a dashboard picture with a deadline calendar. Replaced in Round 65.
+- 52: career roadmap as grey columns with white cards, semester chips above the board. The connector lines between semesters are gone.
+- 53: AI chat with a conversation list, a greeting, four question cards and one input. Conversation names are samples.
+- 54: finished credits on the graduation roadmap are blue.
+- 55: graduation tables felt dated. Boxes, grey heads and chips are gone, only lines are left.
+- 57: 학년 제한 in the class table is a one-line chip.
+- 58: owner saw missing buttons and cut cards on 13-L. The file and a fresh player were intact, so it was put down to a half-updated window. That reading was too weak: the owner saw it again in Round 65.
+- Critic: not run.
+
+## v4 Rounds 59 to 62 (2026-12-27) login and onboarding, link panel, card colour, header
+
+- 59: login and every step screen use the 3D pictures already in the file, no generation. Four island screens share one card. The egg screens had lost their links; they run through again.
+- 60: "전체 보기" opened a second window with overlapping links. It is gone. One rounded side panel holds 21 links in three groups.
+- 61: timetable card got a sky-blue blur.
+- 62: middle menu removed from the header because it repeated the sidebar.
+- Player checks, pass: login to the 2nd-year island, link panel open and close, sidebar links, graduation tabs.
+- There is no picture made for the 1st-year island; it shows the shore picture enlarged.
+- Critic: not run.
+
+## v4 Rounds 63 to 66 (2026-12-27) header right side, primary blue, one study card, pill credits
+
+- 63: header right side is bell, 부기 picture with name in normal text colour, log out at the far right.
+- 64: outline removed from the selected sidebar row (33 leftovers too). Timetable card moved from sky to pale primary blue. Login and onboarding were searched for 2D art; none is left in the flow.
+- My own mistake fixed: a clipping setting from Round 59 cut the dark layer behind every window. It is back.
+- 65: owner saw overlapping rows on 13-L again and called the two lists different designs. The old row component and the calendar are deleted. A new component, Study Card, is used for every state of lectures and assignments; only its background colour changes. Tabs are pills. No calendar: each card already carries its deadline.
+- The overlap was never reproduced here, so the cause is not proven. The parts that showed it no longer exist in the file.
+- 66: search field in the add-item panel is white. Credits and points are blue pills, the category a grey pill, the semester plain text. The planner uses the same card.
+- Player checks, pass: bell, name, log out, 건너뛰기 or 알림 설정하기 on the 3rd-year island, 시작하기 path, terms window, both learning tabs, hide and show again on both lists, open the add-item panel, drag on the roadmap and the planner.
+- Not clicked: links to the school site, islands of the 1st and 4th year.
+- Exports: the learning, add-item, planner, home and login pictures are current. The other pictures still show a thin outline on the selected sidebar row.
+- Critic: not run.
