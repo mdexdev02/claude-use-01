@@ -611,3 +611,19 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Not clicked: links to the school site, 건너뛰기, 시작하기 on the check screen, islands of the 1st and 4th year.
 - Exports: the learning, add-item, planner, home and login pictures are current. The other pictures still show a thin outline on the selected sidebar row.
 - Critic: not run.
+
+## v4 Round 67 (2026-12-27) island screens, full-screen pictures, one name
+
+- Owner: the island screen looks bad, research how games and agencies do it and design from that. Then: pictures should fill the whole background, not half. Name is 김한성, track is 1트랙 · 기업경영.
+- Looked at: 98 official screenshots of ten games, 15 store pictures of two apps, one award-level 3D website opened live. A screen library was not available (paid plan) and one site did not finish drawing here.
+- Taken from them: the place name lies on the ground or water of the scene itself, the next stages are marked on the map, one short line, one button. No card with paragraphs.
+- Changed: card removed on all four islands. The name is a thick toy letter shape on the sea, drawn in perspective. The other islands carry grade signs, white for passed years. Two of the three sentences are gone because the picture and the name already say them.
+- The 1st-year island now shows all four islands with the dotted path.
+- Eleven login, terms, sign-up and record screens: picture on the whole background with one white card on it.
+- Record check after arrival shows the island of that year instead of the egg.
+- Name and track wording unified on every v4 screen except kept copies.
+- Measured on the sentence, 2nd to 4th year: contrast was 2.2 to 2.5 at the brightest water, now 5.5 or more. 1st year: 4.2 or more before the extra shade, not measured again.
+- Player checks, pass: 알림 설정하기 on all four islands, 건너뛰기 on the 2nd year, 시작하기 on the record check, 로그인.
+- Not clicked: 건너뛰기 on the 1st, 3rd and 4th year.
+- Exports: islands, login, sign-up, record check and AI start are current. Other pictures still show the old name in the header.
+- Critic: not run.
