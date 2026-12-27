@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{width:min(1280px,100% - 2*max(5vw,20px));margin-inline:auto}
 
 /* nav */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97)}
 nav{height:72px;display:flex;align-items:center;gap:40px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;letter-spacing:-.03em}
 .logo i{width:20px;height:20px;border-radius:6px;background:currentColor;display:block}
@@ -206,8 +206,8 @@ h2 span{color:var(--mute)}
 .step.on li{cursor:pointer}.step.on li:not(.at){color:#9a9aa3}.step.on li:not(.at) b{color:#6b6b74}.step.on li:hover{color:var(--soft)}
 .step .k{position:relative}.step .k::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--ink);transition:width .5s}
 .step.on .k::after{width:var(--p,0%)}
-.spot{position:absolute;z-index:3;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 0 2px var(--brand),0 0 0 100vmax rgba(255,255,255,.4);transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.spot.on{opacity:1}
+.spot{position:absolute;z-index:3;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 0 2px var(--brand),0 0 0 6px rgba(91,69,245,.14);transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.spot.on{opacity:1}.spot.jump{transition:opacity .3s}
 .step li b{color:var(--ink);font-weight:600;margin-right:6px}
 .pin{position:sticky;top:max(96px,calc(50vh - 300px));margin-right:calc((min(1280px,100vw - 2*max(5vw,20px)) - 100vw)/2)}
 .pin .stage{border-radius:var(--r) 0 0 var(--r)}
@@ -234,6 +234,8 @@ h2 span{color:var(--mute)}
 .nt i{width:8px;height:8px;border-radius:50%}
 .nt small{font-size:13px;color:var(--mute);white-space:nowrap;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.set{margin-top:auto;padding-top:20px;display:grid;gap:0}.sr{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.sr>span{width:64px;flex:none;font-size:14px;color:var(--mute)}.sr .chips{margin:0;padding:0}
+.chips i{font-style:normal;height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips button:hover{background:var(--line)}.chips button:active{transform:scale(.96)}
 .chips button{transition:background-color .15s,transform .1s;height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips button.on,.chips button.on:hover{background:#ebe6ff;color:#5b45f5;font-weight:600}
@@ -319,7 +321,7 @@ footer a:hover{color:#fff}
       <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 · 09:00 - 10:00</span></div><small>40분 전</small></div>
      </div></article>
     <div class="col">
-     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></article>
+     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="set"><div class="sr"><span>기사</span><div class="chips" aria-hidden="true"><i>김민수</i><i>최유나</i><i>이도윤</i><i>+4</i></div></div><div class="sr"><span>작업 유형</span><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></div></div></article>
      <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오로 시작</span><span class="ap">Apple로 시작</span><span class="cd">회사 코드 입력</span></div></article>
     </div>
    </div>
@@ -396,7 +398,7 @@ const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,92,430,470]},{dsw:1280,d:[0,0,1280,6
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
-const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');requestAnimationFrame(()=>{spotAt(0);cycle()})},first?0:180)};
+const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
 const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';pf.appendChild(spot);
 let si=0,stmr=0;
 const spotAt=j=>{si=j;const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
@@ -428,7 +430,7 @@ const rel=el=>{const a=el.getBoundingClientRect(),b=brw.getBoundingClientRect();
 function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop),wide=VW>=1200,h=$('hint'),pa=$('path');
  home=wide?{x:d.x+d.w+140,y:d.y+(d.h-64)/2}:{x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};
  card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';
- h.classList.toggle('up',wide);h.style.left=(home.x+4)+'px';h.style.top=(wide?home.y+64+16:home.y-48)+'px';
+ h.classList.toggle('up',true);h.style.left=(wide?home.x+4:Math.max(Math.min(d.x+12,VX+VW-h.offsetWidth-16),VX+16))+'px';h.style.top=(wide?home.y+64+16:d.y+d.h+12)+'px';
  pa.style.display=wide?'':'none';pa.style.left=(d.x+d.w+10)+'px';pa.style.width=(home.x-d.x-d.w-24)+'px';pa.style.top=(d.y+d.h/2)+'px'}
 const over=()=>{const c=rel(card),d=rel(drop),cx=c.x+c.w/2,cy=c.y+c.h/2;return cx>d.x-30&&cx<d.x+d.w+30&&cy>d.y-26&&cy<d.y+d.h+26};
 const msg=h=>{$('try-msg').innerHTML=h};
