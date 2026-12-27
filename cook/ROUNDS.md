@@ -804,3 +804,12 @@ Owner's requests of this round, grouped, and what was done.
 - Typeface for island titles: the KIMM face exists only in Light and Bold and its guide forbids changing the weight, so no in-between weight was made. The owner is to choose.
 - Not checked: every one of the 21 school links, hover inside dialogs, other days of the weekly schedule. Critic: not run.
 - Open: the grey part of the home credit ring (owner's edit) stops at three quarters of the circle, so 68 of 130 looks larger than it is. Islands 1, 2 and 4, the menu and some other stills are from earlier rounds.
+
+## v4 Round 85 (2026-12-27) loading screens, step bar, selectable text
+
+- Asked: "각각 화면에서 로딩 화면 Skeleton UI · 스켈레톤 화면 구성해줘". 14 loading screens in a fourth column of the state section, built from one Skeleton component (line, box, circle) with a slow pulse. Menu, title, tabs and search stay real; only values are covered. Positions were measured on the real screens.
+- Fixed while building: unknown counts shown on tabs, a heavy grey block in the picture area, uneven table widths, double lines at card bottoms, the chat list skeleton cut off in the player.
+- Asked: "밑에 프로그레스바는 위로". The step bar moved from under the button to above the title on 8 sign-up screens; the title did not move. The four egg screens already had it at the top.
+- Asked: "세부 텍스트를 선택할 수가 없어...". Cause: the see-through State Layer lay unlocked on top of every pressable part. All 4,165 on the v4 page and those in the design system components are locked now. Looks and links unchanged.
+- Player checks, pass: retry, loading, real screen on all 14; hover and press on two cards of the roadmap menu panel after locking.
+- Not checked: clicking text by hand inside the Figma editor (only the lock state was read back). Loading between ordinary menu moves is not wired. Critic: not run.
