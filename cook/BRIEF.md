@@ -14,3 +14,5 @@ User's words: "지금 올라와있는 페이지 ux랑 ui화면 분석해주고 �
 Round 12 scope (2026-12-26): unslop nine passes and docs/design-system.md section 8 on the whole v4 page 265:909. User said to apply directly, so no question before editing. v2 and v3 pages stay untouched.
 
 Round 110-111 scope (2026-12-27): finish all open fixes, rebuild the design system page from what the v4 screens use, delete unused parts the agent made, compare with the spec, walk every flow and fix duplicates. Parts the owner made stay. v1, v2 and v3 pages stay untouched.
+
+Round 112-113 scope (2026-12-27): owner's list on v4 (planned credits, dropdown filters, syllabus popup, building card buttons, no dotted background, no error report link, modal line and lighter values), one style for all small parts and graphics, the teammate's recent comments, and a separate improved version on a new page "와이어프레임 v5 (개선안)". v4 keeps its flow. No questions during the run.

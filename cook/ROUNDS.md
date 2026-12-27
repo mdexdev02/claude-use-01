@@ -1125,3 +1125,28 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, pass, in the player: home links, day tabs, bell popup, side menu, month filters and past events, status list, track comparison, facility popup, AI start, planner folds and search, search panel on both career roadmap tracks, egg to island to home. Folds and search were pressed again after the dotted background was added. About 35 screens rendered and looked at. Link scan of 36,457 actions found no missing target.
 - Not run: a second critic score; the chat's more menu; adding an extracurricular or own entry; delete after ticking; last week, next week and full to-do screens; outside links; folded and loading copies after the subtitle change.
 - Known: 721 texts (about 3%) have no text style, mostly modal titles and board labels. Exports of nine loading screens, the open menus and some state screens still show an earlier side menu.
+
+## v4 Round 112 (2026-12-27) owner's list, one style for small parts
+
+- Owner's list, all done: planned credits on the planner ("72 / 130"), "로드맵 보기" removed from track comparison because the side menu goes to the same place, dotted board background removed on every screen at the owner's request, course filters open as dropdowns, syllabus popups laid out again, building card buttons back at the bottom right, "틀린 곳 알리기" removed, a pale line under every modal title and values one weight lower.
+- Measured buttons, chips, gaps, lines and graphics over the whole v4 page, then set one value for each. The values are in docs/design-system.md, "작은 부품의 공통 값" and "그래픽 공통 값".
+- Missing information from the spec check added: source and date of the graduation table, own TOEIC score, grade limits, map legend, dates after week 15, overdue assignments. Status "시작 전" merged into "예정". Two extracurricular cards on home merged.
+- Example data checked against the school's public pages. ADsP is not on the list of 45 accepted certificates, so the examples use one that is.
+- Fresh-context critics on v4 stills before the last fixes: 5.5, 6, 6 and 5.5 of 10. Not scored again.
+- Known: filter results exist for one track and semester only. The class of 2025 table is not on the school page, so 2024 is used and marked.
+
+## v4 Round 113 (2026-12-27) teammate's comments
+
+- Read 19 recent comments in Figma. 10 were already met, the others were applied: full-body character in the collection, "40 XP", a button on the career roadmap header, lighter labels, learning progress rows without circles and with outside arrows, spacing. One comment asked for lighter big numbers; they stay Medium because the owner had decided so. No comment was resolved or answered in Figma.
+
+## v5 (2026-12-27) improved version on its own page
+
+- New page with 21 screens, 22 popups and 5 components. Same look as v4, different flow: one roadmap page with three tabs, needed courses added in place with a live sum, courses in progress counted, a next-semester timetable that blocks clashes, a "do now" list first on home, and a track comparison that starts with what decides.
+- Fresh-context critic on stills: flow 6, consistency 6.5, hierarchy 7, polish 7 of 10. Most findings were fixed after that. Not scored again.
+- Found and fixed while pressing through: the summary numbers lagged one press behind on the planner and the graduation roadmap (the numbers sat inside a component instance; now detached there), the timetable button opened the wrong tab, the last line was cut on two graduation screens.
+- Found and fixed on v4 in the same pass: dragging the first planner card did nothing when started on its text; the full, empty and folded homes still had the older sea picture on the next-class card; the loading AI screen had the older input box.
+- Checks, pass, in the player: v5 add and remove with sums on home, graduation roadmap, course info and planner; choosing a section, clash and blocked button; section still to choose; grade tabs; certification link; weekly schedule popup; side menu; AI and log out. v4 planner drag, sort menu, filter dropdowns.
+- Not run: a second critic score, outside links, v5 popups other than the weekly schedule, the more buttons on the full course screen.
+- Known: section times in v5 are invented examples. "15학점 권장" is the average of 61 remaining credits over four semesters, not a school rule. Drag states, month and year to-do, search, empty, offline and loading screens exist only on v4.
+- Design system page: two rows of components overlapped on the graduation card since the planner summary was added. Moved apart.
+- Exports: 22 new v5 stills and about 90 refreshed v4 stills. Not refreshed, still the older look: opened side menu, island screens, egg screens, track comparison steps, roadmap fully open, loading overview, design system foundation and modal sheets.
