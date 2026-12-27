@@ -767,3 +767,9 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - One spelling for 국제마케팅캡스톤디자인 in the course rows and on the roadmap.
 - Player checks, pass: rows from all three tabs, select and unselect by pressing, menu clears the selection, logo to home. Critic: not run.
 - Open: other exported stills still show the older logo.
+
+## v4 Round 82 (2026-12-27) lettering in the button blue
+
+- Owner said yes: the blue lettering logo now uses the primary colour variable (#2855E5) in place of the picture's own #457CBD. All 66 placements follow (checked by reading the fills).
+- The header component's sample name is now 김한성 too; all 57 headers show it.
+- Player check, pass: header logo and the course row link. Critic: not run.
