@@ -180,3 +180,11 @@ Changes: 히어로 크롭을 4번째 줄 끝(502px)에 정확히 맞춤(5번째 
 Measured: 오류 0, 가로 스크롤 없음, 끌기/탭/자동 통과.
 Decisions: 큰 얇은 숫자 요청 다시 거절. 단계 번호는 금지 목록, KPI 숫자를 바꾸면 실제 화면 충실도가 깨짐, 그 밖의 숫자는 지어낸 수치가 됨.
 Critics: not run.
+
+## Round 20
+
+Time: 18:22 to 18:30 | total elapsed 1.2h
+Focus: 스스로 찾은 빈틈, 다크 모드(페이지가 color-scheme light dark인데 확인한 적 없음)
+Changes: 헤더 배경을 var(--bg)로(r19의 #fff가 다크 모드를 깨뜨림), 새 알림 줄 배경과 선택된 칩을 light-dark로(다크에서 밝은 바탕에 밝은 글자였음), Apple 버튼은 다크에서 흰 바탕, meta description, og 제목과 설명, theme-color 추가.
+Measured: 오류 0, 가로 스크롤 없음, 끌기/탭/자동 통과, 다크 모드 화면 4장 확인.
+Critics: not run.
