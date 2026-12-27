@@ -911,3 +911,25 @@ Owner's requests of this round, grouped, and what was done.
 - The owner changed the credit summary card to plain white during this round. Kept, documented, and all exports with that card refreshed.
 - Checks, pass: text under 12, overlapping text and text outside the frame on the five home roadmaps and six learning screens; section size after screens grew; player: fold, unfold, tab switch, home link to the roadmap on both homes, past-semester button, add-item panel, selecting a course.
 - Not run: a critic. Start dates of events are examples. One semester still holds 27 credits.
+
+## v4 Round 94 (2026-12-27) pale glow modals, folding add panel, one page for facilities
+
+- Owner, with pictures: modals like a pale glow card, a home roadmap with month lines, "view all" in words, the add panel folds like a tab, no settings button on my page, one clear flow for facilities and professor offices, the side panel edits in every screen, a shorter credit line.
+- Modal component: radius 28, title 20, pill buttons, two soft blue glows at the top. All popups follow through the component.
+- Facilities: two underline tabs on one page. Search, use, and more buildings happen in place. The popup and the separate full list are no longer part of the flow. Two old reference pieces stay in the file.
+- Side panel: the owner had edited an instance on the design system page. The edits were moved to the main component, the instance was left alone.
+- Removed by me: the Roadmap Bar component I had made in Round 91. No longer used.
+- Checks, pass, in the player: folding panel, my page, facility tabs, search, chip, professor row, more buildings, both building popups opened, three side menus.
+- Found and fixed: professor names bound to text variables lost their weight in the player, now fixed layers that show and hide; search opened over the header, now a normal page change.
+- Not run: a critic, the fold-back button on the building list, the popup button to all facilities, rows in the by-use list, links on the folded-menu facility screens.
+
+## v4 Round 95 (2026-12-27) requirement chips, one size for "view all", underline tabs
+
+- Owner, with pictures: requirement states as chips (missing in red on the soft danger colour), "view all" on every home card at one size, underline tabs.
+- Chips on ten graduation screens. Row heights did not change. "Not done" and "2 of 3" are red too, because they also still need work. All ten looked at.
+- "View all" on the next class card is now 68 by 32 at the same spot as on the other cards, white text, no dark pill. A soft shade was added at the top of the picture. The date-strip home had no link and got one.
+- Underline tabs on to-do and learning progress, six homes and the loading screen. Labels and counts stay as on the learning progress screen, not as in the sample picture. The tabs are drawn only, a click does not switch them.
+- The owner edited the default home by hand meanwhile (cone removed from the roadmap, class markers, no check before "done"). The same edits were carried to the other homes.
+- Checks: seven home screens looked at after the change; "view all" on the next class card opens the week popup on two homes, pass; side menus over the home opened again, pass; selecting a course on the roadmap, pass.
+- Not run: a critic. Not refreshed: the exports of the components page and the structure map.
+- Event dates on the home roadmap are examples.
