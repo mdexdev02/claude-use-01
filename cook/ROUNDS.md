@@ -1057,3 +1057,19 @@ Owner's requests of this round, grouped, and what was done.
 - Month and year views keep their kind chips, because these also name the calendar colours.
 - The statuses in the examples are made up by us.
 - Not run: a critic.
+
+## v4 Round 106 (2026-12-27) status list in the table, dot cells, section boards
+
+- Owner agreed to change a status right in the table and to have a status field in the add form. Then: apply the dot graphic of a reference picture to the learning summary, with a clear rule for what takes a cell. Then: redo every element of the class section boards on the basis of the course info screen.
+- To-do: pressing a status chip opens a list of six statuses. Choosing "done" also ticks the row and moves it down; clearing the tick brings the open status back. The filter counts the new status. This closes the gap named in Round 105.
+- The list works on all weekly screens. New screen 13-T-4 shows it open. Weekly screens are 960 high (full screen 1160) so the list is not cut.
+- Found and fixed: a pressed element kept its grey layer when something opened over it. The shared press layer now returns to normal after 0.3 s, on every screen.
+- Found and fixed: the status choices in the add form still kept the grey layer, because their variant was switched by a variable. Each choice is now a base chip with a selected chip shown on top.
+- Add popup and add page have a status field with four choices, "not started" chosen first. The preview card on the page follows the choice.
+- Learning summary: bars became dot groups. One group is one lecture or one assignment, all groups have the same shape. More than 12 use a narrower group, up to 16.
+- Section boards: six boards rebuilt with the card of the course info screen. Step numbers, repeated guide lines and footnotes are gone. The section is 3,045 high instead of 5,568.
+- Data: on the course info screen (also folded and full) four sections of one course had other times and "evening" instead of "day and evening" than the plan. They now follow the plan.
+- Only one section has a syllabus popup. The other syllabus buttons open the school's own lookup page; one opens its original page.
+- Checks, in the player: open, choose, close by pressing outside, sort, filter with a changed status, day change, last week, next week, full screen, folded menu, filtered screen; status field in the popup and on the page, there and back; the syllabus popup from the course info screen. All changed screens were rendered and looked at.
+- Known: on last week, next week and the full screen a changed status does not re-sort the list. Choosing a status in the add form does not add a new row to the table.
+- Not run: the buttons of the section boards in the player, a critic.
