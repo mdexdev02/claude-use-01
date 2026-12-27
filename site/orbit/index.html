@@ -144,7 +144,8 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .hint{position:absolute;z-index:6;background:#5b45f5;color:#fff;font-size:13px;font-weight:600;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
 .hint::after{content:"";position:absolute;left:28px;bottom:-5px;width:10px;height:10px;background:#5b45f5;transform:rotate(45deg);border-radius:2px}
 .hint.gone,.path.gone{opacity:0}
-.hint.up::after{bottom:auto;top:-5px}
+.hint.up::after{bottom:auto;top:-5px}.hint.rt::after{left:auto;right:-4px;top:12px;bottom:auto}
+.tray{display:none}.hz .tray{display:flex;align-items:flex-start;height:96px;margin:0 0 14px;border-radius:12px;background:#f5f5f8;padding:10px 14px;font-size:12px;font-weight:600;color:#8a8a93}
 .path{position:absolute;height:0;border-top:1.5px dashed #8f80ff;z-index:2;pointer-events:none;transition:opacity .2s}
 .path::before{content:"";position:absolute;left:-1px;top:-5.5px;width:8px;height:8px;border-left:1.5px solid #8f80ff;border-bottom:1.5px solid #8f80ff;transform:rotate(45deg)}
 .drag.held{cursor:grabbing;transform:rotate(-1deg) scale(1.05);box-shadow:0 28px 50px -14px rgba(30,20,90,.45),0 0 0 1px rgba(91,69,245,.3);transition:transform .2s,box-shadow .2s}
@@ -217,6 +218,7 @@ h2 span{color:var(--mute)}
 .pin{position:sticky;top:max(88px,calc(50vh - 250px))}
 .pin .stage{padding:20px!important}.pin .fit{border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.05)}
 .pin .scene{transition:opacity .3s,translate .3s,transform .9s cubic-bezier(.2,.7,.2,1)}
+#hero-scene:not(.hz) .brw{bottom:auto;height:649px}
 .pin .brw{border-radius:0!important}.pin .scene .chrome{visibility:hidden}.fch{position:absolute;left:0;right:0;top:0;z-index:4}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
@@ -376,7 +378,7 @@ const rows=[['김민수','전문 기사',[[10,11.5,'rdy','인덕션 설치','10:
 const timetable=hero=>{
  const hrs=[9,10,11,12,13,14,15,16].map((h,i)=>`<span style="left:${i*12.5}%">${String(h).padStart(2,'0')}:00</span>`).join('');
  const body=`<h4>타임테이블</h4><div class="tb"><span class="ctl">${ic('l')}<span style="padding:0 6px">2026.10.21 (수)</span>${ic('r')}</span><span class="ctl g">오늘</span><span class="seg"><span class="${hero?'':'on'}">${ic('lock','width:12px;height:12px')}보기</span><span class="${hero?'on':''}">${ic('pen','width:12px;height:12px')}편집</span></span><span class="ctl sp">전체 기사 ${ic('chev')}</span><span class="ctl">전체 유형 ${ic('chev')}</span><span class="ctl dk">${ic('plus')}새 작업 등록</span></div>`+
- `<div class="tt"><div class="grid"><div class="gh"><div>기사</div><div class="hrs">${hrs}</div></div>`+
+ `${hero?'<div class="tray" id="tray"><span>대기함</span></div>':''}<div class="tt"><div class="grid"><div class="gh"><div>기사</div><div class="hrs">${hrs}</div></div>`+
  rows.map(([n,r,js],ri)=>`<div class="gr"><div class="who"><em></em><div>${n}<small>${r}</small></div></div><div class="lane" ${ri===1&&hero?'id="lane-t"':''}>${js.map(j=>blk(...j)).join('')}${hero&&ri===1?`<div class="drop" id="drop" style="left:${X(11)}%;width:${X(13)-X(11)}%"></div>`:''}</div></div>`).join('')+
  `<div class="now" style="left:calc(122px + (100% - 122px) * ${(50/60)/8})"></div></div><div class="rail"><svg class="ic" viewBox="0 0 16 16" style="width:18px;height:18px" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 2.5v11"/></svg><div><b ${hero?'id="qn"':''}>5건</b><br>대기함</div></div></div>`;
  const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
@@ -442,7 +444,9 @@ show(0);
 /* drag-to-assign demo */
 let card,drop,brw,cursor,home={x:0,y:0},done=false,start=null,timer=0;
 const rel=el=>{const a=el.getBoundingClientRect(),b=brw.getBoundingClientRect();return{x:(a.left-b.left)/K,y:(a.top-b.top)/K,w:a.width/K,h:a.height/K}};
-function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop),wide=VW>=1200,h=$('hint'),pa=$('path');
+function park(){const t=$('toast'),tr=$('tray'),hz=!!(tr&&tr.offsetHeight);if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(hz?rel(tr).y+12:narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop),wide=VW>=1200,h=$('hint'),pa=$('path');
+ if(hz){const r=rel(tr);home={x:r.x+r.w-212-12,y:r.y+r.h-72-10};card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';h.classList.remove('up');h.classList.add('rt');h.textContent=matchMedia('(pointer: coarse)').matches?'눌러서 배정':'끌어서 배정';h.style.left=Math.max(r.x+10,home.x-h.offsetWidth-14)+'px';h.style.top=(home.y+19)+'px';pa.style.display='none';return}
+ h.classList.remove('rt');
  home=wide?{x:d.x+d.w+140,y:d.y+(d.h-64)/2}:{x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};
  card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';
  h.classList.toggle('up',true);h.style.left=(wide?home.x+4:Math.max(Math.min(d.x+12,VX+VW-h.offsetWidth-16),VX+16))+'px';h.style.top=(wide?home.y+64+16:d.y+d.h+12)+'px';
