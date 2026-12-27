@@ -893,3 +893,9 @@ Owner's requests of this round, grouped, and what was done.
 - First try of the roadmap link missed the link by about 100 px, nothing happened. Second try on the link passed.
 - Not run: a critic. External links were not followed. Five of the ten sign-up screens were looked at.
 - Start dates on the bars are examples. The career roadmap still has a semester of 27 credits.
+
+## v4 Round 92 (2026-12-27) island title typeface settled
+
+- Owner said yes to both open questions. Island titles: KIMM Bold. All four already had it at 56 in the file, set by the owner, and the two comparison frames were gone, so nothing was changed in Figma.
+- The curve strip on the career roadmap and planner stays. The question could be read both ways, and I followed my own recommendation, which was to keep it. Reported to the owner so it can be corrected.
+- Exports of the four island screens refreshed. Checks: fonts, sizes and positions of the four titles read, four screens looked at.
