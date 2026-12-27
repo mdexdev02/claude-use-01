@@ -995,3 +995,17 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, pass, in the player: hover on all seven buildings, two search results and one building on the folded-menu map, only one card at a time, no card cut at the edge, a click still opens the building popup.
 - Not run: a critic.
 - The numbers of spaces left are examples. The file has no photo of the group study rooms, so that card shows another room of the same building.
+
+## v4 Round 101 (2026-12-27) level faces, compare another track inside the roadmap
+
+- Owner agreed to front-facing faces for the five levels. Three new pictures were generated (levels 1, 2, 20; 3.75 credits). The daily limit of the service refused levels 5 and 10, so both were put together from the new level 2 face and the props of the old pictures. All five now sit in round portraits: album, growth popup, header.
+- Owner asked how to reach other tracks from the roadmap, then: not a link, but search and compare inside our site, as planned in version 2.
+- Version 2 has the choosing flow (search, college, department, track) but no compare screen. The flow was kept; the compare screen is new.
+- New component Track Picker, nine steps, in a popup over the roadmap. The button stands beside the track tabs on 13 roadmap screens; the link in the title row is gone. The old list page is kept as an archive.
+- New screens 14-C1 to 14-C4: one row per semester, two columns, counts first, courses in both tracks marked.
+- Found and fixed: the first version of the popup did not react to clicks, because a failed run had rolled the links back. The search field jumped when the step changed, so the top edge is now fixed.
+- Checks, pass, in the player: open and close, college, department page, search, result to compare, change of own track on two screens, back links, read-only roadmap, choose another track from the compare screen.
+- Also pass: two department chips, a track from a department to compare, back to colleges from two steps.
+- Known: the hover area of a text link reaches 8 px past the text, but only the text itself reacts to a click.
+- Not run: a critic.
+- Limits: only three tracks have course data in the file, so the other rows do nothing yet. Departments exist only for the IT college.
