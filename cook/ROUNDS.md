@@ -1141,7 +1141,7 @@ Owner's requests of this round, grouped, and what was done.
 
 ## v5 (2026-12-27) improved version on its own page
 
-- New page with 21 screens, 22 popups and 5 components. Same look as v4, different flow: one roadmap page with three tabs, needed courses added in place with a live sum, courses in progress counted, a next-semester timetable that blocks clashes, a "do now" list first on home, and a track comparison that starts with what decides.
+- New page with 22 screens, 22 popups and 5 components. Same look as v4, different flow: one roadmap page with three tabs, needed courses added in place with a live sum, courses in progress counted, a next-semester timetable that blocks clashes, a "do now" list first on home, and a track comparison that starts with what decides.
 - Fresh-context critic on stills: flow 6, consistency 6.5, hierarchy 7, polish 7 of 10. Most findings were fixed after that. Not scored again.
 - Found and fixed while pressing through: the summary numbers lagged one press behind on the planner and the graduation roadmap (the numbers sat inside a component instance; now detached there), the timetable button opened the wrong tab, the last line was cut on two graduation screens.
 - Found and fixed on v4 in the same pass: dragging the first planner card did nothing when started on its text; the full, empty and folded homes still had the older sea picture on the next-class card; the loading AI screen had the older input box.
