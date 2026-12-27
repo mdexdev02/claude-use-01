@@ -966,3 +966,32 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, pass, in the player: both card links on 13-C open the right roadmap; in "change semester" a past semester does nothing and 3rd year 1st semester closes the popup. No overlaps in the home section.
 - Not run: a critic; the other two semester popups were checked by reading their links, not by clicking.
 - Dates of the roadmap items are examples.
+
+## v4 Round 99 (2026-12-27) chips for tracks and states, movable home roadmap, header and log out
+
+- Owner: the pressed row on the certification list was cut. 131 inner frames had clipping on; it is off now.
+- Owner: the planner's past semesters must not take courses or change semester. The planner now opens at the current semester; past columns are locked. New screen 14-P.
+- Owner: the graduation credit card on home was narrower than its column. The rebuilt card had a fixed width. All cards fill their column again.
+- Owner: lines of the study time chart 1 px, on seven homes.
+- Owner asked what the courses and check marks beside the graduation table mean. Labels added: courses to take, check what you have finished, only one of the two is needed.
+- Owner: popup details as label and value rows. New component Info Row, seven schedule popups. "Within today" was wrong for an all-day event and became "all day".
+- Owner: the home roadmap moves left and right with a bar below. New component Roadmap Slider, six homes. Items of the other semesters are examples.
+- Owner, with a picture: header with a notice pill and a profile block; log out is the last row of the side menu. The date pill of the picture is left out, because the home title shows the date.
+- Owner: papers in the side cards rise on hover and bounce back. New component Side Folder.
+- Owner: states and track numbers as chips, scores always as "N / M". My page, status card, home gauge, graduation tables.
+- Found and fixed: the empty my page showed "met" next to 0 of 800 points; it now says 800 points needed.
+- Checks, pass, in the player: check on and off on the certification list, planner to past semesters and back, home roadmap drag and click, paper motion, side menus open, profile opens my page, a schedule popup from the home card, drag a course to a semester and drop it.
+- Known: in the player a course drags when moved sideways first; a drag that starts upward scrolls the page instead.
+- Not run: a critic.
+- Open: front-facing profile pictures per level need new images and wait for the owner's answer.
+
+## v4 Round 100 (2026-12-27) campus map: dot and name first, photo card on hover
+
+- Owner first asked for photo pins on each building. Then, with a picture: not many pins at once. First a dot and the building name; the pin appears on hover or search, with the places that can be booked and the number of spaces left.
+- New component Map Spot, eleven maps, 14 buildings each. The owner's own copy of the screen was left alone.
+- Card: photo on top, building and bookable place at the left, large thin number at the right. Four buildings have bookable places in the file. Three others show photo and places without a number. Seven have no facility photo and keep the name only.
+- Search for cafes turns the three found places into small photo pins.
+- Found and fixed: with the name as plain text the names printed on the map picture showed through, so dot and name sit in one white tag. One tag stood 14 px off on some maps.
+- Checks, pass, in the player: hover on all seven buildings, two search results and one building on the folded-menu map, only one card at a time, no card cut at the edge, a click still opens the building popup.
+- Not run: a critic.
+- The numbers of spaces left are examples. The file has no photo of the group study rooms, so that card shows another room of the same building.
