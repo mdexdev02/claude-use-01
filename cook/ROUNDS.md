@@ -1009,3 +1009,15 @@ Owner's requests of this round, grouped, and what was done.
 - Known: the hover area of a text link reaches 8 px past the text, but only the text itself reacts to a click.
 - Not run: a critic.
 - Limits: only three tracks have course data in the file, so the other rows do nothing yet. Departments exist only for the IT college.
+
+## v4 Round 102 (2026-12-27) home card titles 18, padding 20, big numbers medium
+
+- Owner: titles such as the semester roadmap and to-do need to be larger, 18; every box has the same inner space of 20 on all four sides; big numbers are all medium.
+- The owner had already set one card title to 18 medium by hand, so the other titles follow that weight. New text style Title/Card.
+- Applied to seven home versions and the loading screen. The title row is 20 high, so the visible top gap is 20; before it was 12 plus a 32 high row.
+- Numbers of 24 and larger that were light are medium now, also outside home: my page, learning progress, track comparison, certification, map cards. The text styles Number/Hero and Number/Display changed with them.
+- Found and fixed: the big number turned light again after moving the roadmap to another semester; the two activity scores on my page stood 14 px apart in height; a cut month label showed at the right end of the roadmap card on three homes.
+- Checks: a script measured the distance of every card's content to its edges on all eight screens, none closer than 20. In the player: roadmap moved to the next semester, "see all" of roadmap and learning progress, hover on two map buildings.
+- Known, not from this round: the tomorrow and day-after tabs of the to-do card have no link yet.
+- Not run: a critic.
+- Card titles outside home stay at 15.
