@@ -757,3 +757,13 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Course rows: six rows lose the circle, get an arrow and open the add-item screen of their own track with the course filter on.
 - Player checks, pass: course row from all three tabs, square check and count, logo to home. Critic: not run.
 - Open: the three missing courses already stand on the roadmap board as planned, so the add panel does not list them. Other exported stills still show the old text logo.
+
+## v4 Round 81 (2026-12-27) temporary symbol, planned courses open their own card
+
+- Owner said yes to sending the three already planned courses to their card on the roadmap, and sent a temporary symbol to use together with the lettering.
+- Symbol: redrawn as four vector shapes with gradients (overlap with the picture 0.967 by intersection over union). Colour version on white, white version on pictures. Component Logo Lockup holds symbol and lettering in three fixed sizes: top bar, sign-up, login.
+- Course rows: six rows open the roadmap of the right track with a blue outline on that course. Coming in from the menu clears it.
+- First try switched the card to its selected variant through a variable. In the player the card then lost its own name and showed the default one. Changed to a variable for the outline colour only; the name stays.
+- One spelling for 국제마케팅캡스톤디자인 in the course rows and on the roadmap.
+- Player checks, pass: rows from all three tabs, select and unselect by pressing, menu clears the selection, logo to home. Critic: not run.
+- Open: other exported stills still show the older logo.
