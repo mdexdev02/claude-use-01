@@ -27,11 +27,16 @@ const URL = 'file:///home/user/claude-use-01/site/orbit/index.html';
   console.log('reset', await p.evaluate(() => [!!document.querySelector('#card'), document.querySelector('#qn').textContent]));
   await p.click('#try-btn'); await p.waitForTimeout(2600);
   console.log('auto', await p.evaluate(() => document.querySelector('#lane-t .blk:last-child .st')?.textContent));
+  await p.evaluate(() => { scrollTo(0, 0); document.querySelector('header').style.position = 'relative'; }); await p.waitForTimeout(300);
   await p.screenshot({ path: `${out}/P4.png`, fullPage: true });
+  // tour: viewport shots while scrolling (true sticky behaviour)
+  await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(400);
+  const H = await p.evaluate(() => document.documentElement.scrollHeight); let k = 0;
+  for (let y = 0; y < H; y += 800) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(450); await p.screenshot({ path: `${out}/tour${String(k++).padStart(2, '0')}.png` }); }
   console.log('desk height', await p.evaluate(() => document.documentElement.scrollHeight));
   // tablet + mobile
   for (const [n, w, h] of [['T1', 820, 1180], ['M1', 390, 844]]) {
-    const q = await open(w, h); await q.screenshot({ path: `${out}/${n}.png`, fullPage: true });
+    const q = await open(w, h); await q.evaluate(() => { document.querySelector('header').style.position = 'relative'; }); await q.screenshot({ path: `${out}/${n}.png`, fullPage: true });
     console.log(n, 'scrollW', await q.evaluate(() => [document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight]));
     if (n === 'M1') { await q.locator('#try-btn').tap?.().catch(() => {}); }
   }
