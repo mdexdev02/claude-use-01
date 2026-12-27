@@ -1029,3 +1029,17 @@ Owner's requests of this round, grouped, and what was done.
 - Owner also agreed to new pictures for levels 5 and 10. The image service refused both again with its daily limit ("grace period"). No credits were spent, the balance is unchanged at 225.4. The composed pictures stay in place.
 - Checks: all six screens rendered and looked at.
 - Not run: the player, a critic.
+
+## v4 Round 104 (2026-12-27) icon style, panel close, login field states
+
+- Owner: an X at the top right of the opened sidebar panel, and all icons as close as possible to the style of a reference picture. Then: move the sign-up forms to the place of the first login screen, make sure the field has before, typing, done and wrong states, and make a screen for each. Then: the error message looks tacky, find other references.
+- 58 icons redrawn on the 16 frame with a 1.3 line: rounded shapes, one short gap in the outline. Drag handle, four chevrons and the more icon are unchanged. Sidebar icons are near black, labels stay grey. The old book icon on 19 answer cards was replaced.
+- New component Side Close in the sidebar panel. Cards start at 64.
+- Ten sign-up screens moved to x 920, title y 316, the place of the owner's login screen. They were up to 20 px off.
+- Onboarding Field had two of the four states; it has all four now. Five new login screens: empty, typing the number, typing the password, wrong number, wrong password. The first-visit flow starts at the empty one.
+- Error message: five live login pages were opened and compared. Four show no box behind the message or no message at all, one uses a dark box as wide as the field. Our light chip is gone; a small icon and plain text stand under a pink line.
+- A first version without an icon and with a paler pink was dropped, because the error was hard to notice at real size.
+- Measured on the render: message text against the sea 4.51 on average and 3.99 at the brightest pixel; line and icon 3.25 on average and 2.88 at the brightest pixel.
+- Checks, in the player: the login path from empty to the terms screen, the wrong number screen back to typing, all three panels open, the X closes the roadmap panel. This was before the error message changed; the change touched looks only.
+- Not run: the wrong password screen in the player, the X on the other two panels (same component), a critic.
+- The error texts are our own wording. The owner's loose old copy of the graduation roadmap keeps its thick icons.
