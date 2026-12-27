@@ -656,3 +656,12 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - The bar is now as wide as its labels. Links were not touched.
 - Player checks, pass: both tabs on the career roadmap, all four tabs on the graduation roadmap. The tabs on the add-item screens were not clicked, their links were read back.
 - Critic: not run.
+
+## v4 Round 71 (2026-12-27) semester chips removed, board opens at this semester
+
+- Owner said yes: take the semester chips out and open the board at the current semester.
+- Chips removed on 12 career roadmap screens. The board moved up 52 px (48 on two screens). Screens, sidebars and the two dragged cards were fitted.
+- The 1st and 2nd track boards open at 2학년 2학기. The first-year screen and the other-track example still start at 1학년 1학기: there the current semester is already in view, or the whole curriculum is the point.
+- Trade-off: nothing on the left edge says that past semesters are there.
+- Player checks, pass: scroll left to 1학년 1학기 and right to 졸업 준비, both tabs, scroll on the other-track example, open the add-item panel, drag to the slot and drop on both tracks. After letting go, the prototype needs one click on the dragged card, as before.
+- Critic: not run.
