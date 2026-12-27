@@ -640,3 +640,19 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Player checks, pass: fold and unfold, archive open, more menu in both lists and closing it, all chats except 졸업 토익 점수 from the list, question card 자격증 and 학술정보관, source link to 교내 시설.
 - Not built: 보관하기, 이름 바꾸기 and 삭제 only close the menu.
 - Critic: not run.
+
+## v4 Round 69 (2026-12-27) AI answers without a card
+
+- Owner agreed: no grey card behind the answers. Conclusion and body sit on the white page, only the sources are grouped by a pale line.
+- Done on all four answers. The gap between text and sources went from 8 to 20.
+- Owner asked why the roadmap has a row of semester chips. It jumps sideways to a semester, because about 3.6 of 8 semesters fit on the screen. It holds no other information. Nothing changed yet, waiting for the owner.
+- Player checks, pass: all four answers, and folding the list with the archived chat open.
+- Critic: not run.
+
+## v4 Round 70 (2026-12-27) track tabs on the roadmaps
+
+- Owner: the roadmap tab bar should look like the sent picture, everywhere. Pale grey track, white box on the chosen tab, "1트랙 | 기업경영".
+- Changed in the Track Switch component, so the folder tab is gone from all 14 live roadmap screens (10 career, 4 graduation). The kept copy uses the same component, so its tab changed too.
+- The bar is now as wide as its labels. Links were not touched.
+- Player checks, pass: both tabs on the career roadmap, all four tabs on the graduation roadmap. The tabs on the add-item screens were not clicked, their links were read back.
+- Critic: not run.
