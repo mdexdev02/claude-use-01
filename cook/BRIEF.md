@@ -1,14 +1,14 @@
-# Brief: Figma 웹UI 수정본 다듬기
+# Brief: Orbit 소개 웹사이트 (짧은 버전)
 
-Target: Figma 파일(oFFIUc3S6E94f5tE0qXFjN)의 '웹UI 수정본' 페이지(51331:12097)를 통일성·가독성·웹 폰트 크기 기준으로 반복 개선. Stack: Figma (use_figma, Plugin API).
-References: no references. 기준선은 원본 '웹UI' 페이지(before). 사용자가 처음 승인한 스틸이 이후 라운드의 기준이 됨.
-Bar (UI 매핑, 0-100, 업계 최상위 B2B SaaS 웹 수준 대비 critic 점수): layout/spacing 99.9, typography 99.9, color 99.9, components 99.9, readability/detail 99.9. Motion: 해당 없음.
+Target: Orbit(현장 작업 일정 관리 웹 서비스) 소개 페이지를 짧게 다시 만든다. 핵심 기능만, 목업으로 연출, 웹 서비스 중심. Stack: 단일 HTML/CSS/JS (site/orbit/index.html), Pretendard Variable.
+References: cook/refs/R01 타임테이블, R02 진행 보드, R03 작업 목록 (Figma '웹UI 수정본' r04 렌더). 목업은 이 화면들을 가깝게 재현. 페이지 분위기는 docs/priority-style-reference.md(rondesignlab) → 헤루 구조 → 메모리 규칙.
+Bar (UI, 0-100 critic 점수, Apple 제품 페이지와 최상위 디자인 에이전시 랜딩 대비): layout 99.9, typography 99.9, color 99.9, mockup fidelity(R01-R03 대비) 99.9, staging/detail 99.9, interaction/UX flow 99.9.
 Calibration offset: none yet.
-Rules: 원본 '웹UI' 페이지와 DesignSystem 페이지는 수정 금지. 수정은 '웹UI 수정본' 페이지와 그 안에 만든 수정본 전용 컴포넌트에만. 편집 텍스트는 Pretendard Variable(환경에 Pretendard 없음). Slop ban list 적용(보라 그라데이션, 베이지, 01/02/03 카운터, 빛나는 구슬 등 신규 추가 금지).
-Time: cap 1.5h. Started: 2026-12-19T17:17Z. Cap ends 18:47Z.
+Rules: 외부 이미지 없음, 목업은 HTML/CSS로. 슬롭 금지 목록(아이브로 라벨, 모노스페이스 대문자, 보라 그라데이션, 베이지, 01/02/03, 빛나는 구슬, 장식 파티클, em dash). 점 배경 금지, 상태 앞 체크 아이콘 금지, 동그란 화살표 버튼 대신 글자 링크. 후기, 로고, 성과 숫자 지어내지 않음.
+Time: floor 8h (밤새 자율 진행). Started: 2026-12-27T17:16Z. Floor ends 2026-12-28T01:16Z. 사용자 승인 전에는 최종본으로 확정하지 않음.
 Usage: 5h window, about 20% per hour, never 100%.
-Hardware: n/a (Figma 서버 렌더).
-Deliverable: 승인된 스틸, 그다음 수정된 Figma 페이지.
-Permissions: download 무료 라이선스 음원만(해당 없음), push 가능 (claude/hopeful-franklin-kkkx07 브랜치만), publish 불가.
-User's words: "Figma 웹UI 수정본 다듬기로, 나머지는 기본값" / 이전 요청: "전체적으로 웹 ui페이지에서 통일성 맞추고 웹사이트에 맞게 폰트 크기 수정해주고 어색하거나 가독성 떨어지는 부분 수정해줘 원본 그대로 두고 따로 페이지 하나 만들어서 수정본"
-Pending from user note: 작업목록·진행보드 문서 아이콘 스타일은 "확정 후 알려드림" → 손대지 않음.
+Hardware: n/a (브라우저 렌더, Playwright).
+Deliverable: 승인된 스틸, 그다음 site/orbit/index.html과 비공개 아티팩트 갱신.
+Permissions: push 가능 (claude/hopeful-franklin-kkkx07만), 비공개 아티팩트 갱신 가능(새 publish/공유 아님), download 없음.
+User's words: "소개 웹사이트 너무 길게 안해도 돼 핵심기능만 설명하는거야 그리고 되도록 목업 넣어서 연출해주면 좋고 웹사이트 중점으로 소개 ㄱㄱ" / 이전: "디자인 에이전시 느낌 나게 ... 미니멀리즘하고 절제되며 여백의미가 돋보이되 레이아웃이 큼직큼직 잘 잡혀잇게"
+User's words (17:20): "밤새 내 명령 없이도 잘 돌려놔봐 소개페이지 어케 해야할지 어케 만들어야 애플같고 디자인 에이전기같고 내가 전에 디자인 우선순위처럼 두라고 한 라운드랩같은 느낌으로 나는지 ux 흐름도 생각하고 되도록 인터렉션도 들어가면 좋고 너 혼자 뭘 개선해야할지 끊임없이 빈틈을 찾아내서 웹페이지를 계속 개선해봐"
