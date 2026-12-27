@@ -40,8 +40,8 @@ nav .end{margin-left:auto;display:flex;gap:8px}
 
 /* hero */
 .hero{padding-top:clamp(32px,4.4vw,64px)}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
-h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:end}
+h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
 .lede{font-size:clamp(16px,1.3vw,18px);color:var(--soft);max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
@@ -59,6 +59,7 @@ h1{font-size:clamp(44px,5.7vw,82px);line-height:1.05;letter-spacing:-.045em;font
 .scene{position:absolute;left:0;top:0;width:1280px;height:764px;transform-origin:0 0;transition:opacity .3s,translate .3s}
 .scene.out{opacity:0;translate:0 8px}
 .fit[data-main] .scene{width:1080px}
+.fit[data-main] .scene.full .side{display:flex}.fit[data-main] .scene.full .app{grid-template-columns:200px 1fr}
 .ph .pg{padding:20px 18px 0}.ph .pg h4{font-size:19px}.ph .url{min-width:180px;transform:none}
 .ph .tb .ctl:not(.dk):nth-child(n+3){display:none}.ph .tb .ctl.dk{margin-left:auto}
 .ph .kp{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.ph .kp strong{margin-top:14px;font-size:28px}
@@ -206,28 +207,29 @@ h2 span{color:var(--mute)}
 .mst{display:none;margin-top:24px}
 
 /* more */
-.mh{font-size:clamp(28px,3vw,44px);margin-top:clamp(96px,10vw,152px)}
+.xtra{background:var(--surf);margin-top:clamp(96px,10vw,152px);padding-block:clamp(72px,8vw,120px)}
+.mh{font-size:clamp(28px,3vw,44px)}
 .more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,3vw,44px)}
 .col{display:grid;gap:12px}
-.card{background:var(--surf);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card{background:var(--bg);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .card.wide{gap:28px;justify-content:space-between}
 .card h3{font-size:20px;font-weight:650;letter-spacing:-.025em}
 .card p{font-size:15.5px;color:var(--soft);max-width:24em}
 .nl{display:flex;flex-direction:column;gap:6px}
-.nt{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;color:var(--soft)}
+.nt{background:var(--surf);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;color:var(--soft)}
 .nt div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nt b{color:var(--ink);font-weight:600;margin-right:8px}
 .nt i{width:8px;height:8px;border-radius:50%}
 .nt small{font-size:13px;color:var(--mute);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
-.chips span{height:34px;padding:0 14px;border-radius:999px;background:var(--bg);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
+.chips span{height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips span.on{background:#ebe6ff;color:#5b45f5;font-weight:600}
 .sso{display:flex;gap:6px;margin-top:auto;padding-top:20px}
 .sso span{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:13.5px;font-weight:600}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:#111;color:#fff}
 
 /* closing */
-.end-band{margin-top:clamp(80px,9vw,128px);background:var(--navy);color:#f4f4f7}
+.end-band{background:var(--navy);color:#f4f4f7}
 .close{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(64px,7vw,104px)}
 .close h2{font-size:clamp(36px,5vw,76px)}
 .close h2 span{color:#a3a2b8}
@@ -260,14 +262,14 @@ footer a:hover{color:#fff}
  <nav class="wrap" aria-label="주 메뉴">
   <a class="logo" href="#top" aria-label="Orbit 홈"><i></i>Orbit</a>
   <ul><li><a href="#features">기능</a></li><li><a href="#start">도입</a></li></ul>
-  <div class="end"><a class="btn sm sec" href="#start">로그인</a><a class="btn sm pri" href="#start">도입 문의</a></div>
+  <div class="end"><a class="btn sm sec" href="#start">로그인</a><a class="btn sm pri" href="#start">무료로 시작하기</a></div>
  </nav>
 </header>
 
 <main id="top">
  <section class="hero">
   <div class="wrap hero-top">
-   <h1>현장 일정,<br>한 화면에서<br>끝냅니다.</h1>
+   <h1>현장 일정,<br>한 화면에서 끝냅니다.</h1>
    <div>
     <p class="lede">기사 배정부터 일정 변경, 완료 확인까지. 전화와 메신저로 흩어져 있던 현장 업무를 웹 화면 하나로 모읍니다.</p>
     <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#features">기능 보기</a></div>
@@ -289,6 +291,10 @@ footer a:hover{color:#fff}
     <div class="steps" id="steps"></div>
     <div class="pin"><div class="stage"><div class="fit" data-main="1" data-key="0"><div class="scene" id="feat-scene" role="img"></div></div></div></div>
    </div>
+  </div>
+ </section>
+ <section class="xtra">
+  <div class="wrap">
    <h2 class="mh">알림부터 로그인까지,<br><span>필요한 만큼만.</span></h2>
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
@@ -371,7 +377,7 @@ const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class=
 const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
-const VIEW=[{d:[0,0,1080,600],p:[0,92,430,470]},{d:[0,0,1080,640],p:[0,0,440,600],sw:440},{d:[0,0,1080,640],p:[0,0,440,560],sw:440}];
+const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,92,430,470]},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,600],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440}];
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
@@ -386,7 +392,7 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph&&V.sw||1080,k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);return}const dm=!!f.dataset.main,narrow=!dm&&w<760,k=dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,v=ph?V.p:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);return}const dm=!!f.dataset.main,narrow=!dm&&w<760,k=dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/1080,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(+f.dataset.crop||1))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 show(0);
 
@@ -412,9 +418,9 @@ function hero(){
  const sc=$('hero-scene');sc.innerHTML=timetable(true);
  brw=sc.firstElementChild;card=$('card');drop=$('drop');cursor=$('cur');
  msg('<b>직접 해 보세요.</b> 대기함의 작업을 기사의 빈 칸에 놓으면 배정됩니다.');$('try-btn').textContent='대신 보여 주기';
- card.addEventListener('pointerdown',e=>{e.preventDefault();$('hint').classList.add('gone');card.setPointerCapture(e.pointerId);card.classList.add('held');card.classList.remove('back');cursor.style.opacity=0;start={px:e.clientX,py:e.clientY,x:parseFloat(card.style.left),y:parseFloat(card.style.top)}});
- card.addEventListener('pointermove',e=>{if(!start)return;card.style.left=(start.x+(e.clientX-start.px)/K)+'px';card.style.top=(start.y+(e.clientY-start.py)/K)+'px';drop.classList.toggle('hot',over())});
- const up=()=>{if(!start)return;start=null;card.classList.remove('held');if(over()){place();return}drop.classList.remove('hot');card.classList.add('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.opacity=1};
+ card.addEventListener('pointerdown',e=>{e.preventDefault();$('hint').classList.add('gone');card.setPointerCapture(e.pointerId);card.classList.add('held');card.classList.remove('back');cursor.style.opacity=0;start={px:e.clientX,py:e.clientY,x:parseFloat(card.style.left),y:parseFloat(card.style.top),m:0}});
+ card.addEventListener('pointermove',e=>{if(!start)return;start.m=Math.max(start.m,Math.abs(e.clientX-start.px)+Math.abs(e.clientY-start.py));card.style.left=(start.x+(e.clientX-start.px)/K)+'px';card.style.top=(start.y+(e.clientY-start.py)/K)+'px';drop.classList.toggle('hot',over())});
+ const up=()=>{if(!start)return;const tap=start.m<6;start=null;card.classList.remove('held');if(tap){auto();return}if(over()){place();return}drop.classList.remove('hot');card.classList.add('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.opacity=1};
  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auto()}});
  park();

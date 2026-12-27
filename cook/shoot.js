@@ -29,6 +29,10 @@ const URL = 'file:///home/user/claude-use-01/site/orbit/index.html';
   console.log('auto', await p.evaluate(() => document.querySelector('#lane-t .blk:last-child .st')?.textContent));
   await p.evaluate(() => { scrollTo(0, 0); document.querySelector('header').style.position = 'relative'; }); await p.waitForTimeout(300);
   await p.screenshot({ path: `${out}/P4.png`, fullPage: true });
+  // tap test (click without moving)
+  await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(400);
+  await p.locator('#card').scrollIntoViewIfNeeded(); await p.locator('#card').click(); await p.waitForTimeout(2700);
+  console.log('tap', await p.evaluate(() => document.querySelector('#lane-t .blk:last-child .st')?.textContent));
   // tour: viewport shots while scrolling (true sticky behaviour)
   await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(400);
   const H = await p.evaluate(() => document.documentElement.scrollHeight); let k = 0;
