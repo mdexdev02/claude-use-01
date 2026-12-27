@@ -45,7 +45,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .lede{font-size:clamp(16px,1.3vw,18px);color:var(--soft);max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
-.try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:-8px 0 clamp(12px,1.6vw,20px);font-size:15px;color:var(--soft);min-height:44px}
+.try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:-8px 0 clamp(12px,1.6vw,20px);font-size:16px;color:var(--ink);min-height:44px}
 .hero .stage{margin-top:clamp(32px,3.4vw,48px);padding-top:clamp(16px,2.4vw,28px)}
 
 .try b{color:var(--ink);font-weight:600}
@@ -138,7 +138,10 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .drag:hover{transform:rotate(-2.5deg) scale(1.12)}
 .hint{position:absolute;z-index:6;background:#5b45f5;color:#fff;font-size:13px;font-weight:600;height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
 .hint::after{content:"";position:absolute;left:28px;bottom:-5px;width:10px;height:10px;background:#5b45f5;transform:rotate(45deg);border-radius:2px}
-.hint.gone{opacity:0}
+.hint.gone,.path.gone{opacity:0}
+.hint.up::after{bottom:auto;top:-5px}
+.path{position:absolute;height:0;border-top:1.5px dashed #8f80ff;z-index:2;pointer-events:none;transition:opacity .2s}
+.path::before{content:"";position:absolute;left:-1px;top:-5.5px;width:8px;height:8px;border-left:1.5px solid #8f80ff;border-bottom:1.5px solid #8f80ff;transform:rotate(45deg)}
 .drag.held{cursor:grabbing;transform:rotate(-1deg) scale(1.05);box-shadow:0 28px 50px -14px rgba(30,20,90,.45),0 0 0 1px rgba(91,69,245,.3);transition:transform .2s,box-shadow .2s}
 .drag.back{transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),transform .2s}
 .drag .blk{border-radius:10px;inset:0}
@@ -146,7 +149,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .cur{position:absolute;width:22px;height:22px;z-index:4;pointer-events:none;transition:opacity .2s}
 .land{animation:land .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes land{from{transform:scale(1.06);box-shadow:0 0 0 3px rgba(91,69,245,.35)}to{transform:none;box-shadow:0 0 0 0 rgba(91,69,245,0)}}
-.toast{position:absolute;right:96px;top:500px;width:340px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -16px rgba(20,20,60,.3),0 0 0 1px rgba(20,20,40,.06);display:grid;grid-template-columns:36px 1fr;gap:12px;z-index:5;font-size:12.5px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.toast{pointer-events:none;position:absolute;right:96px;top:500px;width:340px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -16px rgba(20,20,60,.3),0 0 0 1px rgba(20,20,40,.06);display:grid;grid-template-columns:36px 1fr;gap:12px;z-index:5;font-size:12.5px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .toast.swap,.toast.wait{transform:translateY(-8px);opacity:0}
 .toast em{width:36px;height:36px;border-radius:10px;background:#ebe7ff;display:grid;place-items:center;color:#5b45f5}
 .toast b{display:block;font-size:13px;margin-bottom:2px}
@@ -210,9 +213,10 @@ h2 span{color:var(--mute)}
 .xtra{background:var(--surf);margin-top:clamp(96px,10vw,152px);padding-block:clamp(72px,8vw,120px)}
 .mh{font-size:clamp(28px,3vw,44px)}
 .more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,3vw,44px)}
-.col{display:grid;gap:12px}
+.col{display:grid;gap:12px;grid-template-rows:1fr 1fr}
 .card{background:var(--bg);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.card.wide{gap:28px;justify-content:space-between}
+.card.wide{gap:24px}
+.nh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;padding:0 4px 4px}.nh span{color:var(--brand);font-weight:600}
 .card h3{font-size:20px;font-weight:650;letter-spacing:-.025em}
 .card p{font-size:15.5px;color:var(--soft);max-width:24em}
 .nl{display:flex;flex-direction:column;gap:6px}
@@ -222,8 +226,9 @@ h2 span{color:var(--mute)}
 .nt i{width:8px;height:8px;border-radius:50%}
 .nt small{font-size:13px;color:var(--mute);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
-.chips span{height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
-.chips span.on{background:#ebe6ff;color:#5b45f5;font-weight:600}
+.chips button:hover{background:var(--line)}.chips button:active{transform:scale(.96)}
+.chips button{transition:background-color .15s,transform .1s;height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
+.chips button.on,.chips button.on:hover{background:#ebe6ff;color:#5b45f5;font-weight:600}
 .sso{display:flex;gap:6px;margin-top:auto;padding-top:20px}
 .sso span{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:13.5px;font-weight:600}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:#111;color:#fff}
@@ -298,14 +303,14 @@ footer a:hover{color:#fff}
    <h2 class="mh">알림부터 로그인까지,<br><span>필요한 만큼만.</span></h2>
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
-     <div class="nl" aria-label="알림 예시">
+     <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span>새 알림 2</span></div>
       <div class="nt"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요</div><small>방금</small></div>
       <div class="nt"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요</div><small>12분 전</small></div>
       <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요 · 일정 중복</div><small>25분 전</small></div>
       <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요</div><small>40분 전</small></div>
      </div></article>
     <div class="col">
-     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="chips" aria-hidden="true"><span>설치</span><span class="on">점검</span><span>수리</span><span>A/S</span></div></article>
+     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></article>
      <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오</span><span class="ap">Apple</span></div></article>
     </div>
    </div>
@@ -355,7 +360,7 @@ const timetable=hero=>{
  rows.map(([n,r,js],ri)=>`<div class="gr"><div class="who"><em></em><div>${n}<small>${r}</small></div></div><div class="lane" ${ri===1&&hero?'id="lane-t"':''}>${js.map(j=>blk(...j)).join('')}${hero&&ri===1?`<div class="drop" id="drop" style="left:${X(11)}%;width:${X(13)-X(11)}%"></div>`:''}</div></div>`).join('')+
  `<div class="now" style="left:calc(122px + (100% - 122px) * ${(50/60)/8})"></div></div><div class="rail"><svg class="ic" viewBox="0 0 16 16" style="width:18px;height:18px" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 2.5v11"/></svg><div><b ${hero?'id="qn"':''}>5건</b><br>대기함</div></div></div>`;
  const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
-  `<div class="hint" id="hint">빈 칸으로 끌어 놓아 보세요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
+  `<div class="path" id="path"></div><div class="hint" id="hint">빈 칸으로 끌어 놓아 보세요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
   `<div class="toast wait" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
  return browser('timetable','타임테이블',body,extra,'s-tt');
 };
@@ -399,7 +404,11 @@ show(0);
 /* drag-to-assign demo */
 let card,drop,brw,cursor,home={x:0,y:0},done=false,start=null,timer=0;
 const rel=el=>{const a=el.getBoundingClientRect(),b=brw.getBoundingClientRect();return{x:(a.left-b.left)/K,y:(a.top-b.top)/K,w:a.width/K,h:a.height/K}};
-function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop);home={x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';const h=$('hint');if(h){h.style.left=(home.x+4)+'px';h.style.top=(home.y-48)+'px'}}
+function park(){const t=$('toast');if(t&&drop&&!done){const narrow=VW<1200,d=rel(drop);t.style.right='auto';t.style.left=(narrow?VX+(VW-340)/2:d.x+d.w+28)+'px';t.style.top=(narrow?500:d.y+(d.h-t.offsetHeight)/2)+'px'}if(done||!drop)return;const d=rel(drop),wide=VW>=1200,h=$('hint'),pa=$('path');
+ home=wide?{x:d.x+d.w+140,y:d.y+(d.h-64)/2}:{x:Math.min(Math.max(d.x-70,VX+16),VX+VW-240),y:d.y-86};
+ card.classList.remove('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.left=(home.x+168)+'px';cursor.style.top=(home.y+46)+'px';
+ h.classList.toggle('up',wide);h.style.left=(home.x+4)+'px';h.style.top=(wide?home.y+64+16:home.y-48)+'px';
+ pa.style.display=wide?'':'none';pa.style.left=(d.x+d.w+10)+'px';pa.style.width=(home.x-d.x-d.w-24)+'px';pa.style.top=(d.y+d.h/2)+'px'}
 const over=()=>{const c=rel(card),d=rel(drop),cx=c.x+c.w/2,cy=c.y+c.h/2;return cx>d.x-30&&cx<d.x+d.w+30&&cy>d.y-26&&cy<d.y+d.h+26};
 const msg=h=>{$('try-msg').innerHTML=h};
 const toast=(icn,h,sub)=>{const t=$('toast');t.classList.add('swap');t.classList.remove('wait');setTimeout(()=>{$('t-ic').innerHTML=ic(icn,'width:18px;height:18px');$('t-h').textContent=h;$('t-s').textContent=sub;t.classList.remove('swap')},220)};
@@ -412,20 +421,22 @@ function place(){
  timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('ok','최유나 기사님이 작업을 수락했어요','에어컨 설치 · 11:00 - 13:00 · 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
  $('try-btn').textContent='다시 해 보기';
 }
-const auto=()=>{if(done)return;$('hint').classList.add('gone');const d=rel(drop),c=rel(card);card.classList.add('back','held');cursor.style.opacity=0;card.style.left=(d.x+(d.w-c.w)/2)+'px';card.style.top=(d.y+(d.h-c.h)/2)+'px';drop.classList.add('hot');setTimeout(place,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
+const auto=()=>{if(done)return;$('hint').classList.add('gone');$('path').classList.add('gone');const d=rel(drop),c=rel(card);card.classList.add('back','held');cursor.style.opacity=0;card.style.left=(d.x+(d.w-c.w)/2)+'px';card.style.top=(d.y+(d.h-c.h)/2)+'px';drop.classList.add('hot');setTimeout(place,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
 function hero(){
  clearTimeout(timer);done=false;start=null;
  const sc=$('hero-scene');sc.innerHTML=timetable(true);
  brw=sc.firstElementChild;card=$('card');drop=$('drop');cursor=$('cur');
  msg('<b>직접 해 보세요.</b> 대기함의 작업을 기사의 빈 칸에 놓으면 배정됩니다.');$('try-btn').textContent='대신 보여 주기';
- card.addEventListener('pointerdown',e=>{e.preventDefault();$('hint').classList.add('gone');card.setPointerCapture(e.pointerId);card.classList.add('held');card.classList.remove('back');cursor.style.opacity=0;start={px:e.clientX,py:e.clientY,x:parseFloat(card.style.left),y:parseFloat(card.style.top),m:0}});
+ card.addEventListener('pointerdown',e=>{e.preventDefault();$('hint').classList.add('gone');$('path').classList.add('gone');card.setPointerCapture(e.pointerId);card.classList.add('held');card.classList.remove('back');cursor.style.opacity=0;start={px:e.clientX,py:e.clientY,x:parseFloat(card.style.left),y:parseFloat(card.style.top),m:0}});
  card.addEventListener('pointermove',e=>{if(!start)return;start.m=Math.max(start.m,Math.abs(e.clientX-start.px)+Math.abs(e.clientY-start.py));card.style.left=(start.x+(e.clientX-start.px)/K)+'px';card.style.top=(start.y+(e.clientY-start.py)/K)+'px';drop.classList.toggle('hot',over())});
  const up=()=>{if(!start)return;const tap=start.m<6;start=null;card.classList.remove('held');if(tap){auto();return}if(over()){place();return}drop.classList.remove('hot');card.classList.add('back');card.style.left=home.x+'px';card.style.top=home.y+'px';cursor.style.opacity=1};
  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auto()}});
+ if(matchMedia('(pointer: coarse)').matches)$('hint').textContent='카드를 눌러 배정해 보세요';
  park();
 }
 $('try-btn').onclick=()=>done?hero():auto();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 hero();
 lay();
 }

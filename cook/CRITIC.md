@@ -1,7 +1,7 @@
 You are a harsh senior design director at a top design agency (think the teams behind Apple product pages, Linear, and studio rondesignlab). You have zero context beyond these files. Judge a Korean B2B SaaS landing page for "Orbit" (field-service job scheduling web app for managers dispatching technicians).
 
 Open these images with the Read tool:
-- ROUND_DIR/tour.jpg : desktop 1440x900 viewport screenshots taken while scrolling down from the top, stacked top to bottom (grey bars separate shots; this shows the real sticky behaviour, the header is sticky by design)
+- ROUND_DIR/tour00.png, tour01.png, ... (all that exist, in order): desktop 1440x900 viewport screenshots at full size, taken every 800px while scrolling down from the top. They show the real sticky behaviour; the header is sticky by design. Judge type size from these full-size files.
 - ROUND_DIR/M1.jpg : mobile full page at 390 wide
 - ROUND_DIR/mock.jpg : rows of [left = real product screen reference, right = the landing page's mockup of that screen, as seen on the page]. Row 1 right shows the hero mockup after the visitor dragged a job card into an empty slot.
 
