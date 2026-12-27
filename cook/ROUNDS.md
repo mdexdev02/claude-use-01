@@ -1043,3 +1043,17 @@ Owner's requests of this round, grouped, and what was done.
 - Checks, in the player: the login path from empty to the terms screen, the wrong number screen back to typing, all three panels open, the X closes the roadmap panel. This was before the error message changed; the change touched looks only.
 - Not run: the wrong password screen in the player, the X on the other two panels (same component), a critic.
 - The error texts are our own wording. The owner's loose old copy of the graduation roadmap keeps its thick icons.
+
+## v4 Round 105 (2026-12-27) to-do table and status filter
+
+- Owner sent two pictures of their own table-style to-do tool, one with its status filter open, and asked to apply it to the weekly to-do screen.
+- The list became a table: name, kind, status, time, place. The empty priority column of the reference was left out. The tag colours of the reference were not copied; kinds stay outlined.
+- New: six statuses in three groups, a sort pill, a status filter and a kind filter with check boxes, and "reset filters" while a filter is on. Nothing chosen means everything is shown.
+- The filters work in the player with one variable collection of 53 yes/no variables. Status and kind combine.
+- Applied to the current week, after checking, last week, next week, folded menu, empty, full and loading, and to the screen behind the add popup. Two new screens: filter open (13-T-2) and filtered result (13-T-3).
+- Found and fixed: three self-added rows on Monday were tied to the wrong kind, so the old kind filter hid or showed them wrongly. The filter menu was first cut off by a clipping frame.
+- Checks, in the player: status group and single choice, close by pressing outside, reset, kind filter, sort by time, checking a row, changing the day with a filter on, last week with "handed in", the full screen sorted by time, and a day without a match. All eleven changed or new screens were rendered and looked at.
+- Known: a row that is ticked by hand in the player changes its look, but the filter still counts it under its old status. The add popup has no status field yet, and the status cell in a row cannot be pressed on its own.
+- Month and year views keep their kind chips, because these also name the calendar colours.
+- The statuses in the examples are made up by us.
+- Not run: a critic.
