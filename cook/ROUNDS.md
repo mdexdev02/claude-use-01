@@ -1091,3 +1091,14 @@ Owner's requests of this round, grouped, and what was done.
 - Owner noticed that the status card and the tabs below it do the same thing, and agreed to keep the switch in the tabs only.
 - Removed the links from the card on ten graduation roadmap screens. The card on the career roadmap and planner keeps its links, because those pages have no such tabs.
 - Checks in the player: two cells on the common tab and one on the missing-requirements tab do nothing; the card on the career roadmap still opens the graduation roadmap; three tab presses change the screen. The other eight screens were checked by reading their links only.
+
+## v4 Round 109 (2026-12-27) kind chips in colour, no check before "완료", one link on the status card
+
+- Career roadmap and planner (23 screens): the cells of the status card no longer react. One "전체 보기 ›" link at its top right opens the graduation roadmap.
+- To-do table: the kind column takes the colours of the month legend (class blue, extracurricular teal, assignment orange, own entry grey). 351 rows and the kind filter menu use one new component, Kind Tag.
+- Found and fixed: in the player a ticked row fell back to the default kind text, because a nested text override is lost when the parent switches variant. Text and colour now live together in the component's variants.
+- Learning progress: owner asked again for no check icon before "완료". Removed from the course row component, so all six screens changed, and from an older unused row component. A scan of the v4 page finds the icon only as hidden layers on the graduation roadmap and on one loose old copy of the home screen, left as it is.
+- The owner had changed the dot graphic on the main learning screen by hand: raised dots only at the current position. The other five learning screens now follow, using the owner's own flat cells.
+- Checks, pass, in the player: card cells and link on two screens; chip colour after ticking, on other days, next week and the full state; the kind filter menu opens with the coloured chips; the main learning screen without the icon.
+- Not run: choosing a kind in the filter after the chip change; the other learning screens in the player (rendered and looked at, except the folded assignment screen, which was only read); a critic.
+- Known: the home to-do rows, the add form and the month and year views still show the kind in their earlier style.
