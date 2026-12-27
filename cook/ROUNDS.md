@@ -827,3 +827,15 @@ Owner's requests of this round, grouped, and what was done.
 - Player checks, pass: weekly schedule, credits, roadmap, learning progress, both points cards, weekly study, weekly and yearly switch on the default and folded screens, weekly schedule from the empty screen.
 - Not checked: the two outside links (to-do, adviser). Known: from the empty screen the schedule dialog still shows sample classes.
 - Open for the owner: island title typeface (two comparison screens stand on the page); the three rows under the ring add up to 47 of the 62 credits needed.
+
+## v4 Round 87 (2026-12-27) one strong card on the home
+
+- Owner: does not like the semester roadmap card, and asks which of the class card and the picture card matters more, one could go or they could merge.
+- Decision: the next class matters more, it changes several times a day and the island stage about once a year. The picture card repeated the roadmap card ("2 of 3 done"), so it is gone.
+- The sea picture is now the background of the class card. The hour ruler became a path of dots, one per class. Stage and track sit as small text beside the roadmap title.
+- Roadmap card: no curves. "4 days" first, then a ruler with one tick per day from 1 September to 31 December. Only the days left are full blue.
+- Fixed on the way: a dark seam in the picture, text over the island, opacity lost on the ticks, and the full screen naming a 13:00 class as next while one stood at 10:30.
+- Page height 1,838 to 1,568. Six home screens changed, loading redrawn at 900.
+- The owner's edit on the two points cards (number close to the title) was kept and copied to the other states.
+- Player checks, pass: next class, third class, roadmap arrow, default and folded screens. Audit: no text under 12, no unlocked hover layer, no arrow without a link.
+- Not run: a critic. Gone from home: the five-stage island path, the two track chips, the main-roadmap switch.
