@@ -98,6 +98,8 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.05;letter-spacing:-.045em;font
 .tb{display:flex;gap:8px;align-items:center;margin-bottom:16px}
 .ctl{height:34px;border:1px solid #e3e3e8;border-radius:9px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:#fff;white-space:nowrap}
 .ctl.g{background:#ececf0;border-color:#ececf0}
+.ctl.fon{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}.ctl.pressed{border-color:#5b45f5;color:#5b45f5;font-weight:600;position:relative}.mt.mr{left:auto;right:0}
+.kp div{transition:background-color .6s,color .6s}.tbl tr.hot td{background:#fff4f4;transition:background-color .5s}.kp .late.fl{animation:fl 1.1s ease-out}@keyframes fl{0%{background:#f1f1f4;color:#17171c}100%{background:#fde9e9;color:#d1343a}}
 .ctl.dk{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}
 .seg{display:inline-flex;background:#f0f0f3;border-radius:9px;padding:3px;gap:2px}
 .seg span{height:28px;padding:0 10px;border-radius:7px;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#9a9aa3}
@@ -421,14 +423,23 @@ const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
-const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
+const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');actK=null;cur=i;[...steps.children].forEach((s,j)=>s.classList.toggle('on',j===i));fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
 const pf=fs.parentElement,spot=document.createElement('div');spot.className='spot';const fch=document.createElement('div');fch.className='chrome fch';fch.setAttribute('aria-hidden','true');pf.appendChild(fch);const URL3=['timetable','board','jobs'];
 let si=0,stmr=0;
 const off=el=>{let x=0,y=0;while(el&&el!==fs){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]};
-const act=(on)=>{const b=fs.querySelector('.gr .blk');if(!b)return;const seg=fs.querySelectorAll('.seg span');
+const actTT=(on)=>{const b=fs.querySelector('.gr .blk');if(!b)return;const seg=fs.querySelectorAll('.seg span');
  if(on&&!b.dataset.l){b.dataset.l=b.style.left;b.dataset.t=b.querySelector('small').textContent;const g=document.createElement('div');g.className='ghost';g.style.left=b.style.left;g.style.width=b.style.width;b.before(g);b.style.left=X(11)+'%';b.querySelector('small').textContent='11:00 - 12:30';const t=document.createElement('div');t.className='mt';t.style.left=X(11)+'%';t.innerHTML='<i></i>김민수 기사님께 변경 알림을 보냈어요';b.after(t);seg[0]?.classList.remove('on');seg[1]?.classList.add('on')}
  if(!on&&b.dataset.l){b.style.left=b.dataset.l;b.querySelector('small').textContent=b.dataset.t;delete b.dataset.l;fs.querySelectorAll('.ghost,.mt').forEach(e=>e.remove());seg[1]?.classList.remove('on');seg[0]?.classList.add('on')}};
-let stw=0;const spotAt=(j,late)=>{si=j;if(innerWidth>1080&&!late){const was=!!fs.querySelector('.ghost');act(cur===0&&j===1);if(was!==!!fs.querySelector('.ghost')){clearTimeout(stw);stw=setTimeout(()=>{if(si===j)spotAt(j,1)},640)}}const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
+const rowsBy=(col,word)=>{let n=0;[...fs.querySelectorAll('.tbl tbody tr')].forEach(tr=>{const v=!word||[...tr.children[col].querySelectorAll('.c')].some(c=>c.textContent===word);tr.style.display=v?'':'none';n+=v});const g=fs.querySelector('.pgn');if(g&&g.firstChild.nodeType===3)g.firstChild.textContent=word?`등록 상태 ${n}건 표시`:'24건 중 7건 표시'};
+const ACT={
+ '0-1':{in:()=>actTT(true),out:()=>actTT(false),move:1},
+ '1-1':{in:()=>{const el=fs.querySelector('.kp .late');if(!el)return;el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');const tr=[...fs.querySelectorAll('.tbl tbody tr')].find(t=>t.textContent.includes('지연'));tr&&tr.classList.add('hot')},out:()=>{fs.querySelectorAll('tr.hot').forEach(t=>t.classList.remove('hot'))}},
+ '1-2':{in:()=>{const t=fs.querySelectorAll('.tabs span');t.forEach((e,k)=>e.classList.toggle('on',k===3));rowsBy(0,'작업중')},out:()=>{const t=fs.querySelectorAll('.tabs span');t.forEach((e,k)=>e.classList.toggle('on',k===0));rowsBy(0,null)}},
+ '2-0':{in:()=>{const c=fs.querySelector('.tb .ctl');if(!c)return;c.dataset.h=c.innerHTML;c.classList.add('fon');c.innerHTML='상태: 등록 '+ic('chev');rowsBy(1,'등록')},out:()=>{const c=fs.querySelector('.tb .ctl.fon');if(c){c.innerHTML=c.dataset.h;c.classList.remove('fon')}rowsBy(1,null)}},
+ '2-2':{in:()=>{const b=fs.querySelector('.tb .sp');if(!b)return;b.classList.add('pressed');const t=document.createElement('div');t.className='mt mr';t.innerHTML='<i></i>작업내역을 내보냈어요';b.appendChild(t)},out:()=>{const b=fs.querySelector('.tb .sp.pressed');if(b){b.classList.remove('pressed');b.querySelector('.mt')?.remove()}}}};
+let actK=null;
+const act=k=>{if(actK===k)return 0;const prev=ACT[actK],nx=ACT[k];prev&&prev.out();actK=k;nx&&nx.in();return (prev&&prev.move)||(nx&&nx.move)};
+let stw=0;const spotAt=(j,late)=>{si=j;if(innerWidth>1080&&!late&&act(cur+'-'+j)){clearTimeout(stw);stw=setTimeout(()=>{if(si===j)spotAt(j,1)},640)}const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
  const els=[...fs.querySelectorAll(SP[cur][j])].slice(0,j===0&&cur===2?5:1);if(!els.length||innerWidth<=1080){spot.classList.remove('on');return}
  if(spot.parentElement!==fs)fs.appendChild(spot);
  let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;els.forEach(el=>{const[x,y]=off(el);x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+el.offsetWidth);y2=Math.max(y2,y+el.offsetHeight)});
