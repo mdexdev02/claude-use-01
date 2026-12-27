@@ -740,3 +740,11 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 
 - Owner pointed at a 24 px check circle on the graduation roadmap and asked for 16. All 11 circles on the three tabs (1st track, 2nd track, missing requirements) changed, gap to the label 12 to 8. Row height stays 32, frame heights unchanged.
 - Looked at in still images only. Critic: not run.
+
+## v4 Round 79 (2026-12-27) whole row press on the requirement checks
+
+- Owner said go to the suggestion from round 78.
+- New component Check Row (checked and unchecked, height 32), used by all 11 rows. The five certification rows toggle on a press anywhere in the row. The 2nd track count follows, also on the missing requirements tab.
+- The six course rows do not toggle: credits come from the school record, so a self-made check would disagree with the numbers above it. Open question for the owner.
+- Fixed: the category text at the right of three rows was wider than the panel and cut off.
+- Player checks, pass: on and off in the empty middle of the row, both tracks, count 2, 3, 2, 3, and 3 on the missing requirements tab. Critic: not run.
