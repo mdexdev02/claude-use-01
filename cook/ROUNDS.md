@@ -813,3 +813,17 @@ Owner's requests of this round, grouped, and what was done.
 - Asked: "세부 텍스트를 선택할 수가 없어...". Cause: the see-through State Layer lay unlocked on top of every pressable part. All 4,165 on the v4 page and those in the design system components are locked now. Looks and links unchanged.
 - Player checks, pass: retry, loading, real screen on all 14; hover and press on two cards of the roadmap menu panel after locking.
 - Not checked: clicking text by hand inside the Figma editor (only the lock state was read back). Loading between ordinary menu moves is not wired. Critic: not run.
+
+## v4 Round 86 (2026-12-27) priority style study and the home screen
+
+- Asked: study one studio's designs, write them up as a file, put them first in every future design, improve the home screen with /cook and /unslop.
+- Sources: the photo network needs a login (429) and the portfolio site refused the request (400), so neither was seen. Seen instead: 93 of the 96 newest pieces on the same studio's third account and 93 images from 10 cases on its own site. Still images only.
+- Written: docs/priority-style-reference.md, linked first in section 0 of docs/design-system.md. The studio is not named there and none of its images are stored.
+- Home, six screens (default, school links open, menu folded, empty, full, loading): next class time 48 to 64, key numbers 36 to 40, credit ring drawn as 65 ticks of 2 credits over the full circle, extracurricular points as two cards with 40 ticks, round arrow buttons in place of text links, the weekly and yearly charts joined in one card with a switch. Page height 2,198 to 1,838.
+- New components on the design system page: Arrow Button, Study Time (weekly, yearly).
+- Critic, one fresh reader with before and after only: hierarchy 5.5 to 6.5, readability 7 to 6.5, consistency 6 to 6.5, character 6 to 7.5. It scored the version before the fixes below; the fixed version was not scored again.
+- Fixed after the critic: ring colour tied to the 68 in the caption, all gaps 12, inner padding 24 everywhere, chart labels centred on their points, repeated "2 / 3" removed, arrow and link on the second points card, step labels readable over the sand.
+- Not changed from the critic: text links said where they lead and arrows do not; the class card and the picture card are still equally wide.
+- Player checks, pass: weekly schedule, credits, roadmap, learning progress, both points cards, weekly study, weekly and yearly switch on the default and folded screens, weekly schedule from the empty screen.
+- Not checked: the two outside links (to-do, adviser). Known: from the empty screen the schedule dialog still shows sample classes.
+- Open for the owner: island title typeface (two comparison screens stand on the page); the three rows under the ring add up to 47 of the 62 credits needed.
