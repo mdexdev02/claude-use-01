@@ -933,3 +933,23 @@ Owner's requests of this round, grouped, and what was done.
 - Checks: seven home screens looked at after the change; "view all" on the next class card opens the week popup on two homes, pass; side menus over the home opened again, pass; selecting a course on the roadmap, pass.
 - Not run: a critic. Not refreshed: the exports of the components page and the structure map.
 - Event dates on the home roadmap are examples.
+
+## v4 Round 96 (2026-12-27) certification screens say what to do, two homes side by side
+
+- Owner: the top of the certification screen was only a list of information. Both screens now start with the state, one sentence on what to do, and the options as cards ("or" between two cards; three slots with two done).
+- The score table moved to a popup. New search result screen for the 45 certificates. The general graduation conditions became one line at the bottom.
+- The date-strip gradient home moved next to the sea home as 13-B with its own flow. Read as two versions, not two cards on one screen.
+- Credit popups showed older numbers than the rest of the file. Corrected to 18 / 39, 15 / 39 and 18 / 31.
+- The flow "from the home" pointed to an old loose copy. It now starts at the current home.
+- Found and fixed: the page did not dim behind the score popup and the weekly popup on 13-B.
+- Checks, pass, in the player: score popup opens and closes, certificate link, search, back to the full list, link to the roadmap, weekly popup on 13-B. No overlaps in the sections.
+- Not run: a critic.
+
+## v4 Round 97 (2026-12-27) remaining lectures and assignments on top of learning progress
+
+- Owner, with a picture of an earlier card: put this on top of learning progress. New components Study Summary and Study Cell, one cell per lecture or assignment.
+- The card stands above the tabs because it covers both. It replaced the time-left card, and the counts next to the tab names are gone because the card shows them.
+- The picture had 4 of 8 assignments. The list and the home hold 4 of 9, so the card says 4 of 9.
+- Six screens and the loading screen. The empty and offline screens have no card.
+- Checks, pass: counts against the lists, both tabs in the player, overlaps.
+- Not run: a critic.
