@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0e12);--ink:light-dark(#111114,#f2f2f5);--soft:light-dark(#55555e,#b6b6c0);--mute:light-dark(#8b8b94,#8e8e99);
+--bg:light-dark(#ffffff,#0e0e12);--ink:light-dark(#111114,#f2f2f5);--soft:light-dark(#55555e,#b6b6c0);--mute:light-dark(#74747d,#8e8e99);
 --surf:light-dark(#f3f3f5,#18181e);--line:light-dark(#e5e5ea,#2a2a32);
 --brand:#5b45f5;--navy:#1c1b29;--r:28px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -136,7 +136,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .b-done{background:#e3f3de}.b-done::before{background:#3a9a2a}.b-done .st{background:#cdebc4;color:#2d8420}
 .hz .side,.hz .rail,.hz .now,.hz .who em{display:none}.hz .app,.hz .tt{grid-template-columns:minmax(0,1fr)}
 .hz .gh,.hz .gr{grid-template-columns:84px minmax(0,1fr);overflow:hidden}.hz .who{padding:0 10px;font-size:13px;position:relative;z-index:2;background:#fff}.hz .gh>div:first-child{position:relative;z-index:2;background:#f3f3f6}
-.hz .lane,.hz .hrs{width:800px;margin-left:-100px}.hz .hrs span:first-child{display:none}@media(max-width:600px){.hero .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}}.hz .early{left:12.5%!important;width:var(--cw)!important;border-top-left-radius:0;border-bottom-left-radius:0}.hz .early .st{display:none}.hz .gone{display:none}.hz .tb .seg,.hz .tb .dk{display:none}
+.hz .lane,.hz .hrs{width:800px;margin-left:-100px}.hz .hrs span:first-child{display:none}@media(max-width:600px){.hero .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}}.hz .early{left:12.5%!important;width:var(--cw)!important;border-top-left-radius:0;border-bottom-left-radius:0}.hz .early .st{display:none}.hz .early b{padding-right:0;font-size:12.5px;text-overflow:clip}.hz .gone{display:none}.hz .tb .seg,.hz .tb .dk{display:none}
 .now{position:absolute;top:40px;bottom:0;width:1.5px;background:#a99cff;pointer-events:none}
 .now::before{content:"";position:absolute;top:-3px;left:-2.25px;width:6px;height:6px;border-radius:50%;background:#7b69ff}
 .rail{background:var(--navy);border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:18px;gap:16px;font-size:12px;text-align:center;line-height:1.35}
@@ -267,8 +267,8 @@ h2 span{color:var(--mute)}
 .chips button:hover{background:var(--line)}.chips button:active{transform:scale(.96)}
 .chips button{transition:background-color .15s,transform .1s;height:34px;padding:0 14px;border-radius:999px;background:var(--surf);font-size:14px;display:inline-flex;align-items:center;color:var(--soft)}
 .chips button.on,.chips button.on:hover{background:light-dark(#ebe6ff,#2c2650);color:light-dark(#5b45f5,#b8b0ff);font-weight:600}
-.sso{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:20px;}.sso .cd{grid-column:1/-1}
-.sso span{height:40px;padding:0 16px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.sso{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:20px;}.sso .cd{grid-column:1/-1}
+.sso span{height:48px;padding:0 18px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
 .sso .cd{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:#9a9aa3;font-weight:500;justify-content:flex-start}
 .sso .kk{background:#fee500;color:#191600}.sso .ap{background:light-dark(#111,#fff);color:light-dark(#fff,#111)}
 
@@ -408,7 +408,7 @@ const board=()=>browser('board','진행 보드',`<h4>진행 보드</h4><div clas
  `<div class="kp"><div>총 작업<strong>24<em>건</em></strong></div><div>작업중<strong>8<em>건</em></strong></div><div class="late">지연<strong>1<em>건</em></strong></div><div>완료<strong>10<em>건</em></strong></div></div>`+
  `<div class="sub">작업 상태</div><div class="tabs">${[['전체',24],['배정됨',2],['작업전',2],['작업중',8],['완료',10]].map(([t,n],i)=>`<span class="${i?'':'on'}">${t}<b>${n}</b></span>`).join('')}</div>`+
  `<table class="tbl"><thead><tr><th>상태</th><th>고객</th><th>작업</th><th>시간</th><th>담당 기사</th></tr></thead><tbody>`+
- [[['등록'],'박서준','인덕션 수리','09:00 - 11:00','박대리 기사'],[['배정됨'],'김하늘','에어컨 설치','09:30 - 10:30','김주임 기사'],[['작업전'],'이도현','배관 점검','10:00 - 12:00','이과장 기사'],[['작업중','지연'],'최수아','보일러 교체','10:30 - 11:30','최대리 기사'],[['작업중'],'정민호','식기세척기 설치','13:00 - 15:00','정주임 기사'],[['완료'],'오지환','정수기 점검','15:00 - 17:00','오과장 기사'],[['거절'],'서유진','가스레인지 교체','16:00 - 17:00','서주임 기사']]
+ [[['등록'],'박서준','인덕션 수리','09:00 - 11:00','박대리 기사'],[['배정됨'],'김하늘','에어컨 설치','09:30 - 10:30','김주임 기사'],[['작업전'],'이도현','배관 점검','10:00 - 12:00','이과장 기사'],[['작업중','지연'],'최수아','보일러 교체','10:30 - 11:30','최대리 기사'],[['작업중'],'정민호','식기세척기 설치','13:00 - 15:00','정주임 기사'],[['작업중'],'한예린','후드 청소','14:00 - 15:30','한대리 기사'],[['완료'],'오지환','정수기 점검','15:00 - 17:00','오과장 기사'],[['거절'],'서유진','가스레인지 교체','16:00 - 17:00','서주임 기사']]
  .map(([s,c,n,t,w])=>`<tr><td>${s.map(chip).join('')}</td><td class="m">${c}</td><td class="n">${n}</td><td class="m">${t}</td><td class="m">${w}</td></tr>`).join('')+`</tbody></table>`,'','s-bd');
 const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class="tb">${['상태','담당기사','작업유형','기간','등록자'].map(t=>`<span class="ctl">${t} ${ic('chev')}</span>`).join('')}<span class="ctl sp">작업내역 출력</span><span class="ctl dk">${ic('plus')}새 작업 등록</span></div>`+
  `<div class="band">${ic('box','width:18px;height:18px')}대기함 잔여 · 거절 작업<span>대기 5건 · 거절 1건</span></div>`+
