@@ -697,3 +697,28 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Known: on a 900 px high window the drop slot on the 1st track is below the fold.
 - Player checks, pass: select a semester, select an item, fold and unfold, arrow to 1학년 1학기, add-item panel, drag and drop on both tracks, both learning tabs, 숨기기, back to home. The external buttons were pressed, the opened page was not looked at.
 - Critic: not run.
+
+## v4 Round 75 (2026-12-27) whole page pass, screens brought in line with each other
+
+- Owner: improve the design overall, with cook and unslop. The audit found light slop, so polish mode: palette, type and layout stay, only what differs between screens is fixed.
+- Titles sit at one height. Lecture info lost its black frame line, its selected rows and chips are pale blue. Links at the top right are grey 13.
+- Planner semester columns look like the roadmap columns. Course type tags are all neutral.
+- Home: the next class says until when and where, and credits read done / required with one unit.
+- Also: professor table, year calendar (December), AI source icons, my page cards, TOEIC row, college tabs, notice detail (the empty card now says that the text needs permission), reset moved beside "요건별 상태", back link above the title on another track.
+- Undone during the round: a blue gradient put on more summary cards (that question is still open) and the hidden "1학기" text on planner cards (the plan has it).
+- Found in the player and fixed: college tabs drew the selected label twice.
+- Player checks, pass: college tabs, notices, planner fold and summary, add semester popup, another track and back, my page tabs, AI question to answer, home.
+- No link behind them, was so before: reset and the check circles on the graduation roadmap, course rows on lecture info.
+- About 25 screens looked at. Not looked at again: the home with the top menu, two planner variants in the player.
+- Critic: not run.
+
+## v4 Round 76 (2026-12-27) one layout for the graduation roadmap
+
+- Owner: only the graduation roadmap still needs one layout. Three tabs had a table (752) and a status list (296). The missing requirements tab was split in two halves (528 / 528).
+- That tab now has the same frame. General education and major tables stand one above the other on the left. The remaining required courses, total credits and extracurricular points moved into the status list on the right.
+- The owner's navy cells and the portal style table (two course pairs per row) stay.
+- Added: a graduation certification row on the right, from the data of the two track tabs (1트랙 택 1, 2트랙 2 / 3건). Before, only the summary card said it was open.
+- The screen is 1391 high instead of 1102, so the row below it in the section moved down 244.
+- The old right half is hidden on the screen, not deleted.
+- Player checks, pass: all four tabs in turn, back to the missing requirements, scroll to the end.
+- Critic: not run.
