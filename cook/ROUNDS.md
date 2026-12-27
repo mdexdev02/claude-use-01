@@ -627,3 +627,16 @@ Critic v4r3 (fresh agent, readability / polish out of 10): home 6/5, planner 7/6
 - Not clicked: 건너뛰기 on the 1st, 3rd and 4th year.
 - Exports: islands, login, sign-up, record check and AI start are current. Other pictures still show the old name in the header.
 - Critic: not run.
+
+## v4 Round 68 (2026-12-27) AI chat list and answer text
+
+- Owner: the chat list should follow the layout and feel of a reference sidebar. Then: line spacing and text sizes of the AI answers should be set properly for reading.
+- List: title with a fold button, 새 대화, 보관함 with a chevron, thin line, recent chats with title, time and a more menu. The selected chat has a pale grey background.
+- The fold button narrows the list from 240 to 56 and the content really moves. The state stays when the screen changes.
+- Four icons added to the icon set: 새 대화, 보관함, 옆 패널, 더보기.
+- Found while clicking: every chat opened the same TOEIC answer. The other three answers from the version 2 plan are now in the owner's answer card and follow the selected chat. "2027년 2월" became "2029년 2월" to match the student.
+- The TOEIC answer listed the same source twice. The second one is now 인정 자격증 목록.
+- Answer text: four new styles, 13 to 16 px, line height 150 to 160%, letter spacing 0. All other text stays at 110%.
+- Player checks, pass: fold and unfold, archive open, more menu in both lists and closing it, all chats except 졸업 토익 점수 from the list, question card 자격증 and 학술정보관, source link to 교내 시설.
+- Not built: 보관하기, 이름 바꾸기 and 삭제 only close the menu.
+- Critic: not run.
