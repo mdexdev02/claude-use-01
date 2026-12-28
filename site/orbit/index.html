@@ -372,6 +372,35 @@ footer .fl{display:inline-flex;gap:20px}
 h2,h3,.qa summary,.close p,.head>p,.pv-r p{word-break:keep-all}
 .qa summary,.close p{text-wrap:balance}
 @media (max-width:600px){footer{flex-direction:column;align-items:flex-start;gap:10px}footer .logo{margin:0 0 6px}}
+
+/* r60: KakaoWork-style mobile behaviour: menu button, full-screen menu, back-to-top */
+.mb,.mm,.totop{display:none}
+@media (max-width:600px){
+nav{height:60px;gap:12px}
+.end{align-items:center;gap:4px}
+.end .btn.sm.pri{height:36px;padding:0 14px;font-size:13.5px}
+.mb{display:grid;align-content:center;justify-items:center;gap:4px;width:40px;height:40px;margin-right:-8px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;transition:background-color .15s}
+.mb i{display:block;width:18px;height:1.8px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.mb:hover{background:var(--surf)}.mb:active{background:var(--line)}
+.mb[aria-expanded=true] i:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
+.mb[aria-expanded=true] i:nth-child(2){opacity:0}
+.mb[aria-expanded=true] i:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
+.mm{position:fixed;inset:60px 0 0;z-index:19;background:var(--bg);padding:12px 24px calc(24px + env(safe-area-inset-bottom));flex-direction:column;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+.mm:not([hidden]){display:flex}.mm.on{opacity:1;transform:none}
+.mm ul{list-style:none;margin:0;padding:0}
+.mm li a{display:flex;align-items:center;justify-content:space-between;height:60px;font-size:19px;font-weight:650;color:var(--ink);border-bottom:1px solid var(--line)}
+.mm li a::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:1.8px 1.8px 0 0;transform:rotate(45deg);margin-right:4px}
+.mm li a:active{opacity:.6}
+.mm-cta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm-cta .btn{height:54px;width:100%;font-size:16px;font-weight:700;padding:0 8px}
+body.mo{overflow:hidden}
+.totop{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:18;width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px -4px rgba(20,20,40,.25),0 0 0 1px var(--line);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background-color .15s}
+.totop svg{width:20px;height:20px}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--surf)}.totop:active{transform:scale(.94)}
+header.dk .mb:hover{background:rgba(255,255,255,.1)}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.mm,.totop,.mb i{transition:none}}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -434,9 +463,14 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
  <nav class="wrap" aria-label="주 메뉴">
   <a class="logo" href="#top" aria-label="Orbit 홈"><i></i>Orbit</a>
   <ul><li><a href="#features">기능</a></li><li><a href="#how">이용 방법</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul>
-  <div class="end"><a class="btn sm sec" href="#start">로그인</a><a class="btn sm pri" href="#start">무료로 시작하기</a></div>
+  <div class="end"><a class="btn sm sec" href="#start">로그인</a><a class="btn sm pri" href="#start">무료로 시작하기</a><button class="mb" id="mb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mm"><i></i><i></i><i></i></button></div>
  </nav>
 </header>
+<div class="mm" id="mm" hidden>
+ <ul><li><a href="#features">기능</a></li><li><a href="#how">이용 방법</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#start">로그인</a></li></ul>
+ <div class="mm-cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
+</div>
+<a class="totop" id="totop" href="#top" aria-label="맨 위로"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <main id="top">
  <section class="hero">
@@ -705,5 +739,13 @@ lay();
 }
 </script>
 <script>(()=>{const h=document.querySelector('header'),e=document.querySelector('.end-band');if(!h||!e)return;let q=0;const f=()=>{q=0;h.classList.toggle('dk',e.getBoundingClientRect().top<=h.offsetHeight/2)};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})()</script>
+<script>
+{const b=document.getElementById('mb'),m=document.getElementById('mm'),t=document.getElementById('totop');
+if(b&&m){const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.classList.toggle('mo',o);if(o){m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}else{m.classList.remove('on');setTimeout(()=>{if(b.getAttribute('aria-expanded')==='false')m.hidden=true},200)}};
+b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+matchMedia('(min-width:601px)').addEventListener('change',e=>{if(e.matches)set(false)})}
+if(t){let q=0;const f=()=>{q=0;t.classList.toggle('on',scrollY>innerHeight*1.2)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}
+</script>
 </body>
 </html>

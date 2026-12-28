@@ -490,3 +490,11 @@ Critics (compare/r59): opus layout 85, typography 84, color 86, fidelity 87, sta
 Agreed fix made: [desktop] 진행 보드·작업 목록 장면이 오른쪽에서 잘릴 때 글자가 반쪽으로 끊기던 것을 64px 페이드로(카메라가 내용이 오른쪽 끝을 넘는지 계산해 켬; 둘 다 오른쪽 자름을 지적).
 Deferred: 휴대폰 상단 헤더 56px로, 데스크톱 히어로 오른쪽 문단을 제목 위 선에 맞춤, 현재 시각 선을 작업 블록 아래로, 휴대폰 지연 칸 강조색 하나로.
 Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 7315, 모바일 8481.
+
+## Round 60 (user question)
+
+User words (2026-12-28): "모바일 랜딩페이지 카카오 랜딩페이지 레이아웃이랑 작동방식 참고햇어?"
+Answer: layout yes (measured earlier), behaviour no. Probed kakaowork.com on an iPhone 13 profile now (stills/r60/kakaowork-mobile-behaviour.png): fixed white header 65px with logo, download icon and ☰; ☰ opens a full-screen menu (big items with chevrons, X to close); a round ↑ back-to-top button fixed bottom right from the second screen; a top banner carousel (1/5); cards are static (no scroll-in animation); tinted feature cards; dark closing band with two buttons.
+Applied: [phone] header 72→60px, pill 36px; ☰ button (hover/press, morphs to X) opening a full-screen menu (기능, 이용 방법, 자주 묻는 질문, 로그인, then 무료로 시작하기 / 도입 문의 pinned at the bottom), closes on link tap and Esc, locks body scroll, aria-expanded; round back-to-top button appears after 1.2 screens. Desktop unchanged (both hidden over 600px).
+Not taken: the banner carousel (we have one product message, a slider would hide it), the download icon (no app to download).
+Measured: errors 0 (acts too), no horizontal scroll (M1 390), drag/reset/auto/tap pass, menu open → aria true + scroll lock, link tap → closed and FAQ at 104px from top, back-to-top → scrollY 0. Mobile height 8469.
