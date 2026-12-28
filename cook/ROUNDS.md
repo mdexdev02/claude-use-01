@@ -704,3 +704,16 @@ Agreed fixes made (both critics):
 Not taken: un-selecting 작업중 in the 상태 탭 step (the full table stays, settled); a sticky FAQ heading; the ☰ menu current-section mark and login note (deferred); heading-size changes; a bottom fade on the desktop hero stage; moving the 출력 ring 48px off the right edge (deferred).
 Measured: errors 0, no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Artifact updated to 1798496085-7848. Figma frames swapped to 51496:2 / 51496:1900 (phone 8729 tall, 4 Orbit에서는 labels), outlines on 4 도입 문의 buttons, screenshot checked.
+
+## Round 75
+
+Time: 23:07 to 23:15
+Trigger: scheduled check-in.
+Changes before critics: [phone] ☰ menu marks the section in view in violet (same scroll spy as the desktop nav, 30%), login note above its two buttons; 8px above the date line in the phone 진행 보드 card and hero slide 2. Checked: the 432px jump on menu open/close in the harness came from Playwright's click scrolling the sticky header into view; coordinate taps do not move the page.
+Critics (compare/r75): opus layout 88, typography 85, color 86, fidelity 88, staging 87, interaction 86. sonnet 83, 85, 87, 89, 80, 84.
+Agreed fixes made:
+- [phone] 작업 목록 card filters: both critics read the r74 lavender outlines as a focus bug. The four inactive chips now have a neutral #e3e3e8 outline; only 상태: 등록 keeps the ring. Settled after r73 (five rings) and r74 (lavender): one ring on the active chip.
+- [phone] 진행 보드 card: the KPI panel has 8px side padding, so the 지연 ring sits inside the panel instead of on its edge.
+- [all] footer text #a3a1b3 (was #8c8b9e on #1d1b29); closing band 도입 문의 outline .36.
+Not taken: single-colour alert dots (status colours are the product's own meaning); moving 로그인 out of the menu list; removing <br> in FAQ answers; tighter 네 단계 rows; narrower right fade over the 출력 ring (deferred again); hero slide 2 fade start; hero right-column wrap.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
