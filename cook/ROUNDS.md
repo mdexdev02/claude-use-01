@@ -690,3 +690,4 @@ Agreed fixes made (both critics):
 - [phone] hero slides mask 18px at the gutters, so slide 1's card shadow no longer smudges the left edge of slide 2.
 Not taken: nav switch at 45% (r72 moved it from 40% to 30% on the other critic's note; flip-flop, settled at 30%); a bigger desktop H1 (80px); a fill animation on the 네 단계 rules; aligning the feature step rule with the mockup top; hiding the phone header pill over the closing band (deferred).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Follow-up: the Figma converter applied the (min-width:601px) rule to the phone frame and hid its Orbit에서는 labels; the desktop dot is now hidden in its own rule (phone label rule overrides it later), no media query. Artifact updated to 1798492477-afc6. Figma frames 51492:2 (desktop) / 51494:2 (phone, 4 labels present, 8729 tall).
