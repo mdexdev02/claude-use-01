@@ -182,6 +182,7 @@
   const RAIL = '1170:60098', SLIDE = 172;
   const hasRail = o => o._rl === undefined ? (o._rl = !!(o.l && o.c && o.c.some(k => N[k].vb === RAIL))) : o._rl;
   const slide = e => { const { o, sc } = e._fd, on = val(RAIL, sc); e.style.paddingLeft = px((o.l[4] < 248 ? o.l[4] + SLIDE : o.l[4]) - (on ? SLIDE : 0)); for (const k of e.children) if (k._r && N[k._r.i].fs) k.style.translate = on ? px(N[k._r.i].fs) : ''; };
+  const zw = o => o.k === 'T' ? (o.a[2] === 'WIDTH_AND_HEIGHT' ? 1 : (o.z || [0])[0]) : (o.z || [0])[0];
   function wide(o, po, css, root, path) {
     const deep = path.split('.').length;
     if (isShell(o)) css.push('width:100%', 'height:auto', 'min-height:var(--vh)');
@@ -207,6 +208,24 @@
         else if (z === 0 && o.w >= 360) css.push(`flex:${o.w} 0 ${o.w}px`);
       }
     }
+    /* 부모를 꽉 채우던 칸은 메뉴를 접거나 창이 넓어지면 같이 늘어남 */
+    if (po.l && !o.ab && path[0] === 's' && SC[cur].w >= 1440 && zw(po) !== 1 && po.wr === undefined) {
+      const room = po.w - po.l[2] - po.l[4], near = (a, b) => Math.abs(a - b) < 2.5;
+      const box = o.k === 'F' && (o.l || (o.c && o.c.length === 1 && N[o.c[0]].cn === 'SCSC' && N[o.c[0]].k === 'R'));
+      if (po.l[0] === 'V') { if (box && zw(o) === 0 && o.w >= 240 && near(o.w, room)) css.push('width:auto;align-self:stretch'); }
+      else if (!po.of && zw(o) === 0 && box) {
+        const kin = po.c.map(k => N[k]).filter(k => !k.ab), top = Math.max(...kin.map(k => k.w));
+        if (!kin.some(k => zw(k) === 2) && o.w >= top * .95 && near(kin.reduce((s, k) => s + k.w, 0) + po.l[5] * (kin.length - 1), room)) css.push(`flex:${o.w} 1 ${o.w}px;min-width:0`);
+      }
+    }
+    if (o.w === 752 && po.w === 1096 && po.l && po.l[0] === 'V' && zw(o) === 0) css.push('width:calc(100% - 344px)');
+    /* 대화 폭: 메뉴를 접거나 창이 넓어지면 답변과 입력 칸도 함께 */
+    if (o.w === 760 && po.l) {
+      if (o.maxWidth === 760) css.push('max-width:1120px');
+      else if (o.ab) css.push('left:0;right:0;margin:0 auto;width:min(100% - 192px,1120px)');
+      else if (zw(o) === 0 && po.w === 952) css.push('width:min(100% - 96px,1120px)');
+    }
+    if (o.w === 560 && po.w === 760 && po.l && po.l[0] === 'V' && zw(o) === 0) css.push('width:min(100% - 200px,800px)');
     /* 대화 화면: 입력 칸은 창 맨 아래로 */
     if (o.l && o.l[0] === 'V' && o.l[5] >= 160 && o.c.length === 2) css.push('justify-content:space-between');
   }
