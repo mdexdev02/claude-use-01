@@ -691,3 +691,15 @@ Agreed fixes made (both critics):
 Not taken: nav switch at 45% (r72 moved it from 40% to 30% on the other critic's note; flip-flop, settled at 30%); a bigger desktop H1 (80px); a fill animation on the 네 단계 rules; aligning the feature step rule with the mockup top; hiding the phone header pill over the closing band (deferred).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Follow-up: the Figma converter applied the (min-width:601px) rule to the phone frame and hid its Orbit에서는 labels; the desktop dot is now hidden in its own rule (phone label rule overrides it later), no media query. Artifact updated to 1798492477-afc6. Figma frames 51492:2 (desktop) / 51494:2 (phone, 4 labels present, 8729 tall).
+
+## Round 74
+
+Time: 22:06 to 22:14
+Trigger: scheduled check-in.
+Changes before critics: [phone] the header 무료로 시작하기 pill also hides while the closing band's buttons are on screen (same body.hcta logic as the hero). [desktop] 출력 camera ['.tb .ctl',0,-1,24]: table text measured 8.9px to 9.7px at 1280 (10.8px at 1440), left edge still clean. 지연 step unchanged at the step 1 zoom (10px table text), as settled.
+Critics (compare/r74): opus layout 88, typography 86, color 89, fidelity 88, staging 86, interaction 87. sonnet 83, 84, 86, 85, 80, 83.
+Agreed fixes made (both critics):
+- [phone] hero slide 2/3: KPI tiles in one row of four, the in-app title and 작업 상태 label dropped (the slide caption names the screen), and the late row tinted. The 보일러 교체 지연 row now shows above the fade.
+- [phone] 작업 목록 card: the r73 violet ring on all five filters read as five selected filters. The four inactive chips now get a quiet 1px #c9c0ff outline; the active 상태: 등록 chip keeps the ring.
+Not taken: un-selecting 작업중 in the 상태 탭 step (the full table stays, settled); a sticky FAQ heading; the ☰ menu current-section mark and login note (deferred); heading-size changes; a bottom fade on the desktop hero stage; moving the 출력 ring 48px off the right edge (deferred).
+Measured: errors 0, no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
