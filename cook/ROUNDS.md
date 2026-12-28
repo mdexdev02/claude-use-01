@@ -642,3 +642,4 @@ Agreed fixes made:
 Deferred: 알림함 older rows text contrast, desktop hero right column bottom-aligned, desktop camera steps keeping the job name column, phone card mockups starting below the in-app title.
 Rejected: removing the header hairline (r63 settled: hairline only once scrolled); red tint for the phone 지연 row ring (violet language); hero slide gaps (counter band settled).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751.
+Artifact updated to 1798481595-e10c. Figma frames swapped to 51486:2 / 51486:1899, outlines on 6 도입 문의 buttons, screenshot checked (violet Orbit에서는 header).
