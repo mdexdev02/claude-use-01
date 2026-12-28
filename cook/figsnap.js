@@ -51,9 +51,16 @@ ${desk ? `.feat{grid-template-columns:minmax(0,1fr)!important}.steps{display:blo
     d.documentElement.style.setProperty('--font', '"Pretendard Variable"');
     return '<!DOCTYPE html>\n' + d.documentElement.outerHTML;
   }, { caps, desk });
-  fs.writeFileSync(out, html.replace(/font-family:\s*"?Pretendard Variable"?/g, 'font-family:"Pretendard Variable"'));
+  let fin = html.replace(/font-family:\s*"?Pretendard Variable"?/g, 'font-family:"Pretendard Variable"');
+  if (!desk) { // html_to_figma renders at 1280 wide: force the phone rules and fix viewport units
+    fin = fin.replace(/@media ?\(max-width:(1080|760|600|480)px\)/g, '@media all').replace(/@media ?\(min-width:1081px\)/g, '@media not all')
+      .replace(/(^|[^\w.#-])(\d*\.?\d+)vw/g, (m, p, n) => p + (n * W / 100).toFixed(2) + 'px')
+      .replace(/(^|[^\w.#-])(\d*\.?\d+)vh/g, (m, p, n) => p + (n * 8.44).toFixed(2) + 'px')
+      .replace('</head>', `<style>html,body{width:${W}px!important;max-width:${W}px;overflow-x:hidden}</style></head>`);
+  }
+  fs.writeFileSync(out, fin);
   // verify the frozen file renders
-  const q = await b.newPage({ viewport: { width: W, height: 900 } });
+  const q = await b.newPage({ viewport: { width: desk ? W : 1280, height: 900 } });
   await q.goto('file://' + out); await q.waitForTimeout(500);
   await q.screenshot({ path: out.replace('.html', '.png'), fullPage: true });
   console.log(out, html.length, await q.evaluate(() => document.documentElement.scrollHeight));
