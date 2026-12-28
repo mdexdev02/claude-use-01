@@ -369,6 +369,41 @@ header.dk .btn.pri{background:#fff;color:var(--navy)}
 .ph .kp{gap:0;row-gap:16px;padding:16px 0 18px}.ph .kp strong{margin-top:10px;font-size:22px}
 @media (max-width:1080px){.pv-h{display:none}.pv-r{grid-template-columns:minmax(0,1fr);gap:8px}.pv-r .pv-a{margin:4px 0 0}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.scope,.faq,.dif{grid-template-columns:minmax(0,1fr)}.faq{gap:24px}.faq h2{position:static}.dif{gap:24px}}
 @media (max-width:600px){.flow{grid-template-columns:minmax(0,1fr);row-gap:24px}.pv{padding:4px}.pv-r{padding:18px 16px}}
+
+/* Phone layout after the KakaoWork landing page pattern (user's ask, 2026-12-28): 24px gutters, visual-first hero, centred section heads, tinted feature cards with the screen cut at the card bottom, card rows, half-width paired buttons. Layout only, no Kakao branding. */
+@media (max-width:600px){
+.wrap{width:calc(100% - 48px)}
+.hero{display:flex;flex-direction:column}
+.hero>.wrap:last-child{order:-1;width:100%}
+.hero .stage{margin-top:0;border-radius:0}
+.hero-top{padding-top:32px}
+.hero h1{font-size:32px;line-height:1.28}
+.hero-top{padding-top:28px;gap:0}.hero-top>div{display:flex;flex-direction:column}.hero-top .cta{order:-1;margin-top:24px}.hero-top .lede{margin-top:28px}.hero-top .note{margin-top:12px}
+.hero .cta,.close .cta,.sc-cta{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.hero .cta .btn,.close .cta .btn,.sc-cta .btn{height:54px;width:100%;padding:0 8px;font-size:16px;font-weight:700}
+.head,.faq,.xtra .wrap>.mh{text-align:center}
+.head>p{margin-inline:auto}
+h2,.mh,.faq h2{font-size:28px;line-height:1.32}
+.part{padding-top:88px}
+#steps .step{background:var(--surf);border-radius:20px;padding:28px 28px 0;overflow:hidden;margin:0 0 12px;min-height:0!important;opacity:1!important}
+#steps .step:first-child{background:#ecebff}
+#steps .step h3{font-size:22px}
+#steps .step .si>p{font-size:15px;line-height:1.55;color:var(--soft);margin-top:8px}
+#steps .step ul{display:none}
+#steps .step .k{box-shadow:none!important;padding-top:0}#steps .step .k::after{display:none}#steps .si{padding-block:0}
+.sso span{padding:0 10px;white-space:nowrap;font-size:13.5px;gap:6px}
+#steps .mst{margin:24px -28px 0 0;padding:0!important;background:none;border-radius:0}
+#steps .mst .brw{border-radius:14px 0 0 0}
+.pv{background:none;padding:0;display:grid;gap:12px}
+.pv-r{background:var(--surf);border-radius:20px;border-top:0;padding:24px}
+.dif{gap:20px}.dif>div{border-left:2px solid var(--ink);padding-left:16px}
+.qa{border-top:0;display:grid;gap:8px;text-align:left}
+.qa details{background:var(--surf);border-radius:16px;border-bottom:0;padding:0 22px}
+.qa summary{padding:22px 0}
+.qa details p{padding:0 0 22px}
+.close{text-align:left}
+.close .btn.ghost{background:rgba(255,255,255,.1);box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -592,7 +627,7 @@ $('hero-scene').setAttribute('role','group');$('hero-scene').setAttribute('aria-
 /* scale scenes; narrow stages stay readable and crop the sidebar */
 const fits=[...document.querySelectorAll('.fit')];
 let K=1,VX=0,VW=1280;
-const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(Math.max(w*.58,Math.min(innerHeight-300,w*.68)));{const pt=Math.max(88,Math.round((innerHeight-H-40)/2+36));f.closest('.pin').style.top=pt+'px';f.closest('.feat').style.setProperty('--pt',pt+'px')}const z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(hz?.85:(+f.dataset.crop||1)))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
+const lay=()=>fits.forEach(f=>{const w=f.clientWidth;if(!w)return;const sc=f.firstElementChild;if(f.dataset.key!=null){const V=VIEW[+f.dataset.key],ph=w<560,tb=!ph&&w<1000&&f!==pf,v=ph?V.p:tb?[200,0,860,f.dataset.key==='0'?560:600]:V.d,sw=ph?(V.sw||1080):(V.dsw||1080),k=w/v[2];sc.style.width=sw+'px';sc.classList.toggle('ph',sw<1080);sc.classList.toggle('hz',sw<1080&&f.dataset.key==='0');sc.classList.toggle('full',sw>1080);sc.style.transform=`translate(${-v[0]*k}px,${-v[1]*k}px) scale(${k})`;f.style.height=Math.round(v[3]*k)+'px';f.classList.toggle('crop',v[0]+v[2]<sw-1);if(f===pf&&innerWidth>1080){const H=Math.round(Math.max(w*.58,Math.min(innerHeight-300,w*.68)));{const pt=Math.max(88,Math.round((innerHeight-H-40)/2+36));f.closest('.pin').style.top=pt+'px';f.closest('.feat').style.setProperty('--pt',pt+'px')}const z=Math.max(k,H/v[3]);f.style.height=H+'px';sc.style.transform=`scale(${z})`;requestAnimationFrame(()=>spotAt(si))}return}const dm=!!f.dataset.main,hz=!dm&&w<560,narrow=!dm&&!hz&&w<760,k=hz?w/440:dm?(w<560?Math.max(w/1080,.7):w/1080):narrow?Math.max(w/920,.62):w/1280,dx=narrow?-Math.min(200*k,1280*k-w):0;if(!dm){sc.classList.toggle('ph',hz);sc.classList.toggle('hz',hz);sc.style.width=hz?'440px':''}sc.style.transform=`translateX(${dx}px) scale(${k})`;f.style.height=Math.round(764*k*(hz?(innerWidth<=600?.6:.85):(+f.dataset.crop||1)))+'px';f.classList.toggle('crop',1080*k>w+1&&dm);if(sc.id==='hero-scene'){K=k;VX=-dx/k;VW=w/k;park()}});
 const ro=new ResizeObserver(lay);fits.forEach(f=>ro.observe(f));
 /* phone: each step's mockup acts out its key verb once it is in view */
 const MA=[m=>actTT(true,m),
