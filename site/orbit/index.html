@@ -464,7 +464,8 @@ body #steps .step[data-i="2"] .tb{flex-wrap:wrap;row-gap:8px}
 body #steps .step[data-i="0"] .mt{margin-left:-40px}
 body .hero-top .note{order:-1;margin-top:12px}
 body #steps .step[data-i="2"] .tb .ctl:not(.dk){display:inline-flex}
-body #steps .step[data-i="2"] .tb .ctl.sp:not(.dk){margin-left:0}
+body #steps .step[data-i="2"] .tb .ctl.sp:not(.dk){margin-left:auto}
+body .head p,body .mh p{text-wrap:balance}
 }
 /* r68: phone rings sit inside their panels; hero slide 2 shows more rows; outlined secondary in the closing band */
 @media (max-width:600px){
@@ -570,7 +571,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap">
    <div class="head">
     <h2>전화로 돌리던 배정을,<br><span>끌어 놓기 한 번으로.</span></h2>
-    <p>일정이 바뀌면 전화를 돌리고, 늦는 현장은 물어봐야 알고, 정산 때는 메시지를 다시 뒤지던 일. Orbit에서는 같은 일이 이렇게 바뀝니다.</p>
+    <p>일정이 바뀌면 전화를 돌리고, 늦는 현장은 물어봐야 알고, 정산 때는 메시지를 다시 뒤지던&nbsp;일. Orbit에서는 같은 일이 이렇게 바뀝니다.</p>
    </div>
    <div class="pv" role="table" aria-label="지금까지와 Orbit 비교">
     <div class="pv-h" role="row"><span role="columnheader">상황</span><span role="columnheader">지금까지</span><span role="columnheader">Orbit에서는</span></div>
@@ -837,6 +838,6 @@ let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb')
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 <script>{const c=document.querySelector('.hero-top .cta');if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
-<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let q=0;const f=()=>{q=0;const y=innerHeight*.4;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});if(k>=0){const r=S[k].getBoundingClientRect();if(r.bottom<y)k=-1}L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
+<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let q=0;const f=()=>{q=0;const y=innerHeight*.4;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
 </body>
 </html>

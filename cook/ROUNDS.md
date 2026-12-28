@@ -627,3 +627,18 @@ Checked, not a bug: slide 1's card shadow on slide 2 (slides already clip, overf
 Deferred: desktop nav current-section state, sticky FAQ heading with an inquiry line, desktop comparison header in violet, desktop hero fold ending on a whole row, phone filter ring spacing.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751 (see shoot line).
 Artifact updated to 1798477916-92f1. Figma frames swapped to 51484:2 / 51484:1899, outlines on 6 도입 문의 buttons, screenshot checked (login note under the phone buttons, five filters).
+
+## Round 70
+
+Time: 18:04 to 18:11
+Trigger: scheduled check-in.
+Changes before critics: [desktop] header nav marks the section in view (ink colour plus a 2px underline 8px below; colour only, no weight change, so items do not shift); [desktop] comparison header Orbit에서는 in violet 600 like phone.
+Decision: no inquiry line under the FAQ heading; the closing band right after it already says 궁금한 점은 도입 문의로 남겨 주세요 (no repeats). The FAQ heading is already sticky at top 120px.
+Critics (compare/r70): opus layout 88, typography 86, color 89, fidelity 88, staging 87, interaction 87. sonnet 84, 85, 86, 91, 82, 85 (sonnet best so far on every dimension).
+Agreed fixes made:
+- [desktop] nav no longer goes blank between 기능 and 이용 방법: the last section whose top passed 40% of the viewport stays current (checked every 700px: 기능 1400 to 4200, 이용 방법 4900, 자주 묻는 질문 5600 on).
+- [phone] 작업 목록 card: 작업내역 출력 right-aligned on the second filter row so it reads as an action, not a filter.
+- [phone] centred section leads text-wrap: balance, "뒤지던&nbsp;일."; [all] "기록은&nbsp;작업&nbsp;목록."
+Deferred: 알림함 older rows text contrast, desktop hero right column bottom-aligned, desktop camera steps keeping the job name column, phone card mockups starting below the in-app title.
+Rejected: removing the header hairline (r63 settled: hairline only once scrolled); red tint for the phone 지연 row ring (violet language); hero slide gaps (counter band settled).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751.
