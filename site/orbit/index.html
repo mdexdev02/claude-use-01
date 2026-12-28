@@ -195,8 +195,8 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .lst .tbl tr:last-child td{border-bottom:0}
 
 /* sections */
-.part{padding-top:clamp(88px,9vw,128px)}
-.head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:start;margin-bottom:clamp(36px,4.5vw,64px)}
+.part{padding-top:clamp(80px,8vw,112px)}
+.head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:start;margin-bottom:clamp(32px,3.6vw,52px)}
 h2{font-size:clamp(32px,4.4vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:650}
 h2 span{color:var(--mute)}
 .head>p{color:var(--soft);max-width:27em;padding-top:.7em}
@@ -236,7 +236,7 @@ h2 span{color:var(--mute)}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
 .mst .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
-.o-top{position:relative;z-index:6;overflow:visible!important;clip-path:inset(0 0 -64px 0)}
+.tbl,.tabs{transition:opacity .45s}.o-dim{opacity:.32}.o-top{position:relative;z-index:6;overflow:visible!important;clip-path:inset(0 0 -64px 0)}
 .mst .rg{box-shadow:0 0 0 2px #fff,0 0 0 4px #5b45f5,0 0 0 9px rgba(91,69,245,.14);transition:box-shadow .3s}
 .mst{display:none;margin-top:24px}@media (max-width:600px){.mst{margin-inline:-20px;border-radius:0;padding:16px 16px 0}.mst .brw{border-radius:14px 14px 0 0}}
 
@@ -435,6 +435,7 @@ const actTT=(on,r=fs)=>{const b=r.querySelector('.gr .blk');if(!b)return;const s
  if(!on&&b.dataset.l){b.style.left=b.dataset.l;b.querySelector('small').textContent=b.dataset.t;delete b.dataset.l;r.querySelectorAll('.gslot,.mt').forEach(e=>e.remove());r.querySelectorAll('.o-top').forEach(e=>e.classList.remove('o-top'));seg[1]?.classList.remove('on');seg[0]?.classList.add('on')}};
 const rowsBy=(col,word)=>{let n=0;[...fs.querySelectorAll('.tbl tbody tr')].forEach(tr=>{const v=!word||[...tr.children[col].querySelectorAll('.c')].some(c=>c.textContent===word);tr.classList.toggle('dim',!v);n+=v});const g=fs.querySelector('.pgn');if(g&&g.firstChild.nodeType===3)g.firstChild.textContent=word?`등록 상태 ${n}건 표시`:'24건 중 7건 표시'};
 const ACT={
+ '1-0':{in:()=>fs.querySelectorAll('.tbl,.tabs').forEach(e=>e.classList.add('o-dim')),out:()=>fs.querySelectorAll('.o-dim').forEach(e=>e.classList.remove('o-dim'))},
  '0-1':{in:()=>actTT(true),out:()=>actTT(false),move:1},
  '1-1':{in:()=>{const el=fs.querySelector('.kp .late');if(!el)return;el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');const tr=[...fs.querySelectorAll('.tbl tbody tr')].find(t=>t.textContent.includes('지연'));tr&&tr.classList.add('hot')},out:()=>{fs.querySelectorAll('tr.hot').forEach(t=>t.classList.remove('hot'))}},
  '1-2':{in:()=>{const t=fs.querySelectorAll('.tabs span');t.forEach((e,k)=>e.classList.toggle('on',k===3));rowsBy(0,'작업중')},out:()=>{const t=fs.querySelectorAll('.tabs span');t.forEach((e,k)=>e.classList.toggle('on',k===0));rowsBy(0,null)}},
