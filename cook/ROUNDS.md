@@ -1189,3 +1189,12 @@ Owner's requests of this round, grouped, and what was done.
 - Not run: a second pass in the Figma player after this round's component changes, phone widths, a critic score. The web version is made for desktop widths.
 - Known: hidden "(보관)" popup copies are still on the v5 page. Professors, rooms and syllabus texts of current courses are examples. No Vercel connection in this session, so the site is not deployed yet.
 - Exports: 68 v5 stills refreshed or added. The login, terms, island and facility stills come from single frame exports.
+
+## Round 117 (2026-12-28) numbers instead of chips in the v4 graduation tables
+
+- Owner asked for a before and after picture first, saw it and said yes.
+- v4: ten "충족" chips in the "수강필요" column are now 0, on four screens (track 1, track 1 with the menu folded, track 2, fourth year). The chips in the requirement panel on the right stay.
+- v4 fourth year screen: the header said "김한성 4학년" and "기업경영 2학년" at once. It now says "김한성" and "기업경영 4학년".
+- v5: 94 board bars set to done. The eight bars of the graduation roadmap stay in progress, as the owner asked.
+- Checks, measured: no chip left in that column on v4, ten zeros, every number ends 24 px from the cell edge. Looked at the fourth year and track 2 screens.
+- Exports: three v4 stills refreshed.
