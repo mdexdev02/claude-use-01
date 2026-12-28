@@ -357,6 +357,16 @@ header.dk{background:color-mix(in srgb,var(--navy) 92%,transparent);color:#f4f4f
 header.dk nav ul{color:#b3b2c2}header.dk nav ul a:hover{color:#fff}
 header.dk .btn.sec{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 header.dk .btn.pri{background:#fff;color:var(--navy)}
+
+/* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
+.kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
+.kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
+.kp strong{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#17171c}
+.kp strong em{font-size:13px;font-weight:500;color:#5c5c66;margin-left:6px}
+.kp .late{background:none;color:#3d3d45}
+@keyframes fl{0%{background:transparent;color:#3d3d45}35%{background:#fde9e9;color:#d1343a}100%{background:transparent;color:#3d3d45}}
+.kp .rg{box-shadow:0 0 0 2px #5b45f5,0 0 0 7px rgba(91,69,245,.14)}
+.ph .kp{gap:0;row-gap:16px;padding:16px 0 18px}.ph .kp strong{margin-top:10px;font-size:22px}
 @media (max-width:1080px){.pv-h{display:none}.pv-r{grid-template-columns:minmax(0,1fr);gap:8px}.pv-r .pv-a{margin:4px 0 0}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.scope,.faq,.dif{grid-template-columns:minmax(0,1fr)}.faq{gap:24px}.faq h2{position:static}.dif{gap:24px}}
 @media (max-width:600px){.flow{grid-template-columns:minmax(0,1fr);row-gap:24px}.pv{padding:4px}.pv-r{padding:18px 16px}}
 </style>
