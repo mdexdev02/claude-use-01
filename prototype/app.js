@@ -1,0 +1,606 @@
+/* 한성잇! 웹 프로토타입
+   data/screens.json 에 담긴 화면 구조(글자, 상자, 색, 누름 동작)를 실제 HTML로 그립니다. */
+(async () => {
+  const RAW = new URLSearchParams(location.search).has('raw');
+  const D = await (await fetch('data/screens.json')).json();
+  const { N, I, X, G, A, AG, C, V } = D;
+  const SC = {};
+  for (const s of D.S) SC[s.id] = s;
+  const stage = document.getElementById('stage');
+  const layer = document.getElementById('layer');
+
+  /* ---------- 상태 ---------- */
+  let vals = {};        // 변수@모드 → 값
+  let gmode = {};       // 모음 → 모드 (메뉴 접힘 등)
+  let cs = {};          // 자리 → 바뀐 부품 상태
+  let folds = new Set(); // 접어 둔 묶음의 자리
+  let P = new Map();    // 자리 → 요소
+  let cur = null;       // 지금 화면
+  let pops = [];        // 열린 팝업
+  let popSeq = 0;
+
+  const modeOf = (col, sc) => gmode[col] || (sc && sc[col]) || (C[col] && C[col][0]);
+  function val(id, sc) {
+    const v = V[id];
+    if (!v) return undefined;
+    const m = modeOf(v[0], sc), k = id + '@' + m;
+    if (k in vals) return vals[k];
+    const x = m in v[2] ? v[2][m] : Object.values(v[2])[0];
+    return x && typeof x === 'object' && x.a ? val(x.a, sc) : x;
+  }
+  function ev(e, sc) {
+    if (e === null || typeof e !== 'object') return e;
+    if (e.type === 'VARIABLE_ALIAS') return val((e.id || e.value.id).replace('VariableID:', ''), sc);
+    if (e.type === 'EXPRESSION') {
+      const f = e.value.expressionFunction, a = e.value.expressionArguments;
+      switch (f) {
+        case 'AND': return a.every(q => ev(q, sc));
+        case 'OR': return a.some(q => ev(q, sc));
+        case 'NOT': return !ev(a[0], sc);
+        case 'EQUALS': return ev(a[0], sc) === ev(a[1], sc);
+        case 'NOT_EQUAL': case 'NOT_EQUALS': return ev(a[0], sc) !== ev(a[1], sc);
+        case 'ADDITION': { const p = a.map(q => ev(q, sc)); return p.slice(1).reduce((x, y) => x + y, p[0]); }
+        case 'SUBTRACTION': return ev(a[0], sc) - ev(a[1], sc);
+        case 'GREATER_THAN': return ev(a[0], sc) > ev(a[1], sc);
+        case 'LESS_THAN': return ev(a[0], sc) < ev(a[1], sc);
+        default: return undefined;
+      }
+    }
+    return 'value' in e ? ev(e.value, sc) : e;
+  }
+
+  /* ---------- 칠 ---------- */
+  const rgba = (h, a) => {
+    if (h.length === 9) { a *= parseInt(h.slice(7), 16) / 255; h = h.slice(0, 7); }
+    if (a >= 1) return h;
+    const n = parseInt(h.slice(1), 16);
+    return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${+a.toFixed(3)})`;
+  };
+  const inv = ([[a, c, e], [b, d, f]]) => {
+    const t = a * d - b * c || 1e-9;
+    return [d / t, -b / t, -c / t, a / t, (c * f - d * e) / t, (b * e - a * f) / t].map(q => +q.toFixed(4));
+  };
+  const gradDef = (p, id) => {
+    const st = p[3].map(s => `<stop offset="${s[2]}" stop-color="${s[0]}" stop-opacity="${+(s[1] * p[2]).toFixed(3)}"/>`).join('');
+    const m = `gradientTransform="matrix(${inv(p[1]).join(' ')})"`;
+    return p[0] === 'l'
+      ? `<linearGradient id="${id}" x1="0" y1=".5" x2="1" y2=".5" ${m}>${st}</linearGradient>`
+      : `<radialGradient id="${id}" cx=".5" cy=".5" r=".5" ${m}>${st}</radialGradient>`;
+  };
+  const gc = new Map();
+  function grad(p) {
+    const k = JSON.stringify(p);
+    let u = gc.get(k);
+    if (!u) {
+      u = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1 1" width="100%" height="100%"><defs>${gradDef(p, 'g')}</defs><rect width="1" height="1" fill="url(#g)"/></svg>`)}")`;
+      gc.set(k, u);
+    }
+    return u;
+  }
+  const solid = (p, use) => rgba(p[3] ? (use(p[3]) || p[1]) : p[1], p[2]);
+  const bgOf = (p, use) => p[0] === 'c' ? solid(p, use) : grad(p);
+  const el = (cls, css) => { const e = document.createElement('div'); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; };
+
+  /* 첫 화면들의 바다 그림은 잘라 두지 않고 창 끝까지 이어 보이게 */
+  const o1440 = e => !RAW && cur && SC[cur].hero && parseFloat(e.style.width) >= 1440;
+  function paint(e, f, use) {
+    const css = [];
+    let over = false;
+    for (const p of f) {
+      if (p[0] === 'i') {
+        over = true;
+        const w = el(o1440(e) ? 'im big' : 'im'), g = new Image();
+        g.decoding = 'async'; g.draggable = false; g.alt = ''; g.src = `img/${p[1]}.webp`;
+        if (p[2] < 1) w.style.opacity = p[2];
+        if (p[3] === 'CROP') {
+          const [[a, , x], [, d, y]] = p[4];
+          g.style.cssText = `object-fit:cover;left:${-x / a * 100}%;top:${-y / d * 100}%;width:${100 / a}%;height:${100 / d}%`;
+        } else if (p[3] === 'FIT') g.style.objectFit = 'contain';
+        else if (w.className === 'im big') {
+          const [iw, ih] = D.IM[p[1]], W = parseFloat(e.style.width), H = parseFloat(e.style.height), k = Math.max(W / iw, H / ih);
+          g.style.cssText = `left:${(W - iw * k) / 2}px;top:${(H - ih * k) / 2}px;width:${iw * k}px;height:${ih * k}px`;
+        }
+        w.append(g); e.append(w);
+      } else if (over) {
+        const b = bgOf(p, use);
+        e.append(el('im', p[0] === 'c' ? `background:${b}` : `background:${b} 0 0/100% 100%`));
+      } else css.unshift(p[0] === 'c' ? ['c', bgOf(p, use)] : ['g', bgOf(p, use)]);
+    }
+    if (css.length === 1 && css[0][0] === 'c') e.style.backgroundColor = css[0][1];
+    else if (css.length) e.style.background = css.map(q => q[0] === 'c' ? `linear-gradient(${q[1]},${q[1]})` : `${q[1]} 0 0/100% 100% no-repeat`).join(',');
+  }
+
+  /* ---------- 글자 ---------- */
+  const WG = { Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 };
+  const seg = (s, use) => {
+    const p = s[3] ? s[3][s[3].length - 1] : null;
+    let c = `font-size:${s[1]}px;font-weight:${WG[s[2]] || 400};line-height:${s[5] ? (s[5] > 0 ? s[5] / 100 : -s[5] + 'px') : 'normal'};`;
+    if (s[4]) c += `letter-spacing:${s[4] / 100}em;`;
+    if (s[6]) c += `text-decoration:${s[6] === 'UNDERLINE' ? 'underline' : 'line-through'};`;
+    if (!p) c += 'color:transparent;';
+    else if (p[0] === 'c') c += `color:${solid(p, use)};`;
+    else c += `background:${grad(p)} 0 0/100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;`;
+    return c;
+  };
+  function text(e, o, use) {
+    if (o.g !== undefined) {
+      const p = o.t[0][3] && o.t[0][3][0];
+      e.innerHTML = `<svg width="${o.w}" height="${o.h}" viewBox="0 0 ${o.w} ${o.h}" role="img">${G[o.g].map(d => `<path d="${d}"/>`).join('')}</svg>`;
+      e.firstChild.setAttribute('aria-label', o.t.map(s => s[0]).join(''));
+      e.firstChild.style.fill = p && p[0] === 'c' ? solid(p, use) : '#fff';
+      return;
+    }
+    if (!o.t.length) return;
+    const s = e.style, al = o.a[0];
+    let t = o.t;
+    if (o.tb) { const v = use(o.tb); t = [[String(v === undefined ? '' : v), ...o.t[0].slice(1)]]; }
+    let css = al === 'LEFT' ? '' : `text-align:${al.toLowerCase()};`;
+    const lines = o.h / (t[0][1] * (t[0][5] > 0 ? t[0][5] / 100 : 1.2));
+    const one = lines < 1.5 && !t.some(q => q[0].includes('\n'));
+    if (o.tr) css += 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+    else css += `white-space:${o.a[2] === 'WIDTH_AND_HEIGHT' || (one && !(o.z && o.z[0] === 2)) ? 'pre' : 'pre-wrap'};`;
+    if (o.a[1] === 'CENTER') css += 'display:flex;flex-direction:column;justify-content:center;';
+    if (t.length === 1) { s.cssText += css + seg(t[0], use); e.textContent = t[0][0]; return; }
+    s.cssText += css + (o.tr ? seg(t[0], use) : 'font-size:0;line-height:0;');
+    for (const q of t) { const k = document.createElement('span'); k.style.cssText = seg(q, use); k.textContent = q[0]; e.append(k); }
+  }
+
+  /* ---------- 그림 선 ---------- */
+  let gid = 0;
+  function vector(e, o, use) {
+    const f = o.f && o.f.find(p => p[0] === 'i');
+    if (f) { e.style.borderRadius = '50%'; e.style.overflow = 'hidden'; paint(e, o.f, use); return; }
+    let defs = '', out = '';
+    const add = (g, ps, w, h) => {
+      for (const p of ps) {
+        let c;
+        if (p[0] === 'c') c = solid(p, use);
+        else { const id = 'v' + (++gid); defs += gradDef(p, id); c = `url(#${id})`; }
+        for (const [d, r] of G[g]) out += `<path d="${d}" fill="${c}"${r ? ' fill-rule="evenodd"' : ''}/>`;
+      }
+    };
+    if (o.p !== undefined && o.f) add(o.p, o.f);
+    if (o.q !== undefined && o.s) add(o.q, o.s);
+    const flex = (o.z && (o.z[0] === 2 || o.z[1] === 2)) || (o.cn && /ST|SC/.test(o.cn));
+    const box = o.w > 0 && o.h > 0 ? ` viewBox="0 0 ${o.w} ${o.h}"${flex ? ' preserveAspectRatio="none"' : ''}` : '';
+    e.innerHTML = `<svg width="${flex && box ? '100%' : Math.max(o.w, 1)}" height="${flex && box ? '100%' : Math.max(o.h, 1)}"${box} aria-hidden="true">${defs ? `<defs>${defs}</defs>` : ''}${out}</svg>`;
+  }
+
+  const px = v => +(+v).toFixed(2) + 'px';
+  const JU = ['flex-start', 'center', 'flex-end', 'space-between'];
+  const AI = ['flex-start', 'center', 'flex-end', '', 'baseline'];
+
+  /* ---------- 창 크기에 맞추기 ---------- */
+  const isShell = o => o._sh === undefined ? (o._sh = !!(o.w === 1440 && o.c && o.c.some(k => N[k].ab && N[k].h === 72 && N[k].w === 1440))) : o._sh;
+  /* 지도는 카드 너비만큼 통째로 커짐 */
+  const isMap = o => o.w > 400 && !!(o.c && o.c.some(k => N[k].c && N[k].c.some(q => N[q].f && N[q].f[0] && N[q].f[0][1] === '76b53d09')));
+  function wide(o, po, css, root, path) {
+    const deep = path.split('.').length;
+    if (isShell(o)) css.push('width:100%', 'height:auto', 'min-height:var(--vh)');
+    if (isShell(po)) {
+      if (o.ab && o.x === 0 && o.y === 0 && o.h === 72) css.push('position:fixed;left:0;right:0;top:0;width:auto');
+      else if (o.ab && o.x === 0 && (o.w === 248 || o.w === 76)) css.push('position:fixed;top:72px;bottom:0;height:auto;overflow-y:auto;overflow-x:hidden');
+      else if (o.ab && o.w >= 1440 && o.h >= po.h - 1) css.push(o.k === 'R' ? 'left:0;right:0;width:auto;top:0;bottom:0;height:auto' : 'position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;overflow:auto');
+      else if (!o.ab && o.z && o.z[1] !== 1 && o.h > 600 && po.h <= 900) css.push(`height:calc(var(--vh) - ${px(po.h - o.h)})`, 'min-height:600px');
+    }
+    /* 화면을 덮는 메뉴 판 */
+    if (deep === 2 && path[0] === 'p' && po.w === 1440) {
+      if (o.y + o.h === 900) css.push('bottom:0;height:auto');
+      if (o.x + o.w === 1440) css.push('right:0;width:auto');
+    }
+    /* 큰 카드 두 장이 나란하면 창이 넓어져도 처음 비율 그대로 */
+    if (po.l && po.l[0] === 'H' && !o.ab && o.k === 'F' && po.w > 900) {
+      const zh = k => N[k].z ? N[k].z[0] : 0, big = k => !N[k].ab && zh(k) === 0 && N[k].w >= 360;
+      if (po.c.some(big) && po.c.some(k => !N[k].ab && zh(k) === 2)) {
+        const z = o.z ? o.z[0] : 0;
+        if (z === 2) css.push(`flex:${o.w} 1 ${o.w}px;min-width:0`);
+        else if (z === 0 && o.w >= 360) css.push(`flex:${o.w} 0 ${o.w}px`);
+      }
+    }
+    /* 대화 화면: 입력 칸은 창 맨 아래로 */
+    if (o.l && o.l[0] === 'V' && o.l[5] >= 160 && o.c.length === 2) css.push('justify-content:space-between');
+  }
+  let zoom = 1;
+  function fit() {
+    if (RAW) return;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, hero = cur && SC[cur].hero;
+    zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / 1440 : vw > 1920 ? vw / 1920 : 1;
+    const r = document.documentElement.style;
+    r.setProperty('--z', zoom); r.setProperty('--vh', vh / zoom + 'px');
+    stage.className = hero ? 'hero' : '';
+    if (!hero) stage.style.height = '';
+    else {
+      /* 아래쪽은 바다뿐이면 자르고, 글자나 버튼이 있으면 스크롤 */
+      let low = 0;
+      const top = stage.getBoundingClientRect().top;
+      for (const t of stage.querySelectorAll('.hit,.tx')) { const b = t.getBoundingClientRect(); if (b.width < 1200 * zoom) low = Math.max(low, b.bottom - top); }
+      stage.style.height = Math.max(vh, Math.min(low + 24, 900 * zoom)) / zoom + 'px';
+    }
+    for (const m of stage.querySelectorAll('.map')) { const w = m.parentNode.clientWidth; if (w) { r.setProperty('--mz', w / parseFloat(m.dataset.w)); break; } }
+  }
+  window.addEventListener('resize', fit);
+
+  /* ---------- 요소 하나 그리기 ---------- */
+  function R(i, path, po, sc, root) {
+    const i0 = i, dep = [];
+    const use = id => { dep.push(id); return val(id, sc); };
+    let o = N[i];
+    const reg = e => { e._r = { i, i0, path, po, sc, root, dep, ints: o.i ? o.i.map(q => I[q]) : null }; P.set(path, e); return e; };
+    if (o.vb && !use(o.vb)) return reg(document.createComment(''));
+    const grp = A[i] !== undefined ? AG[A[i]] : null;
+    if (grp) {
+      let want = o.m;
+      if (o.vp) { const k = o.vp[1][o.vp[0].map(use).join('|')]; if (k) want = k; }
+      const ov = cs[path];
+      if (ov && ov.from === want && grp[ov.to] !== undefined) i = grp[ov.to];
+      else { if (ov) delete cs[path]; if (want && grp[want] !== undefined) i = grp[want]; }
+      o = N[i];
+      o._want = want;
+    }
+    let sc2 = sc;
+    if (o.em) sc2 = Object.assign({}, sc, o.em);
+
+    const z = o.z || [0, 0], flow = po && po.l && !o.ab, T = o.k === 'T';
+    const css = [];
+    let ints = o.i ? o.i.map(q => I[q]) : null;
+    if (i !== i0 && N[i0].i) {
+      /* 모양이 바뀌어도 화면 이동 같은 원래 동작은 그대로 이어받음 */
+      const own = N[i0].i.map(q => I[q]).filter(q => /CLICK|DRAG/.test(q[0]) && !(ints || []).some(k => k[0] === q[0])
+        && q[1].some(a => (typeof a === 'number' ? X[a] : a)[0] !== 'C'));
+      if (own.length) ints = [...(ints || []), ...own];
+    }
+    const hugW = T ? o.a[2] === 'WIDTH_AND_HEIGHT' : z[0] === 1;
+    const hugH = T ? o.a[2] !== 'NONE' : z[1] === 1;
+
+    if (root) {
+      if (root.pop) css.push(`width:${root.full ? '100%' : px(o.w)}`, root.full ? 'height:var(--vh)' : 'height:auto', 'flex:none');
+      else if (RAW) css.push(`width:${px(o.w)}`, `height:${px(o.h)}`);
+      else if (root.hero) css.push('width:1440px', 'height:900px', 'margin:0 auto');
+      else css.push('width:100%', 'min-height:var(--vh)', isShell(o) || o.c.some(k => isShell(N[k])) ? '' : 'max-width:1440px;margin:0 auto');
+    } else if (flow) {
+      const H = po.l[0] === 'H';
+      const M = H ? 0 : 1, K = 1 - M;
+      if (z[M] === 2) css.push(H ? 'flex:1 1 0;min-width:0' : 'flex:1 1 0%;min-height:0');
+      else css.push('flex:none');
+      if (z[K] === 2) css.push(o[H ? 'maxHeight' : 'maxWidth'] ? `align-self:${AI[po.l[7]]};${H ? 'height' : 'width'}:100%` : 'align-self:stretch');
+      if (z[0] === 0 && !hugW) css.push(`width:${px(o.w)}`);
+      if (z[1] === 0 && !hugH) css.push(`height:${px(o.h)}`);
+      if (z[0] === 2 && H === false) css.push('min-width:0');
+      if (po.l[5] < 0 && po.l[6] !== 3) css.push(H ? `margin-left:${px(po.l[5])}` : `margin-top:${px(po.l[5])}`);
+    } else if (po) {
+      css.push('position:absolute');
+      const c = o.cn || 'MIMI', pw = po.w, ph = po.h;
+      const ax = (k, a, b, dim, x, w, p, hug) => {
+        if (k === 'ST') css.push(`${a}:${px(x)}`, `${b}:${px(p - x - w)}`);
+        else if (k === 'SC') css.push(`${a}:${x / p * 100}%`, `${dim}:${w / p * 100}%`);
+        else {
+          if (k === 'MA') css.push(`${b}:${px(p - x - w)}`);
+          else if (k === 'CE') css.push(`${a}:calc(50% + ${px(x - p / 2)})`);
+          else css.push(`${a}:${px(x)}`);
+          css.push(hug ? (dim === 'width' ? 'width:max-content' : '') : `${dim}:${px(w)}`);
+        }
+      };
+      ax(c.slice(0, 2), 'left', 'right', 'width', o.x, o.w, pw, hugW);
+      ax(c.slice(2), 'top', 'bottom', 'height', o.y, o.h, ph, hugH);
+    }
+    const shell = !RAW && isShell(o);
+    if (o.minWidth) css.push(`min-width:${px(o.minWidth)}`);
+    if (o.maxWidth) css.push(`max-width:${px(o.maxWidth)}`);
+    if (o.minHeight && !shell) css.push(`min-height:${px(o.minHeight)}`);
+    if (o.maxHeight) css.push(`max-height:${px(o.maxHeight)}`);
+    if (o.op !== undefined && !o.hl) css.push(`opacity:${o.op}`);
+    if (o.r) css.push(`border-radius:${o.r.map(px).join(' ')}`);
+
+    if (o.l) {
+      const [d, pt, pr, pb, pl, gap, main, cross] = o.l;
+      const b = o.sl && o.s && o.sw ? o.sw : [0, 0, 0, 0];
+      const ng = gap < 0 && main !== 3 ? -gap : 0;
+      css.push('display:flex', d === 'V' ? 'flex-direction:column' : '',
+        `padding:${px(pt + b[0] + (d === 'V' ? ng : 0))} ${px(pr + b[1])} ${px(pb + b[2])} ${px(pl + b[3] + (d === 'H' ? ng : 0))}`,
+        main ? `justify-content:${JU[main]}` : '', `align-items:${AI[cross]}`);
+      if (o.wr !== undefined) css.push('flex-wrap:wrap', 'align-content:flex-start', `gap:${d === 'H' ? `${px(o.wr)} ${px(gap)}` : `${px(gap)} ${px(o.wr)}`}`);
+      else if (gap > 0 && main !== 3) css.push(`gap:${px(!RAW && d === 'V' && gap >= 160 && o.c.length === 2 ? 24 : gap)}`);
+    }
+    if (o.of && !(root && !root.pop)) css.push(o.of === 'H' ? 'overflow-x:auto;overflow-y:hidden' : o.of === 'V' ? 'overflow-y:auto;overflow-x:hidden' : 'overflow:auto');
+    else if (o.cl && !(!RAW && cur && SC[cur].hero && o.w >= 1440 && path[0] === 's') && !((root && !root.pop && !RAW) || shell)) css.push('overflow:clip');
+
+    let gloss = null;
+    if (o.e) {
+      const sh = [], fl = [];
+      for (const [t, r, c, a, off, sp] of o.e) {
+        if (t === 'DROP_SHADOW') {
+          if (o.k === 'V' || T || !o.f) fl.push(`drop-shadow(${off[0]}px ${off[1]}px ${r / 2}px ${rgba(c, a)})`);
+          else sh.push(`${off[0]}px ${off[1]}px ${r}px ${sp}px ${rgba(c, a)}`);
+        } else if (t === 'INNER_SHADOW') gloss = `inset ${off[0]}px ${off[1]}px ${r}px ${sp}px ${rgba(c, a)}`;
+        else if (t === 'LAYER_BLUR') fl.push(`blur(${r / 2}px)`);
+        else if (t === 'BACKGROUND_BLUR' && r) css.push(`-webkit-backdrop-filter:blur(${r / 2}px);backdrop-filter:blur(${r / 2}px)`);
+      }
+      if (sh.length) css.push(`box-shadow:${sh.join(',')}`);
+      if (fl.length) css.push(`filter:${fl.join(' ')}`);
+    }
+
+    if (!RAW && po) wide(o, po, css, root, path);
+    let e = el('n', css.filter(Boolean).join(';')), out = e;
+    if (o.rt) {
+      const [[a, c, x], [b, d, y]] = o.rt;
+      const m = `transform-origin:0 0;transform:matrix(${a},${b},${c},${d},0,0);`;
+      if (flow) {
+        const xs = [0, a * o.w, c * o.h, a * o.w + c * o.h], ys = [0, b * o.w, d * o.h, b * o.w + d * o.h];
+        const mx = Math.min(...xs), my = Math.min(...ys);
+        out = el('n', `flex:none;width:${px(Math.max(...xs) - mx)};height:${px(Math.max(...ys) - my)}`);
+        e.style.cssText += `;position:absolute;left:${px(-mx)};top:${px(-my)};width:${px(o.w)};height:${px(o.h)};${m}`;
+        out.append(e);
+      } else e.style.cssText += ';' + m;
+    }
+
+    if (!RAW && po && isShell(po) && o.ab && o.x === 0 && (o.w === 248 || o.w === 76)) e.classList.add('side');
+
+    if (o.hl) { e.className = 'n sl'; paint(e, o.f || [], use); }
+    else if (T) { e.classList.add('tx'); text(e, o, use); }
+    else if (o.k === 'V') vector(e, o, use);
+    else {
+      if (o.f) paint(e, o.f, use);
+      if (o.c) {
+        const spin = ints && ints.some(q => q[0] === 'AFTER_DELAY' && q[2] < .01);
+        const fx = root && root.fx ? o.c.length - root.fx : 1e9;
+        const fold = folds.has(path);
+        o.c.forEach((k, j) => {
+          if (fold && j && !N[k].ab) return;
+          const c = R(k, path + '.' + j, o, sc2);
+          if (fold && !j) c.querySelectorAll('svg[width="8"]').forEach(q => { q.style.transform = 'rotate(180deg)'; });
+          if (o.of === 'H' && N[k].x < 0 && !RAW) { c.style.left = 0; e._sx = -N[k].x; }
+          if (o.rz && c.style) c.style.zIndex = o.c.length - j;
+          if (spin && c.style) c.classList.add('flow');
+          if (j >= fx && c.style && !RAW) {
+            const q = N[k];
+            c.style.position = 'fixed';
+            if ((q.y + q.h / 2) > 450) { c.style.top = 'auto'; c.style.bottom = px(Math.max(24, 900 - q.y - q.h)); }
+          }
+          e.append(c);
+        });
+      }
+    }
+    if (gloss) {
+      /* 반투명 유리 카드: 뒤에 깔린 그림자가 비치고 안쪽 빛이 글자 위에 얹힘 */
+      const back = el('im');
+      for (const [t, r, c, a, off] of o.e) if (t === 'DROP_SHADOW' && c !== '#000000') back.append(el('sh', `background:${rgba(c, a)};filter:blur(${r / 2}px);transform:translate(${off[0]}px,${off[1]}px)`));
+      back.append(el('im', `background:${e.style.backgroundColor}`));
+      e.style.backgroundColor = 'transparent';
+      e.prepend(back);
+      e.append(el('st', `box-shadow:${gloss}`));
+    }
+    if (o.s && o.sw && o.k !== 'V') {
+      const p = o.s[o.s.length - 1], w = o.sw;
+      const b = el('st', p[0] === 'c'
+        ? `border-style:${o.da ? 'dashed' : 'solid'};border-color:${solid(p, use)};border-width:${w.map(px).join(' ')}`
+        : `padding:${w.map(px).join(' ')};background:${grad(p)} 0 0/100% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude`);
+      e.append(b);
+    }
+    if (o.id) out.dataset.at = o.id;
+    if (!RAW && po && isMap(o)) { e.classList.add('map'); e.dataset.w = po.w; e.style.width = px(po.w); }
+    if (ints) {
+      if (ints.some(q => q[0] === 'ON_CLICK')) { out.classList.add('hit'); out.tabIndex = 0; out.setAttribute('role', 'button'); }
+      if (ints.some(q => q[0] === 'ON_DRAG')) out.classList.add('drag');
+      for (const q of ints) if (q[0] === 'AFTER_DELAY' && q[2] >= .01) setTimeout(() => { if (out.isConnected) run(q[1], out); }, q[2] * 1000);
+    }
+    out._r = { i, i0, path, po, sc, root, dep, ints, want: o._want, grp };
+    P.set(path, out);
+    return out;
+  }
+
+  /* 학기 보드처럼 가로로 긴 곳은 지금 학기부터 보이게 */
+  const place = e => { if (e.querySelectorAll) for (const q of [e, ...e.querySelectorAll('.n')]) if (q._sx) q.scrollLeft = q._sx; };
+
+  /* ---------- 바뀐 곳만 다시 그리기 ---------- */
+  function redraw(e) {
+    const r = e._r;
+    if (!r || !e.parentNode) return e;
+    const keep = [];
+    if (e.querySelectorAll) for (const s of [e, ...e.querySelectorAll('.n')]) if (s._r && (s.scrollTop || s.scrollLeft || s._sx)) keep.push([s._r.path, s.scrollLeft, s.scrollTop]);
+    const act = document.activeElement && document.activeElement._r && e.contains(document.activeElement) ? document.activeElement._r.path : null;
+    const n = R(r.i0, r.path, r.po, r.sc, r.root);
+    if (e.style && e.style.zIndex && n.style) n.style.zIndex = e.style.zIndex;
+    if (e.classList && e.classList.contains('flow') && n.classList) n.classList.add('flow');
+    e.replaceWith(n);
+    place(n);
+    for (const [p, x, y] of keep) { const q = P.get(p); if (q && q.isConnected) { q.scrollLeft = x; q.scrollTop = y; } }
+    if (act) { const q = P.get(act); if (q && q.focus) q.focus({ preventScroll: true }); }
+    return n;
+  }
+  function refresh(ch) {
+    if (!ch.size) return;
+    const walk = n => {
+      let k = n.firstChild;
+      while (k) {
+        const nx = k.nextSibling;
+        if (k._r && k._r.dep.some(d => hit(d, ch))) redraw(k);
+        else if (k.firstChild && k.nodeType === 1) walk(k);
+        k = nx;
+      }
+    };
+    walk(stage); walk(layer);
+  }
+  const hit = (id, ch) => {
+    if (ch.has(id)) return true;
+    const v = V[id];
+    if (!v) return false;
+    if (ch.has('#' + v[0])) return true;
+    return Object.values(v[2]).some(x => x && x.a && ch.has(x.a));
+  };
+
+  /* ---------- 동작 ---------- */
+  let ch = null;
+  function run(acts, src) {
+    const top = !ch;
+    if (top) ch = new Set();
+    for (const a of acts) act(typeof a === 'number' ? X[a] : a, src);
+    if (top) { const c = ch; ch = null; refresh(c); }
+  }
+  function flush() { if (ch) { const c = ch; ch = new Set(); refresh(c); } }
+  function act(a, src) {
+    const sc = src && src._r ? src._r.sc : null;
+    switch (a[0]) {
+      case 'S': { const v = V[a[1]]; if (!v) break; const k = a[1] + '@' + modeOf(v[0], sc), n = ev(a[2], sc); if (val(a[1], sc) !== n) { vals[k] = n; ch.add(a[1]); } break; }
+      case 'M': if (gmode[a[1]] !== a[2]) { gmode[a[1]] = a[2]; ch.add('#' + a[1]); } break;
+      case 'I': for (const [c, l] of a[1]) if (!c || ev(c, sc)) { for (const q of l) act(q, src); break; } break;
+      case 'C': change(src, a[1]); break;
+      case 'N': flush(); go(a[1], a[2]); break;
+      case 'O': flush(); open(a[1]); break;
+      case 'W': flush(); pops.length && shut(true); open(a[1], true); break;
+      case 'X': shut(); break;
+      case 'B': history.back(); break;
+      case 'U': window.open(a[1], '_blank', 'noopener'); break;
+      case 'L': {
+        flush();
+        const t = document.querySelector(`[data-at="${a[1]}"]`);
+        if (!t) break;
+        let q = t.parentNode;
+        while (q && q !== document && !(q._r && N[q._r.i].of)) q = q.parentNode;
+        const side = q && q._r && N[q._r.i].of === 'H';
+        requestAnimationFrame(() => t.scrollIntoView({ behavior: 'smooth', block: side ? 'nearest' : 'start', inline: side ? 'start' : 'nearest' }));
+      }
+    }
+  }
+  function change(src, to) {
+    let e = src;
+    while (e && !(e._r && e._r.grp && e._r.grp[to] !== undefined)) e = e.parentNode;
+    if (!e) return foldAt(src);
+    cs[e._r.path] = { from: e._r.want, to };
+    redraw(e);
+  }
+  function foldAt(src) {
+    let e = src;
+    while (e && e._r) {
+      const p = e.parentNode;
+      if (p && p._r && N[p._r.i].l && N[p._r.i].l[0] === 'V' && p.firstChild === e) {
+        const k = p._r.path;
+        folds.has(k) ? folds.delete(k) : folds.add(k);
+        redraw(p);
+        return;
+      }
+      e = p;
+    }
+  }
+  function restore(path) { if (cs[path]) { delete cs[path]; const e = P.get(path); if (e && e.isConnected) redraw(e); } }
+
+  const FULL = id => SC[id].w >= 1440;
+  function open(id, swap) {
+    if (!SC[id]) return;
+    const s = SC[id], full = FULL(id), w = el('pop' + (full ? ' full' : '') + (swap ? ' swap' : ''));
+    const e = R(s.r, 'p' + (++popSeq), null, null, { pop: 1, full });
+    w.append(e); layer.append(w); place(w);
+    pops.push({ id, w, from: document.activeElement });
+    if (!full) { e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); }
+  }
+  function shut(quick) {
+    const p = pops.pop();
+    if (!p) return;
+    p.w.remove();
+    if (!quick && p.from && p.from.isConnected && p.from !== document.body) p.from.focus({ preventScroll: true });
+  }
+  function show(id, tr) {
+    const s = SC[id];
+    if (!s) return;
+    while (pops.length) shut(true);
+    cs = {}; folds = new Set(); P = new Map(); hov = new Map(); entered = new Set(); wasHover.clear();
+    cur = id;
+    fit();
+    const e = R(s.r, 's', null, null, { fx: s.fx, hero: s.hero });
+    stage.replaceChildren(e);
+    fit();
+    place(e);
+    if (tr && tr[0] === 'DISSOLVE') e.animate([{ opacity: .4 }, { opacity: 1 }], { duration: Math.min(tr[1] * 1000, 300), easing: 'ease-out' });
+    window.scrollTo(0, 0);
+  }
+  function go(id, tr) {
+    if (!SC[id]) return;
+    if (id !== cur) history.pushState(null, '', '#' + id.replace(':', '-'));
+    show(id, tr);
+  }
+  window.addEventListener('popstate', () => show(fromHash() || D.start));
+  const fromHash = () => { const h = location.hash.slice(1).replace('-', ':'); return SC[h] ? h : null; };
+
+  /* ---------- 마우스와 키보드 ---------- */
+  const chain = t => { const l = []; for (; t && t !== document; t = t.parentNode) if (t._r) l.push(t); return l; };
+  let hov = new Map(), down = null, skip = false;
+  const has = (e, k) => e._r.ints && e._r.ints.find(q => q[0] === k);
+  function hover(t) {
+    const now = new Map(chain(t).map(e => [e._r.path, e]));
+    const out = [...hov.keys()].filter(p => !now.has(p));
+    hov = now;
+    for (const p of out) {
+      const e = P.get(p);
+      if (!e || !e.isConnected || !e._r) continue;
+      const l = has(e, 'MOUSE_LEAVE');
+      if (l) run(l[1], e);
+      if (wasHover.has(p)) { wasHover.delete(p); restore(p); }
+    }
+    for (const p of now.keys()) {
+      if (entered.has(p)) continue;
+      const e = P.get(p); if (!e || !e._r) continue;
+      const h = has(e, 'ON_HOVER'), m = has(e, 'MOUSE_ENTER');
+      if (h) { wasHover.add(p); run(h[1], e); }
+      if (m) run(m[1], P.get(p));
+    }
+    entered = new Set(now.keys());
+  }
+  let entered = new Set();
+  const wasHover = new Set();
+  document.addEventListener('pointerover', e => { if (!down) hover(e.target); });
+  document.addEventListener('pointerleave', () => hover(null));
+
+  const scroller = t => { for (; t && t.nodeType === 1; t = t.parentNode) if (t._r && t.scrollWidth > t.clientWidth + 2 && /auto/.test(getComputedStyle(t).overflowX)) return t; return null; };
+  document.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    skip = false;
+    const l = chain(e.target);
+    const d = l.find(q => has(q, 'ON_DRAG')), s = scroller(e.target);
+    down = { x: e.clientX, y: e.clientY, drag: d && d._r.path, sc: s, sx: s ? s.scrollLeft : 0, press: null };
+    const p = l.find(q => has(q, 'ON_PRESS') || has(q, 'ON_CLICK'));
+    if (p && has(p, 'ON_PRESS')) { down.press = p._r.path; run(has(p, 'ON_PRESS')[1], p); }
+  });
+  document.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (down.drag && Math.hypot(dx, dy) > 8) {
+      const q = P.get(down.drag), a = q && q._r && has(q, 'ON_DRAG');
+      down = null; skip = true;
+      if (a) run(a[1], q);
+    } else if (down.sc && e.pointerType === 'mouse' && (Math.abs(dx) > 5 || skip)) { skip = true; down.sc.scrollLeft = down.sx - dx; }
+  });
+  const release = () => { if (down && down.press) restore(down.press); };
+  /* 누르는 순간 모양이 바뀌면 브라우저가 click을 안 보내므로 손을 뗄 때 직접 처리 */
+  document.addEventListener('pointerup', e => {
+    const d = down;
+    release(); down = null;
+    if (e.button || !d || skip) { skip = false; return; }
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
+    press(document.elementFromPoint(e.clientX, e.clientY));
+    if (e.pointerType === 'mouse') hover(document.elementFromPoint(e.clientX, e.clientY));
+  });
+  document.addEventListener('pointercancel', () => { release(); down = null; skip = false; });
+  function press(t) {
+    if (t && t.classList.contains('pop') && !t.classList.contains('full')) return shut();
+    const q = chain(t).find(k => has(k, 'ON_CLICK'));
+    if (q) { window.__hs.last = q._r.path; run(has(q, 'ON_CLICK')[1], q); }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pops.length) return shut();
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('hit')) { e.preventDefault(); press(document.activeElement); }
+  });
+  /* 팝업이 열려 있으면 뒤 화면은 굴러가지 않게 */
+  document.addEventListener('wheel', e => {
+    if (!pops.length) return;
+    let t = e.target;
+    for (; t && t !== layer; t = t.parentNode) if (t.nodeType === 1 && t.scrollHeight > t.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(t).overflowY)) return;
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('dragstart', e => e.preventDefault());
+
+  /* ---------- 시작 ---------- */
+  window.__hs = { go, open, shut, SC, val, state: () => ({ cur, pops: pops.map(p => p.id) }) };
+  const first = fromHash() || D.start;
+  history.replaceState(null, '', location.search + '#' + first.replace(':', '-'));
+  if (RAW && !FULL(first)) { document.body.classList.add('bare'); show(first); } else show(first);
+  document.documentElement.classList.add('ready');
+})();
