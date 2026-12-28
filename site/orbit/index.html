@@ -362,6 +362,16 @@ header.dk .btn.pri{background:#fff;color:var(--navy)}
 .live .dc{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#55555e;transform:translateY(10px)}
 .live .dc b{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.3px currentColor;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1}
 .ph .live .dc{display:none}
+
+/* r58: grid alignment, login frame, Korean wraps */
+@media (min-width:1081px){.dif{grid-template-columns:minmax(0,.75fr) minmax(0,.75fr) minmax(0,1fr);column-gap:12px}.dif>div{border-left:2px solid var(--ink);padding:0 24px}}
+.sso{background:var(--surf);border-radius:16px;padding:14px;margin-top:auto;pointer-events:none}
+.sso::before{content:"가입 화면";grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--mute);padding:0 2px 2px}
+.sso .cd{background:#fff}
+footer .fl{display:inline-flex;gap:20px}
+h2,h3,.qa summary,.close p,.head>p,.pv-r p{word-break:keep-all}
+.qa summary,.close p{text-wrap:balance}
+@media (max-width:600px){footer{flex-direction:column;align-items:flex-start;gap:10px}footer .logo{margin:0 0 6px}}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -379,7 +389,7 @@ header.dk .btn.pri{background:#fff;color:var(--navy)}
 .wrap{width:calc(100% - 48px)}
 .hero{display:flex;flex-direction:column}
 .hero>.wrap:last-child{order:-1;width:100%}
-.hero .stage{margin-top:0;border-radius:0}
+.hero{padding-top:0}.hero .stage{margin-top:0;border-radius:0;padding:20px 24px 0}
 .hero-top{padding-top:32px}
 .hero h1{font-size:32px;line-height:1.28}
 .hero-top{padding-top:28px;gap:0}.hero-top>div{display:flex;flex-direction:column}.hero-top .cta{order:-1;margin-top:24px}.hero-top .lede{margin-top:28px}.hero-top .note{margin-top:12px}
@@ -538,7 +548,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   </div>
   <footer class="wrap">
    <a class="logo" href="#top"><i></i>Orbit</a>
-   <a href="#top">이용약관</a><a href="#top">개인정보처리방침</a><span>화면 속 이름과 일정은 예시입니다.</span><span>© 2026 Orbit</span>
+   <span class="fl"><a href="#top">이용약관</a><a href="#top">개인정보처리방침</a></span><span>화면 속 이름과 일정은 예시입니다.</span><span>© 2026 Orbit</span>
   </footer>
  </section>
 </main>

@@ -468,3 +468,14 @@ Critics (compare/r57): opus layout 84, typography 83, color 85, fidelity 80, sta
 Agreed fixes made: [desktop] 진행 보드 첫 장면을 첫 KPI 칸 왼쪽부터 마지막 "건" 글자까지로 잡아 네 칸 모두 보이면서 약 1.3배 커짐. 작업 목록은 예정시간 열까지 포함(09:00 - 11: 처럼 값 중간이 잘리던 것 해소).
 Rejected or deferred: 요금 카드 버튼을 글 링크로 바꾸기(사용자 체크리스트의 다음 행동, 다음 후보로 기록), 간편 로그인 카드를 화면 틀로(다음 후보), 바닥글 쌓기(다음 후보), 휴대폰 카드 목업 양옆 여백(카카오워크 패턴은 오른쪽으로 잘려 나감).
 Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 7277, 모바일 8367(비교 라벨과 알림 세 건으로 +261).
+
+## Round 58
+
+Time: 08:14 to 08:20 | total elapsed 14.3h
+Trigger: scheduled check-in (r57 deferred candidates).
+Changes: [phone] 바닥글을 로고, 링크 줄, 안내문, ©로 한 줄씩 왼쪽 정렬. [all] 간편 로그인 버튼들을 회색 틀 안의 "가입 화면"으로(작은 라벨, 누를 수 없음, 공식 카카오/Apple 마크 유지). [desktop] "알림부터 로그인까지" 세 문단을 아래 카드 격자에 맞춤(.75/.75/1fr, 셋째 문단이 오른쪽 카드와 같은 선에서 시작). [all] 제목, FAQ 질문, 마지막 문단에 keep-all과 balance(되나요? 같은 한 단어 줄 해소).
+Critics (compare/r58): opus layout 85, typography 84, color 86, fidelity 84, staging 82, interaction 80. sonnet 76, 79, 80, 81, 72, 79.
+Agreed fixes made: [phone] 헤더와 회색 히어로 띠 사이 24px 흰 줄 제거, 띠 안쪽 여백 24px로(제목·버튼과 같은 왼쪽 선), 버튼 아래 757→728px. [desktop] 세 문단이 제목보다 들어가 보이던 것을 각 문단 왼쪽 2px 선 + 24px 여백으로(휴대폰과 같은 표현, 카드 왼쪽 선과 일치).
+Deferred: 데스크톱 목업에 어두운 사이드바 아이콘 줄(실제 화면 충실도, 다음 후보), 휴대폰 보드 카드를 지연 행에서 끝내기, 휴대폰 히어로 빈 칸 안에 "여기에 놓으세요".
+Rejected: 비교 카드 "지금까지" 라벨 삭제(r57에서 추가한 이유 그대로), 사이드바 없는 목업에 출력 버튼 추가(출력 장면이 이미 도구줄 전체를 보여줌).
+Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 7315, 모바일 8441.
