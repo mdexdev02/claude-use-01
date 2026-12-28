@@ -1170,6 +1170,7 @@ Owner's requests of this round, grouped, and what was done.
 - Course names open a class info popup, nine courses: sections with room and professor, class info, syllabus, professor, add button. Connected on home, in the missing requirements list, in the plan panel, in the track 2 panel and on course info.
 - Found and fixed while pressing through: the professor tab showed a second, wrong name beside the right one on all 17 professors.
 - Checks, pass, in the player: open, choose section, all three tabs, add, close, sums on home and roadmap, added course moves to the other list, popup with three sections and a clash, to planner, TO-DO row, track 2 panel. Text scan of v5: only official names hold a dot.
-- Not run: the other five popups one by one in the player, removing a course from the home list, outside links, a critic score.
+- Also pressed: all nine popups open and show their own course, and removing a course from the home list puts it back and lowers the sums.
+- Not run: the syllabus and professor tabs on six of the nine popups, removing from inside a popup, outside links, a critic score.
 - Known: professors, rooms, offices and syllabus texts are invented examples. Planner cards, career roadmap cards and track comparison do not open the popup, because a press there already does something else. v4 keeps its chips in the same table.
 - Exports: v5 stills of the changed screens, one new still of the popup, and v4 stills whose names changed. Building appendix sheets were not exported.
