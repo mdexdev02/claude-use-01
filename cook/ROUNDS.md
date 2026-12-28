@@ -703,3 +703,4 @@ Agreed fixes made (both critics):
 - [phone] 작업 목록 card: the r73 violet ring on all five filters read as five selected filters. The four inactive chips now get a quiet 1px #c9c0ff outline; the active 상태: 등록 chip keeps the ring.
 Not taken: un-selecting 작업중 in the 상태 탭 step (the full table stays, settled); a sticky FAQ heading; the ☰ menu current-section mark and login note (deferred); heading-size changes; a bottom fade on the desktop hero stage; moving the 출력 ring 48px off the right edge (deferred).
 Measured: errors 0, no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Artifact updated to 1798496085-7848. Figma frames swapped to 51496:2 / 51496:1900 (phone 8729 tall, 4 Orbit에서는 labels), outlines on 4 도입 문의 buttons, screenshot checked.
