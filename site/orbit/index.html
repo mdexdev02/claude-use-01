@@ -416,7 +416,7 @@ header.dk .mb:hover{background:rgba(255,255,255,.1)}
 .hsn span{padding:0 4px;min-width:34px;text-align:center}
 .hsb{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background-color .15s}
 .hsb svg{width:12px;height:12px}@media (hover:hover){.hsb:hover{background:rgba(255,255,255,.14)}}.hsb:active{background:rgba(255,255,255,.26)}.hsb:disabled{opacity:.35;cursor:default;background:none}
-.hero .try.off .pill{visibility:hidden}
+.hero .try.off .pill{display:none}.hero .try{min-height:42px}
 .kp .late{background:none!important;color:#3d3d45}
 }
 
@@ -600,7 +600,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
    <div class="qa">
     <details open><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사 코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
     <details><summary>설치해야 하는 프로그램이 있나요?</summary><p>없습니다. 관리자 화면은 웹 브라우저에서 바로 열립니다.</p></details>
-    <details><summary>일정을 바꾸면 기사는 어떻게 알게 되나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
+    <details><summary>일정을 바꾸면 기사는 어떻게 알게&nbsp;되나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
     <details><summary>기사가 작업을 거절하면 어떻게 되나요?</summary><p>거절된 작업은 대기함으로 돌아오고, 알림함에 사유와 함께 표시됩니다. 다른 기사의 빈 칸으로 다시 끌어 놓으면 됩니다.</p></details>
     <details><summary>지난 작업 기록은 어떻게 정리하나요?</summary><p>작업 목록에서 상태, 기사, 유형, 기간, 등록자로 거른 뒤 작업내역을 내보내면 됩니다.</p></details>
     <details><summary>요금은 어떻게 되나요?</summary><p>무료로 시작할 수 있습니다. 팀 규모에 맞는 요금은 도입 문의를 남겨 주시면 안내합니다.</p></details>
@@ -612,7 +612,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap close">
    <h2>오늘 일정부터<br><span>옮겨 보세요.</span></h2>
    <div>
-    <p>회사 코드를 만들고 기사를 초대하면 오늘 일정부터 옮길 수 있습니다. 궁금한 점은 도입 문의로 남겨 주세요.</p>
+    <p>회사 코드를 만들고 기사를 초대하면 오늘 일정부터 옮길&nbsp;수 있습니다. 궁금한 점은 도입 문의로 남겨 주세요.</p>
     <div class="cta" style="align-items:center;gap:10px"><a class="btn inv" href="#start">무료로 시작하기</a><a class="btn ghost" href="#start">도입 문의</a></div>
    </div>
   </div>
@@ -697,7 +697,7 @@ const act=k=>{if(actK===k)return 0;const prev=ACT[actK],nx=ACT[k];prev&&prev.out
 let stw=0;const spotAt=(j,late)=>{si=j;if(late&&spot.classList.contains('o-mv')){spot.classList.add('o-snap');spot.classList.remove('o-mv');requestAnimationFrame(()=>requestAnimationFrame(()=>spot.classList.remove('o-snap')))}if(innerWidth>1080&&!late&&act(cur+'-'+j)){spot.classList.add('o-mv');clearTimeout(stw);stw=setTimeout(()=>{if(si===j)spotAt(j,1)},640)}const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
  const els=[...fs.querySelectorAll(SP[cur][j])].slice(0,(j===0&&cur===2)||(j===2&&cur===1)?5:1);if(!els.length||innerWidth<=1080){spot.classList.remove('on');return}
  if(spot.parentElement!==fs)fs.appendChild(spot);
- let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const CAM={'1-0':['.kp',0,1,72,1],'1-1':['.kp>div',0,3,24],'1-2':['.kp>div',0,3,24],'2-0':['.tbl th',0,5,24],'2-1':['.tbl th',0,5,24],'2-2':['.tb',0,1,24,1]},cm=CAM[cur+'-'+j];els.forEach(el=>{const[x,y]=off(el);x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+el.offsetWidth);y2=Math.max(y2,y+el.offsetHeight)});
+ let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const CAM={'1-0':['.kp',0,1,24,1],'1-1':['.kp>div',0,3,24],'1-2':['.kp>div',0,3,24],'2-0':['.tbl th',0,5,24],'2-1':['.tbl th',0,5,24],'2-2':['.tb',0,1,24,1]},cm=CAM[cur+'-'+j];els.forEach(el=>{const[x,y]=off(el);x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+el.offsetWidth);y2=Math.max(y2,y+el.offsetHeight)});
  if(x2-x1<20){const c=(x1+x2)/2;x1=c-10;x2=c+10}
  const sx=[x1,y1,x2,y2];let cpad=32;if(cm){const ce=[...fs.querySelectorAll(cm[0])].slice(cm[1],cm[2]);if(ce.length){x1=1e9;x2=-1e9;ce.forEach(el=>{const[x]=off(el);x1=Math.min(x1,x);x2=Math.max(x2,x+el.offsetWidth)});cpad=cm[3];const L0=x1>=200?200:0;if(x1-L0<=cpad+48)x1=L0+cpad}}
  const pad=8,SL=Math.max(3,sx[0]-pad),ST=Math.max(3,sx[1]-pad);spot.style.left=SL+'px';spot.style.top=ST+'px';spot.style.width=Math.min(sx[2]+pad,fs.offsetWidth-3)-SL+'px';spot.style.height=Math.min(sx[3]+pad,677)-ST+'px';spot.classList.add('on');

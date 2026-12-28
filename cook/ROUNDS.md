@@ -551,3 +551,17 @@ Deferred: header CTA duplicates the hero CTA on the phone first screen; tighter 
 Rejected: "상태: 등록" chip vs other statuses (non-matching rows are dimmed on purpose, it shows the filter acting).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass; phone hero buttons bottom 764 of 844. Desktop 7325, mobile 8517.
 Artifact updated to 1798460021-c2e1. Figma frames swapped to 51474:2 / 51474:1898, outlines on 5 도입 문의 buttons, screenshot checked (Figma snapshot uses the mouse caption).
+
+## Round 65
+
+Time: 13:05 to 13:12
+Trigger: scheduled check-in.
+Changes before critics: [phone] header 무료로 시작하기 pill hidden until the hero buttons pass under the header (no duplicate on the first screen); comparison cards 18px 20px with tighter label gaps (mobile 8517→8437); [all] 지금까지 text #6e6e73; [desktop] 연결 끊김 안내 lifted clear of the KPI ring.
+Critics (compare/r65): opus layout 86, typography 84, color 85, fidelity 86, staging 82, interaction 84. sonnet 76, 78, 82, 83, 73, 79.
+Agreed fixes made:
+- [desktop] board step 1 zoom (both said too small): framing pad 72→24, the KPI ring still fits whole with no right fade.
+- [phone] slides 2-3 caption runs the full width (play pill removed there, not just hidden); caption row min-height 42px so the slides do not jump (hs top 134 on both).
+- [phone] line breaks: "알게&nbsp;되나요?", "옮길&nbsp;수".
+Deferred: same zoom across the three desktop scenes (camera rework), phone feature cards with the three sub-points, row-boundary crops instead of fades, desktop hero ending above the fold, notification rows with the tag on its own line.
+Rejected: stronger dimming in the filter step (opus) vs less dimming (r63 sonnet): kept at .8 as a middle point; white counter pill (counter now sits in its own band).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8437.
