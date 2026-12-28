@@ -99,7 +99,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .ctl{height:34px;border:1px solid #e3e3e8;border-radius:9px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:#fff;white-space:nowrap}
 .ctl.g{background:#ececf0;border-color:#ececf0}
 .ctl.fon{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}.ctl.pressed{border-color:#5b45f5;color:#5b45f5;font-weight:600;position:relative}.mt.mr{left:auto;right:0}
-.kp div{transition:background-color .6s,color .6s}.tbl tr td{transition:opacity .35s}.tbl tr.dim td{opacity:.66}.tbl tr.hot td{background:#fff4f4;transition:background-color .5s}.kp .late.fl{animation:fl 1.1s ease-out}@keyframes fl{0%{background:#f1f1f4;color:#17171c}100%{background:#fde9e9;color:#d1343a}}
+.kp div{transition:background-color .6s,color .6s}.tbl tr td{transition:opacity .35s}.tbl tr.dim td{opacity:.8}.tbl tr.hot td{background:#fff4f4;transition:background-color .5s}.kp .late.fl{animation:fl 1.1s ease-out}@keyframes fl{0%{background:#f1f1f4;color:#17171c}100%{background:#fde9e9;color:#d1343a}}
 .ctl.dk{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}
 .seg{display:inline-flex;background:#f0f0f3;border-radius:9px;padding:3px;gap:2px}
 .seg span{height:28px;padding:0 10px;border-radius:7px;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#9a9aa3}
@@ -236,7 +236,7 @@ h2 span{color:var(--mute)}
 .pin .stage,.mst{padding:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px)}
 .pin .brw,.mst .brw{border-radius:14px 0 0 0}
 .mst .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
-.tbl,.tabs{transition:opacity .45s}.o-dim{opacity:.62}.o-top{position:relative;z-index:6;overflow:visible!important;clip-path:inset(0 0 -64px 0)}
+.tbl,.tabs{transition:opacity .45s}.o-dim{opacity:.78}.o-top{position:relative;z-index:6;overflow:visible!important;clip-path:inset(0 0 -64px 0)}
 .mst .rg{box-shadow:0 0 0 2px #fff,0 0 0 4px #5b45f5,0 0 0 9px rgba(91,69,245,.14);transition:box-shadow .3s}
 .mst{display:none;margin-top:24px}@media (max-width:600px){.mst{margin-inline:-20px;border-radius:0;padding:16px 16px 0}.mst .brw{border-radius:14px 14px 0 0}}
 
@@ -423,6 +423,10 @@ header.dk .mb:hover{background:rgba(255,255,255,.1)}
 /* r63: solid desktop header with hairline after scroll, larger table text in the desktop feature scenes */
 @media (min-width:601px){header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 transparent;transition:background-color .3s,color .3s,box-shadow .2s}header.hdl{box-shadow:0 1px 0 #ededf0}header.dk{background:var(--navy);box-shadow:none}}
 @media (min-width:1081px){.pin .tbl{font-size:15px}.pin .tbl th{font-size:14px;height:40px}.pin .tbl td{height:44px}}
+
+/* r64: phone lines fill the card, smaller play pill */
+@media (max-width:600px){.qa summary,.close p{text-wrap:wrap}.dif p,.qa details p{max-width:none}
+.hero .try .pill{height:32px;padding:0 12px 0 10px;font-size:13px;font-weight:600;gap:5px}.hero .try .pill svg{width:10px;height:10px}}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
