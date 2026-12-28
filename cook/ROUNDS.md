@@ -523,3 +523,4 @@ Agreed fixes made (both critics):
 - [phone] hover fills only on hover-capable devices (the grey square stuck on ☰ after a tap); header pill hidden while the menu is open (duplicate of the menu's bottom buttons).
 Rejected: "ptour00 starts at 3/3" (the harness had swiped to 3/3 before the tour; a fresh load starts at 1/3). Solid header on desktop and table zoom on desktop feature scenes deferred (camera work).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass, back-to-top hidden on scroll down, shown on scroll up. Desktop 7325, mobile 8469.
+Artifact updated to 1798453121-6dab. Figma frames swapped to 51470:2 / 51470:1898, outlines on 5 도입 문의 buttons, screenshot checked.
