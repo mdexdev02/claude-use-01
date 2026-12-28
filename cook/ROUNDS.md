@@ -510,3 +510,16 @@ Applied:
 Not taken: KakaoWork's download icon in the header, because there is no app download link to point to (would be a dead control).
 Measured: errors 0 (acts too), no horizontal scroll (M1 390), drag/reset/auto/tap pass, slide buttons 1→3→1 with rapid clicks, desktop height 7325, mobile 8469.
 Artifact updated to version 1798451862-d5ff (owner-only, user asked to review it there). Figma frames swapped to 51468:2 / 51468:1898, outlines on 5 도입 문의 buttons.
+
+## Round 62
+
+Time: 10:12 to 10:18
+Trigger: scheduled check-in.
+Critics (compare/r62, incl. hero slides 2/3 3/3 and menu): opus layout 86, typography 85, color 87, fidelity 86, staging 83, interaction 84. sonnet 76, 79, 78, 83, 70, 74.
+Agreed fixes made (both critics):
+- [phone] back-to-top covered content: now 42px at 12px inset, shows only while scrolling up past 1.5 screens, hides on scroll down.
+- [phone] slide counter covered table cells: smaller (30px), lighter (.55), moved down into the bottom fade.
+- [desktop] hero 에어컨 설치 card no longer overlaps the 대기함 rail (parked 20px left of it).
+- [phone] hover fills only on hover-capable devices (the grey square stuck on ☰ after a tap); header pill hidden while the menu is open (duplicate of the menu's bottom buttons).
+Rejected: "ptour00 starts at 3/3" (the harness had swiped to 3/3 before the tour; a fresh load starts at 1/3). Solid header on desktop and table zoom on desktop feature scenes deferred (camera work).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass, back-to-top hidden on scroll down, shown on scroll up. Desktop 7325, mobile 8469.
