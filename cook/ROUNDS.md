@@ -566,3 +566,15 @@ Deferred: same zoom across the three desktop scenes (camera rework), phone featu
 Rejected: stronger dimming in the filter step (opus) vs less dimming (r63 sonnet): kept at .8 as a middle point; white counter pill (counter now sits in its own band).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8437.
 Artifact updated to 1798463568-e2f2. Figma frames swapped to 51476:2 / 51476:1896, outlines on 5 도입 문의 buttons, screenshot checked.
+
+## Round 66
+
+Time: 14:04 to 14:12
+Trigger: scheduled check-in.
+Changes: [phone] the three feature cards now list their three points (14.5px, bold keyword); the point the card's ring shows (변경, 지연, 필터) is ink with a violet keyword. [phone] 알림함 tag (작업 수락 etc.) on its own 13px line. Specificity lesson: the r56 phone block comes later in the file, so new phone rules need one more selector step (first try of the list was overridden).
+Critics (compare/r66): opus layout 88, typography 87, color 89, fidelity 86, staging 86, interaction 87 (best so far in four of six). sonnet 80, 82, 83, 83, 76, 80.
+Agreed fix made: [phone] slide captions top-aligned in a fixed 42px row (caption top 80 on all slides, slides at 134).
+Not made: desktop 진행 보드 step 1 at timetable scale (both critics). Trade-off logged: the step caption names all four KPIs and the ring wraps the whole panel; zooming in cuts the ring (r62 complaint). Kept the full panel; the other two board steps are already zoomed.
+Rejected: touch wording for the product copy (the how-to steps and card points describe the real web app, where managers drag; only the demo caption follows the device).
+Deferred: phone 타임테이블 card dropdown cut at the right edge; desktop 가입부터 첫 배정까지 strip with small component pieces; differentiator lines colour.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
