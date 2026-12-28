@@ -13,10 +13,16 @@ python3 -m http.server 8123
 
 ## Vercel에 올리기
 
-저장소 맨 위 폴더는 다른 프로젝트이므로 이 폴더만 올립니다.
+저장소 맨 위 폴더는 다른 프로젝트이므로 이 폴더만 올립니다. 아직 기본 브랜치에 합치지 않았으므로 터미널 방법이 가장 확실합니다.
 
-- 대시보드: 저장소 가져오기 → Root Directory `prototype` → Framework `Other` → Build Command 비움
-- 터미널: `cd prototype` → `npx vercel login` → `npx vercel --prod`
+```bash
+git clone -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git
+cd claude-use-01/prototype
+npx vercel login
+npx vercel --prod
+```
+
+질문이 나오면 프로젝트 이름만 정하고 나머지는 기본값(Enter)을 고릅니다. 빌드 명령은 비워 둡니다.
 
 ## 파일
 

@@ -1174,3 +1174,18 @@ Owner's requests of this round, grouped, and what was done.
 - Not run: the syllabus and professor tabs on six of the nine popups, removing from inside a popup, outside links, a critic score.
 - Known: professors, rooms, offices and syllabus texts are invented examples. Planner cards, career roadmap cards and track comparison do not open the popup, because a press there already does something else. v4 keeps its chips in the same table.
 - Exports: v5 stills of the changed screens, one new still of the popup, and v4 stills whose names changed. Building appendix sheets were not exported.
+
+## v5 Round 116 (2026-12-28) every remaining screen on v5, component clean-up, web prototype
+
+- Owner: "버전 5가지고 나머지들도 이 버전 반영해서 전부 정리해놔줘, 버전 5 페이지에", then notes on components, sections, variables, loading and the AI background, and "프로토타입 만들고, 그거 기반으로 버셀 연결해서 사이트 배포해줘".
+- v5 page: 12 feature sections stacked in order, screens left, popups and states right, one bar per logic, plus section 13 with the parts that hold page links. No section inside a section.
+- Colour variables in the picker: 202 down to 24, sorted by use. Old ones are hidden, not deleted, because v1 and v2 screens still use them.
+- Input boxes, chips and pressable rows are components with states. Parts with changing content have slots. Loading shows one shape per card with a flowing pale blue gradient. All AI screens share one background.
+- Web prototype in `prototype/`: 291 screens drawn as real text and buttons from exported data, no build step.
+- Mistakes made and repaired: rebinding colours broke the highlight on one notice and the outline on roadmap items; converting raw boxes to components lost texts in hidden states. Both were restored and compared.
+- Found by clicking the web version: the cards for the planner, course info and facilities in the menu panel, the all-tracks button on 13 roadmap screens and two add buttons had no page link in Figma. 19 links added in Figma and on the web.
+- Checks, measured: page scan, 0 loose nodes, 0 screens outside their section, 0 overlaps. Web against the Figma export, 291 screens: sizes match, median 0.47% of 4 px blocks differ. Web press test, 7,104 places: 6,737 work, 304 were covered by an open filter, popup or neighbour, 63 do nothing. The 63 were read as a list: mostly tabs and dates that are already chosen, and buttons on static example screens.
+- Pass, real mouse on the web version: login to home in 14 steps, menu panel to course info to the class popup, roadmap tabs, browser back, to-do filter and add popup, AI, my page, settings. Looked at 1280 x 720 and 1920 x 1080 on six screens.
+- Not run: a second pass in the Figma player after this round's component changes, phone widths, a critic score. The web version is made for desktop widths.
+- Known: hidden "(보관)" popup copies are still on the v5 page. Professors, rooms and syllabus texts of current courses are examples. No Vercel connection in this session, so the site is not deployed yet.
+- Exports: 68 v5 stills refreshed or added. The login, terms, island and facility stills come from single frame exports.
