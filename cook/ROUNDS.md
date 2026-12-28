@@ -536,3 +536,17 @@ Critics (compare/r63, rendered with the header bug): opus layout 79, typography 
 Deferred: phone Korean lines breaking short (text-wrap:balance on FAQ), 자동으로 보기 pill smaller on phone, 지연 row and table opacity on desktop.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
 Artifact updated to 1798456579-3a73. Figma frames swapped to 51472:2 / 51472:1894, outlines on 5 도입 문의 buttons, screenshot checked.
+
+## Round 64
+
+Time: 12:08 to 12:13
+Trigger: scheduled check-in.
+Changes before critics: [phone] FAQ questions and closing line no longer balanced short (text-wrap wrap), width caps removed from differentiator and FAQ answers; 자동으로 보기 pill 38→32px, 13px. [desktop] dimmed table rows .66→.8, dimmed cards .62→.78.
+Critics (compare/r64): opus layout 86, typography 85, color 87, fidelity 88, staging 84, interaction 85 (best fidelity, staging and interaction so far). sonnet 80, 82, 85, 86, 76, 79.
+Agreed fixes made (both critics):
+- [phone] slide counter got its own 48px band under the slides; it no longer covers any cell.
+- [desktop] 진행 보드 step 1 frames the whole KPI panel with a 72px pad, so the ring is complete and outside the right fade (both said the ring was cut).
+- [phone] caption matches the tap hint on touch phones: "대기함의 작업을 누르면 기사의 빈 칸에 배정됩니다." (drag wording kept for mouse).
+Deferred: header CTA duplicates the hero CTA on the phone first screen; tighter phone comparison cards; 지금까지 text contrast; left column dead space in the desktop sticky section; 연결 끊김 안내 touching the KPI ring at step 1.
+Rejected: "상태: 등록" chip vs other statuses (non-matching rows are dimmed on purpose, it shows the filter acting).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass; phone hero buttons bottom 764 of 844. Desktop 7325, mobile 8517.
