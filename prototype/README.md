@@ -11,18 +11,19 @@ python3 -m http.server 8123
 
 브라우저에서 http://localhost:8123 을 엽니다. 첫 화면은 로그인입니다. 주소 끝에 `#1936-63980`처럼 화면 번호를 붙이면 그 화면(홈)이 바로 열립니다.
 
+## 휴대폰에서 보기
+
+PC 화면을 폭에 맞춰 줄여 보여 줍니다. 오른쪽 아래 돋보기를 누르거나 두 손가락으로 벌리면 커집니다. 빈 곳을 두 번 두드려도 됩니다. 팝업은 휴대폰 폭에 맞춰 열립니다. 휴대폰용으로 다시 짠 화면은 아닙니다.
+
 ## Vercel에 올리기
 
-저장소 맨 위 폴더는 다른 프로젝트이므로 이 폴더만 올립니다. 아직 기본 브랜치에 합치지 않았으므로 터미널 방법이 가장 확실합니다.
+터미널에 한 줄을 붙여넣습니다. Node.js와 Git이 있어야 합니다.
 
 ```bash
-git clone -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git
-cd claude-use-01/prototype
-npx vercel login
-npx vercel --prod
+git clone -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git hansungit ; node hansungit/prototype/deploy.mjs
 ```
 
-질문이 나오면 프로젝트 이름만 정하고 나머지는 기본값(Enter)을 고릅니다. 빌드 명령은 비워 둡니다.
+`deploy.mjs`가 로그인, 프로젝트 만들기, 잠금, 올리기를 차례로 합니다. 잠금(Vercel Authentication, 모든 배포)이 켜지지 않으면 올리지 않습니다. 고친 뒤 다시 올릴 때는 `git -C hansungit pull ; node hansungit/prototype/deploy.mjs`를 씁니다.
 
 ## 파일
 
@@ -31,6 +32,7 @@ npx vercel --prod
 | `app.js` | 화면을 그리고 누름, 팝업, 펼침, 화면 이동을 처리 |
 | `data/screens.json` | 피그마에서 옮긴 화면, 글자, 연결 |
 | `img/` | 화면에 쓰인 사진과 그림 |
+| `deploy.mjs` | Vercel에 잠근 채로 올리기 |
 | `vercel.json` | 검색 노출 막기, 이미지 캐시 |
 
 화면 속 학생, 수업, 과제, 교수님 정보에는 예시 자료가 섞여 있습니다. 실제 안내로 쓰지 않습니다. 로그인 칸은 모양만 있고 입력을 받거나 보내지 않습니다.

@@ -1198,3 +1198,17 @@ Owner's requests of this round, grouped, and what was done.
 - v5: 94 board bars set to done. The eight bars of the graduation roadmap stay in progress, as the owner asked.
 - Checks, measured: no chip left in that column on v4, ten zeros, every number ends 24 px from the cell edge. Looked at the fourth year and track 2 screens.
 - Exports: three v4 stills refreshed.
+
+## Round 118 (2026-12-28) one design system page, folded menu marks, phone zoom, private page
+
+- Owner: "디자인 시스템 하나의 페이지로 볼 수 있도록 합쳐", then "내가 직접 모바일로 눌러볼수 잇게 나만 볼수잇도록 배포해줘" and a copy and paste line for the terminal.
+- Design system: 11 parts moved from the v5 page to the design system page, the emptied section 13 removed. The v5 page holds no part masters now, only screens in sections 01 to 12.
+- Found while pressing the folded menu: 27 screens marked the wrong icon. Fixed, and the binding that shows or hides the menu kept.
+- Handoff gaps filled: 28 descriptions, one duplicate name (now "Card Text Link"), code names on the 17 space and radius variables.
+- Web: phone mode with pinch, double tap and a magnifier button. Popups open at phone width.
+- Mistake found and fixed: on touch, the hover shape replaced the button under the finger, so menu rows did nothing. Touch is now handled when the finger lifts.
+- Checks, measured: 22,146 instances on v5 find their master on the design system page, 0 missing. Page links inside the 11 moved parts, 0 broken. 185 parts, 515 states. 136 of 2,100 colours in the masters are fixed values, mostly white.
+- Pass, in the Figma player: menu, folded menu, notifications, side panel, facility map, floor popup, planner fold, AI chat list, course filter, track picker.
+- Pass, emulated phone 390 x 760 and 844 x 330: login typing, menu, side panel, back, course popup, pinch on page and popup, double tap. 1440 desktop unchanged.
+- Not run: a real iPhone or Android phone, drag in the planner by touch, the Vercel upload itself (needs the owner's login). The deploy script was run only against a stand-in for the Vercel tool.
+- Known: the phone view is the desktop design zoomed, not a phone layout.

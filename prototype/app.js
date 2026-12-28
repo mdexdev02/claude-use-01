@@ -2,6 +2,10 @@
    data/screens.json 에 담긴 화면 구조(글자, 상자, 색, 누름 동작)를 실제 HTML로 그립니다. */
 (async () => {
   const RAW = new URLSearchParams(location.search).has('raw');
+  /* 휴대폰: PC 화면을 폭에 맞춰 줄이고, 두 손가락이나 돋보기 버튼으로 키운다 */
+  const PHONE = !RAW && matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600;
+  const FIXED = PHONE ? 'absolute' : 'fixed';
+  if (PHONE) document.documentElement.classList.add('phone');
   const D = await (await fetch('data/screens.json')).json();
   const { N, I, X, G, A, AG, C, V } = D;
   const SC = {};
@@ -178,9 +182,9 @@
     const deep = path.split('.').length;
     if (isShell(o)) css.push('width:100%', 'height:auto', 'min-height:var(--vh)');
     if (isShell(po)) {
-      if (o.ab && o.x === 0 && o.y === 0 && o.h === 72) css.push('position:fixed;left:0;right:0;top:0;width:auto');
-      else if (o.ab && o.x === 0 && (o.w === 248 || o.w === 76)) css.push('position:fixed;top:72px;bottom:0;height:auto;overflow-y:auto;overflow-x:hidden');
-      else if (o.ab && o.w >= 1440 && o.h >= po.h - 1) css.push(o.k === 'R' ? 'left:0;right:0;width:auto;top:0;bottom:0;height:auto' : 'position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;overflow:auto');
+      if (o.ab && o.x === 0 && o.y === 0 && o.h === 72) css.push(`position:${FIXED};left:0;right:0;top:0;width:auto`);
+      else if (o.ab && o.x === 0 && (o.w === 248 || o.w === 76)) css.push(PHONE ? 'position:absolute;top:72px;overflow:hidden' : 'position:fixed;top:72px;bottom:0;height:auto;overflow-y:auto;overflow-x:hidden');
+      else if (o.ab && o.w >= 1440 && o.h >= po.h - 1) css.push(o.k === 'R' ? 'left:0;right:0;width:auto;top:0;bottom:0;height:auto' : `position:${FIXED};left:0;right:0;top:0;bottom:0;width:auto;height:auto;overflow:auto`);
       else if (!o.ab && o.z && o.z[1] !== 1 && o.h > 600 && po.h <= 900) css.push(`height:calc(var(--vh) - ${px(po.h - o.h)})`, 'min-height:600px');
     }
     /* 화면을 덮는 메뉴 판 */
@@ -200,21 +204,32 @@
     /* 대화 화면: 입력 칸은 창 맨 아래로 */
     if (o.l && o.l[0] === 'V' && o.l[5] >= 160 && o.c.length === 2) css.push('justify-content:space-between');
   }
-  let zoom = 1;
+  let zoom = 1, big = 1;   // big: 휴대폰에서 키운 배율
+  /* 오래된 사파리는 zoom을 건 요소의 크기를 줄이기 전 값으로 알려 준다 */
+  const OLDZOOM = (() => { const t = el('', 'position:absolute;width:100px;height:1px;zoom:.5'); document.body.append(t); const w = t.getBoundingClientRect().width; t.remove(); return w > 75; })();
+  const rect = e => { const b = e.getBoundingClientRect(), k = OLDZOOM ? zoom : 1; return { top: b.top * k, bottom: b.bottom * k, width: b.width * k }; };
+  const popFit = p => { if (PHONE && !p.full) p.e.style.zoom = Math.min(1, (document.documentElement.clientWidth - 24) / SC[p.id].w) * p.big; };
   function fit() {
     if (RAW) return;
     const vw = document.documentElement.clientWidth, vh = window.innerHeight, hero = cur && SC[cur].hero;
     zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / 1440 : vw > 1920 ? vw / 1920 : 1;
     const r = document.documentElement.style;
-    r.setProperty('--z', zoom); r.setProperty('--vh', vh / zoom + 'px');
+    let tall = vh / zoom;
+    if (PHONE) {
+      stage.style.width = vw / zoom + 'px';
+      if (!hero) tall = 900;
+      zoom *= big;
+      pops.forEach(popFit);
+    }
+    r.setProperty('--z', zoom); r.setProperty('--vh', tall + 'px');
     stage.className = hero ? 'hero' : '';
     if (!hero) stage.style.height = '';
     else {
       /* 아래쪽은 바다뿐이면 자르고, 글자나 버튼이 있으면 스크롤 */
       let low = 0;
-      const top = stage.getBoundingClientRect().top;
-      for (const t of stage.querySelectorAll('.hit,.tx')) { const b = t.getBoundingClientRect(); if (b.width < 1200 * zoom) low = Math.max(low, b.bottom - top); }
-      stage.style.height = Math.max(vh, Math.min(low + 24, 900 * zoom)) / zoom + 'px';
+      const top = rect(stage).top;
+      for (const t of stage.querySelectorAll('.hit,.tx')) { const b = rect(t); if (b.width < 1200 * zoom) low = Math.max(low, b.bottom - top); }
+      stage.style.height = Math.max(tall * zoom, Math.min(low + 24, 900 * zoom)) / zoom + 'px';
     }
     for (const m of stage.querySelectorAll('.map')) { const w = m.parentNode.clientWidth; if (w) { r.setProperty('--mz', w / parseFloat(m.dataset.w)); break; } }
   }
@@ -353,7 +368,7 @@
           if (spin && c.style) c.classList.add('flow');
           if (j >= fx && c.style && !RAW) {
             const q = N[k];
-            c.style.position = 'fixed';
+            c.style.position = FIXED;
             if ((q.y + q.h / 2) > 450) { c.style.top = 'auto'; c.style.bottom = px(Math.max(24, 900 - q.y - q.h)); }
           }
           e.append(c);
@@ -448,7 +463,7 @@
       case 'O': flush(); open(a[1]); break;
       case 'W': flush(); pops.length && shut(true); open(a[1], true); break;
       case 'X': shut(); break;
-      case 'B': history.back(); break;
+      case 'B': if (noHist) { const b = trail.pop(); if (b) show(b); } else history.back(); break;
       case 'U': window.open(a[1], '_blank', 'noopener'); break;
       case 'L': {
         flush();
@@ -483,13 +498,21 @@
   }
   function restore(path) { if (cs[path]) { delete cs[path]; const e = P.get(path); if (e && e.isConnected) redraw(e); } }
 
+  const trail = [];
+  let noHist = false;
   const FULL = id => SC[id].w >= 1440;
   function open(id, swap) {
     if (!SC[id]) return;
     const s = SC[id], full = FULL(id), w = el('pop' + (full ? ' full' : '') + (swap ? ' swap' : ''));
     const e = R(s.r, 'p' + (++popSeq), null, null, { pop: 1, full });
     w.append(e); layer.append(w); place(w);
-    pops.push({ id, w, from: document.activeElement });
+    const p = { id, w, e, full, big: 1, from: document.activeElement };
+    pops.push(p);
+    if (PHONE && full) {
+      w.style.top = window.scrollY / zoom + 'px'; w.style.width = stage.style.width;
+      w.style.setProperty('--vh', Math.max(900, (document.documentElement.scrollHeight - window.scrollY) / zoom) + 'px');
+    }
+    popFit(p);
     if (!full) { e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); }
   }
   function shut(quick) {
@@ -510,11 +533,11 @@
     fit();
     place(e);
     if (tr && tr[0] === 'DISSOLVE') e.animate([{ opacity: .4 }, { opacity: 1 }], { duration: Math.min(tr[1] * 1000, 300), easing: 'ease-out' });
-    window.scrollTo(0, 0);
+    window.scrollTo(PHONE ? window.scrollX : 0, 0);
   }
   function go(id, tr) {
     if (!SC[id]) return;
-    if (id !== cur) history.pushState(null, '', '#' + id.replace(':', '-'));
+    if (id !== cur) { trail.push(cur); try { history.pushState(null, '', '#' + id.replace(':', '-')); } catch (e) { noHist = true; } }
     show(id, tr);
   }
   window.addEventListener('popstate', () => show(fromHash() || D.start));
@@ -546,7 +569,8 @@
   }
   let entered = new Set();
   const wasHover = new Set();
-  document.addEventListener('pointerover', e => { if (!down) hover(e.target); });
+  /* 손가락은 닿는 순간 모양이 바뀌면 누름이 사라지므로 손을 뗄 때 한꺼번에 처리 */
+  document.addEventListener('pointerover', e => { if (!down && e.pointerType !== 'touch') hover(e.target); });
   document.addEventListener('pointerleave', () => hover(null));
 
   const scroller = t => { for (; t && t.nodeType === 1; t = t.parentNode) if (t._r && t.scrollWidth > t.clientWidth + 2 && /auto/.test(getComputedStyle(t).overflowX)) return t; return null; };
@@ -557,7 +581,7 @@
     const d = l.find(q => has(q, 'ON_DRAG')), s = scroller(e.target);
     down = { x: e.clientX, y: e.clientY, drag: d && d._r.path, sc: s, sx: s ? s.scrollLeft : 0, press: null };
     const p = l.find(q => has(q, 'ON_PRESS') || has(q, 'ON_CLICK'));
-    if (p && has(p, 'ON_PRESS')) { down.press = p._r.path; run(has(p, 'ON_PRESS')[1], p); }
+    if (p && has(p, 'ON_PRESS') && e.pointerType !== 'touch') { down.press = p._r.path; run(has(p, 'ON_PRESS')[1], p); }
   });
   document.addEventListener('pointermove', e => {
     if (!down) return;
@@ -575,7 +599,13 @@
     release(); down = null;
     if (e.button || !d || skip) { skip = false; return; }
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
-    press(document.elementFromPoint(e.clientX, e.clientY));
+    const hit = press(document.elementFromPoint(e.clientX, e.clientY));
+    if (e.pointerType === 'touch' && !hit) hover(document.elementFromPoint(e.clientX, e.clientY));
+    if (PHONE) {
+      /* 빈 곳을 두 번 두드리면 그 자리를 키우거나 되돌림 */
+      const now = e.timeStamp;
+      if (!hit && !pops.length && now - tapAt < 320) { zoomTo(big > 1.2 ? 1 : BIG(), e.clientX, e.clientY); tapAt = 0; } else tapAt = hit ? 0 : now;
+    }
     if (e.pointerType === 'mouse') hover(document.elementFromPoint(e.clientX, e.clientY));
   });
   document.addEventListener('pointercancel', () => { release(); down = null; skip = false; });
@@ -583,6 +613,7 @@
     if (t && t.classList.contains('pop') && !t.classList.contains('full')) return shut();
     const q = chain(t).find(k => has(k, 'ON_CLICK'));
     if (q) { window.__hs.last = q._r.path; run(has(q, 'ON_CLICK')[1], q); }
+    return !!q;
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && pops.length) return shut();
@@ -597,10 +628,62 @@
   }, { passive: false });
   document.addEventListener('dragstart', e => e.preventDefault());
 
+  /* ---------- 휴대폰 확대 ---------- */
+  let tapAt = 0;
+  const BIG = () => Math.max(2, .8 / (zoom / big));   // 글자가 제 크기의 80%로 보이는 배율
+  const glass = document.createElement('button');
+  function zoomTo(to, x, y, x2 = x, y2 = y) {
+    to = Math.min(Math.max(to, 1), Math.max(BIG() * 1.6, 3));
+    if (to < 1.08) to = 1;
+    const k = to / big, sx = (window.scrollX + x) * k - x2, sy = (window.scrollY + y) * k - y2;
+    big = to;
+    fit();
+    window.scrollTo(sx, sy);
+    glass.setAttribute('aria-label', big > 1 ? '화면 전체 보기' : '크게 보기');
+    glass.classList.toggle('on', big > 1);
+  }
+  if (PHONE) {
+    glass.className = 'glass'; glass.type = 'button';
+    glass.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.8 9h4.4"/><path class="v" d="M9 6.8v4.4"/></svg>';
+    glass.setAttribute('aria-label', '크게 보기');
+    glass.addEventListener('click', () => {
+      /* 로그인처럼 그림이 큰 화면은 입력 칸 쪽을, 나머지는 위쪽 가운데를 키움 */
+      const h = SC[cur].hero && stage.querySelector('.hit'), b = h && h.getBoundingClientRect(), k = OLDZOOM ? zoom : 1;
+      const x = b ? (b.left + b.width / 2) * k : innerWidth / 2, y = b ? Math.max(0, b.top * k - 60) : 0;
+      if (big > 1) zoomTo(1, 0, 0); else zoomTo(BIG(), x, y, innerWidth / 2, 0);
+    });
+    document.body.append(glass);
+    let g = null;
+    const mid = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+    document.addEventListener('touchstart', e => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault(); release(); down = null; skip = true;
+      const p = pops[pops.length - 1], a = mid(e.touches), pop = p && !p.full ? p : null;
+      g = { a, b: a, k: 1, pop, t: pop ? pop.e : document.body };
+      const o = pop ? pop.e.getBoundingClientRect() : { left: -window.scrollX, top: -window.scrollY };
+      g.t.style.transformOrigin = pop ? '50% 50%' : `${a.x - o.left}px ${a.y - o.top}px`;
+    }, { passive: false });
+    document.addEventListener('touchmove', e => {
+      if (!g || e.touches.length !== 2) return;
+      e.preventDefault();
+      g.b = mid(e.touches); g.k = g.b.d / g.a.d;
+      g.t.style.transform = `translate(${g.b.x - g.a.x}px,${g.b.y - g.a.y}px) scale(${g.k})`;
+    }, { passive: false });
+    const end = e => {
+      if (!g || e.touches.length > 1) return;
+      const { a, b, k, pop, t } = g;
+      g = null; t.style.transform = t.style.transformOrigin = '';
+      if (pop) { pop.big = Math.min(Math.max(pop.big * k, 1), 3); popFit(pop); } else zoomTo(big * k, a.x, a.y, b.x, b.y);
+    };
+    document.addEventListener('touchend', end);
+    document.addEventListener('touchcancel', end);
+    document.addEventListener('gesturestart', e => e.preventDefault());
+  }
+
   /* ---------- 시작 ---------- */
   window.__hs = { go, open, shut, SC, val, state: () => ({ cur, pops: pops.map(p => p.id) }) };
   const first = fromHash() || D.start;
-  history.replaceState(null, '', location.search + '#' + first.replace(':', '-'));
+  try { history.replaceState(null, '', location.search + '#' + first.replace(':', '-')); } catch (e) { noHist = true; }
   if (RAW && !FULL(first)) { document.body.classList.add('bare'); show(first); } else show(first);
   document.documentElement.classList.add('ready');
 })();

@@ -128,20 +128,20 @@ v3 페이지는 바꾸기 전 값을 `v3/` 이름의 스타일로 따로 씁니�
 |---|---|
 | 버튼과 링크 | Button (27), Text Link (4), View All Link (2), Board Arrow, State Layer (3) |
 | 아이콘과 로고 | Icon (55), Icon / 학교 바로가기 (12), Logo Lockup (2), Logo (2), Symbol (2) |
-| 메뉴와 머리 | Page Header*, Side Menu*, Side Rail*, Side Panel*, Chat List*, Side Row (9), Side Icon (4), Side Close (3), Side Folder (9), Side Card, Page Title, Chat Row (2) |
+| 메뉴와 머리 | Page Header, Side Menu, Side Rail, Side Panel, Chat List, Side Row (9), Side Icon (4), Side Close (3), Side Folder (9), Side Card, Page Title, Chat Row (2) |
 | 탭과 전환 | Tab (2), Study Tabs (4), Segment (2), Segmented Control (2), Track Segment (2), Track Switch (4), Day Tab (3) |
-| 입력과 선택 | Text Field (4), Search Field (3), Search Small (2), Select (2), Option (2), Check Row (2), Filter Chip (4), Course Filter Bar*, Course Filter Menu*, Checkbox (2), Toggle (2) |
+| 입력과 선택 | Text Field (4), Search Field (3), Search Small (2), Select (2), Option (2), Check Row (2), Filter Chip (4), Course Filter Bar, Course Filter Menu, Checkbox (2), Toggle (2) |
 | 상태와 알림 | Tag (5), Course Type Tag (6), Skeleton (6), State Message (2), Toast (2) |
 | 모달 | Modal (8), Modal Row (4), Info Row |
 | 온보딩 | Onboarding Field (4), Onboarding Check (2), Onboarding Info Row, Onboarding Button (4), Onboarding Text Button (2), Onboarding Grade Tabs (4), Round Arrow, Step Dots (4) |
 | 홈 | Home Todo (3), Study Time (2), Roadmap Period (3), Roadmap Slider (6) |
-| 할 일 | Status Chip (5), Status Menu, Overdue Row*, Kind Tag (4), Kind Chip (16), Todo Table Head, Todo Row (2), Todo Filter Bar, Todo Filter Menu (3), Row Delete (2), Todo Toast, Calendar Event (8) |
+| 할 일 | Status Chip (5), Status Menu, Overdue Row, Kind Tag (4), Kind Chip (16), Todo Table Head, Todo Row (2), Todo Filter Bar, Todo Filter Menu (3), Row Delete (2), Todo Toast, Calendar Event (8) |
 | 학습 진도 | Study Summary, Dot Cell (8), Study Course (2), Study Line (6) |
 | 졸업 요건 | Requirement Summary, Credit Cell (3), Credit Course (2), Schedule Row (3) |
-| 로드맵과 플래너 | Planner Block*, Planner Block 지난 학기 (18), Track Picker*, Roadmap Term (12), Roadmap Group (2), Roadmap Row (2), Planner Card, Course Row, Semester Slot (2), Folded Panel Tab |
-| 교내 시설 | Campus Map*, Building Detail*, Facility Row, Map Spot (12) |
+| 로드맵과 플래너 | Planner Block, Planner Block 지난 학기 (18), Track Picker, Roadmap Term (12), Roadmap Group (2), Roadmap Row (2), Planner Card, Course Row, Semester Slot (2), Folded Panel Tab |
+| 교내 시설 | Campus Map, Building Detail, Facility Row, Map Spot (12) |
 
-`*` 원본은 화면 페이지에 있습니다. 다른 화면으로 가는 연결은 같은 페이지 안에서만 걸 수 있기 때문입니다. 디자인 시스템 카드에는 "(원본은 화면 페이지)"라고 적은 인스턴스를 둡니다.
+**모든 부품 원본은 "디자인 시스템" 페이지 한 곳에 있습니다 (2026-12-28).** 화면 페이지에는 인스턴스만 둡니다. 화면 이동을 새로 걸 때는 원본이 아니라 화면에 놓인 인스턴스에서 겁니다. Figma 화면에서는 같은 페이지 안의 화면으로만 선을 끌 수 있습니다. 원본에 이미 들어 있는 이동은 그대로 작동합니다.
 
 - 파란 주 버튼은 한 영역에 하나만 둡니다.
 - **글자 링크의 화살표는 뜻이 정해져 있습니다.** `›`는 앱 안에서 이동, `↗`는 새 창으로 학교 사이트를 엶. 누를 수 없는 줄에는 화살표를 두지 않습니다. 펼칠 것이 없으면 ⌄도 두지 않습니다.
@@ -885,7 +885,7 @@ Figma 페이지 "디자인 v5 (개선안)"입니다. 글자, 색, 부품은 v4 �
 | 홈 | 다음 수업이 가장 큼 | 다음 수업(712)이 왼쪽, TO-DO(368)가 오른쪽. TO-DO는 5줄, 급한 순서, 줄을 누르면 TO-DO 화면 |
 | 트랙 비교 | 과목 목록부터 | 지금 학점, 과목 수, 필수, 겹치는 과목, 졸업 인증을 먼저. 과목은 학년 탭으로 나눔 |
 
-- 새 부품: Plan Summary(현황 4칸), Need Row(부족한 과목 한 줄), 이 페이지용 Side Menu, Page Header, Side Panel. 이동 연결 때문에 원본이 이 페이지에 있습니다.
+- 새 부품: Plan Summary(현황 4칸), Need Row(부족한 과목 한 줄), 이 페이지용 Side Menu, Page Header, Side Panel. 원본은 "디자인 시스템" 페이지로 옮겼습니다(2026-12-28).
 - 변수 모음 "v5 | 3학년 1학기 계획"이 담은 과목, 분반, 합계를 기억합니다. 홈, 졸업 로드맵, 강의 정보, 플래너가 같은 값을 읽습니다.
 - "15학점 권장"은 남은 61학점을 네 학기로 나눈 평균입니다. 학교가 정한 상한이 아닙니다.
 - 졸업 로드맵과 플래너의 현황 4칸은 부품에서 떼어 냈습니다. 붙어 있으면 누를 때 숫자가 한 박자 늦게 바뀌었습니다. 모양을 고칠 때는 Plan Summary와 이 두 곳을 함께 고칩니다.
@@ -907,7 +907,8 @@ Figma 페이지 "디자인 v5 (개선안)"입니다. 글자, 색, 부품은 v4 �
 
 ### 10-3. 부품 규칙 (2026-12-28)
 
-- 부품 원본은 "디자인 시스템 v5" 페이지에 있습니다. 화면 이동이 들어 있는 부품은 v5 페이지의 "13 부품 원본"에 있습니다. Figma는 같은 페이지 안에서만 화면 이동을 연결할 수 있기 때문입니다.
+- 부품 원본은 모두 "디자인 시스템" 페이지에 있습니다. v5 화면 페이지에는 원본을 두지 않습니다. 새 화면 이동은 화면에 놓인 인스턴스에서 겁니다.
+- 접은 메뉴(Side Rail)는 화면마다 지금 메뉴의 아이콘 하나만 상태를 "현재"로 둡니다. 펼친 메뉴와 같은 이름이어야 합니다.
 - 컴포넌트는 쓰임새로 나눕니다: 메뉴와 머리, 카드, 표와 목록, 버튼과 칩, 입력과 필터, 팝업과 패널, 지도, 캐릭터와 그림.
 - 상황마다 바뀌는 그림(부기 얼굴, 전신, 온보딩 장면)과 그래프, 단계선도 부품입니다.
 - 입력 칸, 칩, 누르는 줄은 모두 상태가 있는 부품입니다. 화면에 낱개 상자로 그리지 않습니다.
