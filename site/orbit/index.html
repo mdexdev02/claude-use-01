@@ -254,7 +254,7 @@ h2 span{color:var(--mute)}
 .nl{display:flex;flex-direction:column;gap:6px}
 .nt{background:var(--surf);border-radius:16px;padding:14px 18px;font-size:15px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;color:var(--soft)}
 .nt div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nt{align-items:start}.nl .nt:nth-child(n+5){opacity:.78}.spot.on.o-mv{opacity:0;transition-duration:.15s}.spot.o-snap{transition:opacity .3s}.nt i{margin-top:8px}.nt .ns{display:block;font-size:13.5px;color:#8e8e96;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.nt{align-items:start}.nl .nt:nth-child(n+5){opacity:1}.spot.on.o-mv{opacity:0;transition-duration:.15s}.spot.o-snap{transition:opacity .3s}.nt i{margin-top:8px}.nt .ns{display:block;font-size:13.5px;color:#8e8e96;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
 .nt.new{background:light-dark(#f4f2ff,#231f3d)}
 #nnew.pre{opacity:0;transform:translateY(-12px) scale(.98);transition:none}#nnew{transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .nt b{color:var(--ink);font-weight:600;margin-right:8px}
@@ -466,6 +466,7 @@ body .hero-top .note{order:-1;margin-top:12px}
 body #steps .step[data-i="2"] .tb .ctl:not(.dk){display:inline-flex}
 body #steps .step[data-i="2"] .tb .ctl.sp:not(.dk){margin-left:auto}
 body .head p,body .mh p{text-wrap:balance}
+body #steps .step .pg>h4{display:none}
 }
 /* r68: phone rings sit inside their panels; hero slide 2 shows more rows; outlined secondary in the closing band */
 @media (max-width:600px){
