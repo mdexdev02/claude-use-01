@@ -643,3 +643,17 @@ Deferred: 알림함 older rows text contrast, desktop hero right column bottom-a
 Rejected: removing the header hairline (r63 settled: hairline only once scrolled); red tint for the phone 지연 row ring (violet language); hero slide gaps (counter band settled).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751.
 Artifact updated to 1798481595-e10c. Figma frames swapped to 51486:2 / 51486:1899, outlines on 6 도입 문의 buttons, screenshot checked (violet Orbit에서는 header).
+
+## Round 71
+
+Time: 19:05 to 19:11
+Trigger: scheduled check-in.
+Changes before critics: [desktop] 알림함 older rows (완료 보고, 배정) at full contrast (were .78 opacity and read as disabled); unread stays marked by the violet fill only. [phone] feature card mockups drop the in-app h4 (the card heading already names the screen), one more row of working UI shows in each.
+Critics (compare/r71): opus layout 90, typography 89, color 91, fidelity 92, staging 90, interaction 89 (first round at 89 or more on every dimension). sonnet 83, 85, 87, 89, 80, 83.
+Agreed fixes made:
+- [desktop] hero slot pill "여기에 놓으면 배정돼요" (the caption above gives the instruction; matches the phone slot).
+- [all] 네 단계 to 포함된 기능/요금 cards gap clamp(56px, 7vw, 104px), was 40 to 64.
+- [phone] alert meta lines and times #6b6b73.
+Settled after flip-flopping critics (r68 sonnet two rows, r70/r71 opus one row): the phone 작업 목록 card keeps two filter rows with 작업내역 출력 right-aligned; all five filters named in the card point are visible. Added to the rejected list.
+Deferred: comparison column emphasis (dot plus violet header), phone comparison card titles 18px, desktop camera crops at the left edge in the 지연 and 출력 steps, differentiator columns on the card grid, phone 타임테이블 card height.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8767.

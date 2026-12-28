@@ -316,7 +316,7 @@ footer a:hover{color:#fff}
 .flow li:first-child,.flow li:hover{border-color:var(--brand)}
 .flow b{display:block;font-size:clamp(19px,1.6vw,22px);font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
 .flow p{color:var(--soft);font-size:15.5px;line-height:1.6}
-.scope{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(40px,4.4vw,64px)}
+.scope{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(56px,7vw,104px)}
 .sc{background:var(--surf);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:8px}
 .sc h3{font-size:clamp(20px,1.8vw,26px);font-weight:650;letter-spacing:-.03em}
 .sc p{color:var(--soft);font-size:15.5px;line-height:1.6}
@@ -467,6 +467,7 @@ body #steps .step[data-i="2"] .tb .ctl:not(.dk){display:inline-flex}
 body #steps .step[data-i="2"] .tb .ctl.sp:not(.dk){margin-left:auto}
 body .head p,body .mh p{text-wrap:balance}
 body #steps .step .pg>h4{display:none}
+body .nt .ns,body .nt small{color:#6b6b73}
 }
 /* r68: phone rings sit inside their panels; hero slide 2 shows more rows; outlined secondary in the closing band */
 @media (max-width:600px){
@@ -696,7 +697,7 @@ const timetable=hero=>{
  rows.map(([n,r,js],ri)=>`<div class="gr"><div class="who"><em></em><div>${n}<small>${r}</small></div></div><div class="lane" ${ri===1&&hero?'id="lane-t"':''}>${js.map(j=>blk(...j)).join('')}${hero&&ri===1?`<div class="drop" id="drop" style="left:${X(11)}%;width:${X(13)-X(11)}%"></div>`:''}</div></div>`).join('')+
  `<div class="now" style="left:calc(122px + (100% - 122px) * ${(50/60)/8})"></div></div><div class="rail"><svg class="ic" viewBox="0 0 16 16" style="width:18px;height:18px" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 2.5v11"/></svg><div><b ${hero?'id="qn"':''}>5건</b><br>대기함</div></div></div>`;
  const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
-  `<div class="path" id="path"></div><div class="hint" id="hint">빈 칸으로 끌어 놓아 보세요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
+  `<div class="path" id="path"></div><div class="hint" id="hint">여기에 놓으면 배정돼요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
   `<div class="toast wait" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
  return browser('timetable','타임테이블',body,extra,'s-tt');
 };
