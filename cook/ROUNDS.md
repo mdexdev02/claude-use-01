@@ -595,3 +595,4 @@ Agreed fixes made (both critics on the first):
 Deferred: desktop board table text size at step 1, 지연 ring inset at step 2, 출력 step zoom (camera work), 알림함 meta line lengths, right fade only over the last 24px.
 Rejected: mouse cursor replaced by a tap dot (the cursor belongs to the 자동으로 보기 demo).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
+Artifact updated to 1798470728-e1d5. Figma frames swapped to 51480:2 / 51480:1898, outlines on 5 도입 문의 buttons, screenshot checked.
