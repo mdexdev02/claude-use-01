@@ -1228,3 +1228,5 @@ Owner's requests of this round, grouped, and what was done.
 - 이 환경에서는 Claude 페이지의 공유 범위를 바꿀 수 없고 GitHub Pages 설정도 막혀 있음. 사용자가 공유 버튼을 누르거나 Vercel 명령을 붙여 넣어야 함.
 - `deploy.mjs open` 추가: 주소를 아는 사람은 누구나 볼 수 있게 올림. 그냥 실행하면 전처럼 나만 보기.
 - 확인: 가짜 Vercel 도구로 명령 순서만 확인. 실제로 올려 보지는 않음.
+
+Vercel 공개 확인 (2026-12-28): 사용자가 올린 https://hansungit.vercel.app 이 로그인 없이 열림. 파일 4개 내용이 최신본과 같음(줄바꿈 방식만 다름), 이미지 80개 모두 열림. 브라우저로 PC와 휴대폰 크기에서 첫 화면 확인. 실제 휴대폰은 확인하지 않음.
