@@ -67,7 +67,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .fit[data-main] .scene{width:1080px}
 .fit[data-main] .scene.full .side{display:flex}.fit[data-main] .scene.full .app{grid-template-columns:200px 1fr}
 .ph .pg{padding:20px 18px 0}.ph .pg h4{font-size:19px}.ph .url{min-width:180px;transform:none}
-.ph .tb .ctl:not(.dk):nth-child(n+3){display:none}.ph .tb .ctl.dk{margin-left:auto}
+.ph .tb .ctl:not(.dk):nth-child(n+3){display:none}.ph .tb .ctl.dk{display:none}.ph .tb .ctl.sp:not(.dk){display:inline-flex;margin-left:auto}
 .ph .kp{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.ph .kp strong{margin-top:14px;font-size:28px}
 .ph .tabs{gap:14px;white-space:nowrap;overflow:hidden}.ph .live{flex-wrap:wrap;gap:4px 12px}
 .ph .s-bd .tbl :is(th,td):nth-child(2),.ph .s-bd .tbl :is(th,td):nth-child(5),.ph .s-ls .tbl :is(th,td):nth-child(n+4){display:none}
@@ -419,6 +419,10 @@ header.dk .mb:hover{background:rgba(255,255,255,.1)}
 .hero .try.off .pill{visibility:hidden}
 .kp .late{background:none!important;color:#3d3d45}
 }
+
+/* r63: solid desktop header with hairline after scroll, larger table text in the desktop feature scenes */
+@media (min-width:601px){header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 transparent;transition:background-color .3s,color .3s,box-shadow .2s}header.hdl{box-shadow:0 1px 0 #ededf0}header.dk{background:var(--navy);box-shadow:none}}
+@media (min-width:1081px){.pin .tbl{font-size:15px}.pin .tbl th{font-size:14px;height:40px}.pin .tbl td{height:44px}}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -774,5 +778,6 @@ n.querySelector('.hsb[data-d="-1"]').disabled=true;
 let q=0;t.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set(Math.max(0,Math.min(L-1,at())))})},{passive:true});
 let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb');if(!b)return;const i=Math.max(0,Math.min(L-1,(tg??at())+ +b.dataset.d));tg=i;clearTimeout(tt);tt=setTimeout(()=>tg=null,700);t.scrollTo({left:i*(t.clientWidth-48+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 </script>
+<script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 </body>
 </html>
