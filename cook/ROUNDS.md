@@ -498,3 +498,14 @@ Answer: layout yes (measured earlier), behaviour no. Probed kakaowork.com on an 
 Applied: [phone] header 72→60px, pill 36px; ☰ button (hover/press, morphs to X) opening a full-screen menu (기능, 이용 방법, 자주 묻는 질문, 로그인, then 무료로 시작하기 / 도입 문의 pinned at the bottom), closes on link tap and Esc, locks body scroll, aria-expanded; round back-to-top button appears after 1.2 screens. Desktop unchanged (both hidden over 600px).
 Not taken: the banner carousel (we have one product message, a slider would hide it), the download icon (no app to download).
 Measured: errors 0 (acts too), no horizontal scroll (M1 390), drag/reset/auto/tap pass, menu open → aria true + scroll lock, link tap → closed and FAQ at 104px from top, back-to-top → scrollY 0. Mobile height 8469.
+
+## Round 61 (user: "응 다 해줘 그리고 내가 확인할수잇게 아티팩트에 배포해줘")
+
+User words (2026-12-28): "응 다 해줘 그리고 내가 확인할수잇게 아티팩트에 배포해줘". Read as: do the KakaoWork items left out in r60 plus the open round candidates, refresh Figma, and publish the artifact (deploy now allowed by the user for review).
+Applied:
+- [phone] hero becomes a 3-slide swipe like the KakaoWork top banner: 타임테이블 demo (slide 1, unchanged and still draggable), 진행 보드, 작업 목록. Counter pill "‹ 1 / 3 ›" bottom right (buttons with hover/press/disabled), scroll-snap, the caption line above swaps per slide and the 자동으로 보기 pill hides on slides 2-3. No autoplay (it would pull people away from the drag demo). Slide heights matched (392px each) with VIEW keys 3 and 4.
+- [phone] 진행 보드 지연 KPI: one cue (violet ring on grey), pink fill removed.
+- [all] timetable now-line drawn under job blocks.
+- [desktop] hero columns top-aligned: lede top 116 vs headline 107.
+Not taken: KakaoWork's download icon in the header, because there is no app download link to point to (would be a dead control).
+Measured: errors 0 (acts too), no horizontal scroll (M1 390), drag/reset/auto/tap pass, slide buttons 1→3→1 with rapid clicks, desktop height 7325, mobile 8469.

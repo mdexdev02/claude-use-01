@@ -401,6 +401,23 @@ body.mo{overflow:hidden}
 header.dk .mb:hover{background:rgba(255,255,255,.1)}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.mm,.totop,.mb i{transition:none}}
+
+/* r61: hero slides (phone only), single cue on the late tile, now-line under blocks, hero columns top-aligned */
+.hsn{display:none}.hsl+.hsl{display:none}
+.lane .blk{z-index:1}.now{z-index:0}
+@media (min-width:1081px){.hero-top{align-items:start}.hero-top .lede{margin-top:.55em}}
+@media (max-width:600px){
+.hero .stage{position:relative}
+.hs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding-inline:24px;gap:12px;overscroll-behavior-x:contain}
+.hs::-webkit-scrollbar{display:none}
+.hsl,.hsl+.hsl{display:block;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.hsn{display:flex;align-items:center;gap:2px;position:absolute;right:16px;bottom:16px;z-index:5;height:34px;padding:0 4px;border-radius:17px;background:rgba(20,20,30,.72);color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hsn span{padding:0 4px;min-width:34px;text-align:center}
+.hsb{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background-color .15s}
+.hsb svg{width:12px;height:12px}.hsb:hover{background:rgba(255,255,255,.14)}.hsb:active{background:rgba(255,255,255,.26)}.hsb:disabled{opacity:.35;cursor:default;background:none}
+.hero .try.off .pill{visibility:hidden}
+.kp .late{background:none!important;color:#3d3d45}
+}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -483,7 +500,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
    </div>
   </div>
   <div class="wrap">
-   <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="fit" data-crop=".6565"><div class="scene" id="hero-scene"></div></div></div>
+   <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="hs" id="hs" aria-roledescription="carousel" aria-label="Orbit 화면 미리 보기"><div class="hsl" aria-label="1 / 3 타임테이블"><div class="fit" data-crop=".6565"><div class="scene" id="hero-scene"></div></div></div><div class="hsl" aria-label="2 / 3 진행 보드"><div class="fit" data-main="1" data-key="3"><div class="scene" role="img" aria-label="진행 보드 화면" id="hs-1"></div></div></div><div class="hsl" aria-label="3 / 3 작업 목록"><div class="fit" data-main="1" data-key="4"><div class="scene" role="img" aria-label="작업 목록 화면" id="hs-2"></div></div></div></div><div class="hsn" id="hsn"><button type="button" class="hsb" data-d="-1" aria-label="이전 화면"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="hsc">1 / 3</span><button type="button" class="hsb" data-d="1" aria-label="다음 화면"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   </div>
  </section>
 
@@ -638,8 +655,8 @@ const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs span'],['.tb .ct
 const F=[['타임테이블','누가 언제 비는지 보고, 그 자리에서 배정합니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손봐야 할 작업이 먼저 눈에 띕니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','지난 작업을 찾고 거르고 내보내기까지, 한 표에서.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 다섯 건의 표.']];
-const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,404,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,640],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392}];
-const steps=$('steps'),fs=$('feat-scene');
+const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,404,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,640],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,449],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,449],sw:392}];
+const steps=$('steps'),fs=$('feat-scene');{const a=$('hs-1'),b=$('hs-2');if(a)a.innerHTML=F[1][3]();if(b)b.innerHTML=F[2][3]()}
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
 const show=i=>{if(i===cur)return;const first=cur<0;spot.classList.remove('on');actK=null;cur=i;[...steps.children].forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});fs.classList.add('out');setTimeout(()=>{fs.innerHTML=F[i][3]();fs.parentElement.dataset.key=i;lay();fs.setAttribute('aria-label',F[i][4]);fs.classList.remove('out');spot.classList.add('jump');requestAnimationFrame(()=>{spotAt(0);cycle();requestAnimationFrame(()=>spot.classList.remove('jump'))})},first?0:180)};
@@ -746,6 +763,15 @@ b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');m.querySelectorAll('
 addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
 matchMedia('(min-width:601px)').addEventListener('change',e=>{if(e.matches)set(false)})}
 if(t){let q=0;const f=()=>{q=0;t.classList.toggle('on',scrollY>innerHeight*1.2)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}
+</script>
+<script>
+{const t=document.getElementById('hs'),c=document.getElementById('hsc'),n=document.getElementById('hsn'),m=document.getElementById('try-msg'),tr=m&&m.closest('.try');
+if(t&&c&&n){const L=t.children.length,CAP=[null,'<b>진행 보드.</b> 오늘 손봐야 할 작업이 먼저 눈에 띕니다.','<b>작업 목록.</b> 지난 작업을 찾고 그대로 내보냅니다.'];let cur=0,keep='';
+const at=()=>{const w=t.clientWidth-48+12;return w>0?Math.round(t.scrollLeft/w):0};
+const set=i=>{if(i===cur)return;if(cur===0&&m)keep=m.innerHTML;cur=i;c.textContent=(i+1)+' / '+L;n.querySelectorAll('.hsb').forEach(b=>b.disabled=(+b.dataset.d<0?i===0:i===L-1));if(m){m.innerHTML=i?CAP[i]:keep}tr&&tr.classList.toggle('off',!!i)};
+n.querySelector('.hsb[data-d="-1"]').disabled=true;
+let q=0;t.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set(Math.max(0,Math.min(L-1,at())))})},{passive:true});
+let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb');if(!b)return;const i=Math.max(0,Math.min(L-1,(tg??at())+ +b.dataset.d));tg=i;clearTimeout(tt);tt=setTimeout(()=>tg=null,700);t.scrollTo({left:i*(t.clientWidth-48+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 </script>
 </body>
 </html>
