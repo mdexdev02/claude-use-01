@@ -450,6 +450,13 @@ body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-even
 /* r67: one coloured differentiator line; phone timetable card drops the cut-off 전체 기사 filter */
 .dif>div{border-left-color:#dcdce2!important}.dif>div:first-child{border-left-color:var(--brand)!important}
 @media (max-width:600px){#steps .step[data-i="0"] .tb .ctl.sp{display:none!important}}
+@media (max-width:600px) and (pointer:coarse){.drop::after{content:"여기에 배정돼요"!important}}
+/* r67b: phone 변경 card rings the moved block; slides clip their neighbours; even FAQ lines */
+@media (max-width:600px){
+#steps .step[data-i="0"] .gr .blk[data-l]{box-shadow:0 0 0 2px #5b45f5,0 0 0 7px rgba(91,69,245,.14)}
+.hs .hsl{overflow:hidden}
+.qa summary{text-wrap:balance}
+}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -526,7 +533,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap hero-top">
    <h1>설치·수리 현장 배정,<br>한 화면에서 끝냅니다.</h1>
    <div>
-    <p class="lede">기사를 여럿 둔 설치·수리 업체 관리자를 위한 웹 서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저 대신 화면 하나에서 처리합니다.</p>
+    <p class="lede">기사를 여럿 둔 설치·수리 업체 관리자를 위한 웹&nbsp;서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저 대신 화면 하나에서 처리합니다.</p>
     <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
     <p class="note">카카오, Apple 계정으로 바로 시작할 수 있어요.</p>
    </div>

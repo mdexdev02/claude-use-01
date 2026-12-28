@@ -579,3 +579,19 @@ Rejected: touch wording for the product copy (the how-to steps and card points d
 Deferred: phone 타임테이블 card dropdown cut at the right edge; desktop 가입부터 첫 배정까지 strip with small component pieces; differentiator lines colour.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
 Artifact updated to 1798467156-e93a. Figma frames swapped to 51478:2 / 51478:1896, outlines on 5 도입 문의 buttons, screenshot checked.
+
+## Round 67
+
+Time: 15:04 to 15:11
+Trigger: scheduled check-in.
+Changes before critics: [all] differentiator lines #dcdce2, only the first (설치 없이 웹에서) violet. [phone] 타임테이블 card hides the 전체 기사 filter that was cut mid-chevron at the right edge.
+Decision: no component pieces under the 네 단계 steps; the 기사 앱 card already shows the 카카오/Apple pills and the 회사 코드 input (no repeats).
+Critics (compare/r67): opus layout 88, typography 87, color 89, fidelity 87, staging 85, interaction 86. sonnet 81, 82, 84, 88, 78, 83.
+Agreed fixes made (both critics on the first):
+- [phone] 변경 card: the moved 인덕션 설치 block gets the violet ring (2px + 7px halo), so the violet point has a visible payoff like the 지연 card.
+- [phone] hero slides clip their content (slide 1's drag card shadow no longer bleeds into slide 2).
+- [phone] touch: the empty slot reads 여기에 배정돼요 (matches 눌러서 배정 and the caption).
+- [phone] FAQ questions text-wrap: balance. [all] hero lede binds 웹&nbsp;서비스.
+Deferred: desktop board table text size at step 1, 지연 ring inset at step 2, 출력 step zoom (camera work), 알림함 meta line lengths, right fade only over the last 24px.
+Rejected: mouse cursor replaced by a tap dot (the cursor belongs to the 자동으로 보기 demo).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
