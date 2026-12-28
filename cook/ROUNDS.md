@@ -578,3 +578,4 @@ Not made: desktop 진행 보드 step 1 at timetable scale (both critics). Trade-
 Rejected: touch wording for the product copy (the how-to steps and card points describe the real web app, where managers drag; only the demo caption follows the device).
 Deferred: phone 타임테이블 card dropdown cut at the right edge; desktop 가입부터 첫 배정까지 strip with small component pieces; differentiator lines colour.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
+Artifact updated to 1798467156-e93a. Figma frames swapped to 51478:2 / 51478:1896, outlines on 5 도입 문의 buttons, screenshot checked.
