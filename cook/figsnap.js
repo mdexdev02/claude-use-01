@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const W = +(process.argv[2] || 1440), out = process.argv[3];
+  const W = +(process.argv[2] || 1280), out = process.argv[3];
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: W, height: 900 } });
   await p.goto('file:///home/user/claude-use-01/site/orbit/index.html');
@@ -17,7 +17,7 @@ const fs = require('fs');
       caps.push(await p.evaluate(() => {
         const st = document.querySelector('.pin .stage'); const f = st.querySelector('.fit');
         const c = st.cloneNode(true); c.classList.add('cap');
-        c.querySelector('.fit').style.height = f.offsetHeight + 'px';
+        c.querySelector('.fit').style.height = f.offsetHeight + 'px'; c.style.width = st.offsetWidth + 'px'; c.style.flex = 'none';
         return c.outerHTML;
       }));
     }
@@ -41,9 +41,10 @@ const fs = require('fs');
       });
     }
     const css = `header{position:relative!important}
+*{animation:none!important}
 .qa summary::after{content:'+'!important;background:none!important;width:auto!important;height:auto!important;font-size:24px;font-weight:300;line-height:1;transform:none!important}.qa details[open] summary::after{content:'\u2212'!important}
 ${desk ? `.feat{grid-template-columns:minmax(0,1fr)!important}.steps{display:block}
-#steps .step{display:grid!important;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);min-height:0!important;opacity:1!important;transform:none!important;margin-bottom:clamp(96px,8vw,128px);align-items:center}
+#steps .step{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,4vw,64px);min-height:0!important;opacity:1!important;transform:none!important;margin-bottom:clamp(96px,8vw,128px);align-items:center}
 #steps .step:last-child{margin-bottom:0}.si{position:static!important}
 .cap{padding:20px 0 20px 20px!important;border-radius:var(--r)}.cap .fit{border-radius:14px 0 0 14px;overflow:hidden;position:relative}` : ''}`;
     d.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);

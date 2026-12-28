@@ -449,3 +449,12 @@ Trigger: scheduled check-in (written for r54, which was already done; ran as r55
 Change: [desktop/phone] 작업 목록 목업을 5행에서 8행으로(식기세척기 설치 작업중, 정수기 점검 완료, 에어컨 수리 배정됨 추가), "24건 중 8건 표시", 페이지 번호 1-3(24÷8=3, 이전엔 1-5로 숫자가 안 맞았음). 페이지 번호 아래 약 120px 빈 공간이 표로 채워짐. 필터 장면은 여전히 "등록 상태 2건 표시"로 맞음.
 Critics: not run this round (r54 critics ran 50분 전, change is one table). Next round runs them.
 Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 높이 7277.
+
+## Round 56
+
+Time: 06:40 to 07:11 | total elapsed 12.9h
+User feedback: "계속 다듬어"
+Critics (compare/r56, with r54 rejected list): opus layout 84, typography 85, color 86, fidelity 84, staging 83, interaction 81. sonnet 81, 82, 83, 84, 75, 81 (sonnet +11 layout, +12 staging vs r54).
+Agreed fixes made: [phone] 상단 고정 헤더를 불투명 흰 바탕 + 1px 선으로(본문이 비쳐 보였음, 둘 다 지적). [desktop] 진행 보드 첫 장면을 KPI 네 칸 모두로(캡션이 "완료 10"을 말하는데 완료 칸이 잘렸음, 둘 다 지적). 작업 목록의 필터와 대기함 띠 장면은 표 앞 네 열에 맞춰 확대(글자 약 1.3배, 둘 다 지적), 출력 장면은 도구줄 전체. 카메라 버그 수정: 가운데 맞춤이 앱 사이드바 가장자리(27px)를 끌어들이던 것을 막음. Figma 변환: figsnap 기본 폭 1280, 캡처한 목업 폭을 그대로 고정, 애니메이션 정지(지연 칸이 깜빡이는 중간에 찍히지 않게).
+Rejected: [phone] 마지막 띠 가운데 정렬(카카오워크 마지막 띠는 왼쪽 정렬, 사용자가 고른 패턴), 끌기 경로 곡선 화살표(장식, 현재 빈 칸이 보임), 비교 카드 "지금까지/Orbit에서는" 라벨(다음 후보), 회색으로 흐려진 행 0.7로(초점 장면의 의도, 다음 후보).
+Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 7277, 모바일 8106.
