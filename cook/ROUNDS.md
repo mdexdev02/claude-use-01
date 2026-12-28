@@ -717,3 +717,4 @@ Agreed fixes made:
 - [all] footer text #a3a1b3 (was #8c8b9e on #1d1b29); closing band 도입 문의 outline .36.
 Not taken: single-colour alert dots (status colours are the product's own meaning); moving 로그인 out of the menu list; removing <br> in FAQ answers; tighter 네 단계 rows; narrower right fade over the 출력 ring (deferred again); hero slide 2 fade start; hero right-column wrap.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Artifact updated to 1798499779-fb86. Figma frames swapped to 51498:2 / 51498:1900 (phone 8729 tall, 4 Orbit에서는 labels), outlines on 4 도입 문의 buttons (dark band .36), screenshot checked.
