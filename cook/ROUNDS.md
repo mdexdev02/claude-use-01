@@ -509,3 +509,4 @@ Applied:
 - [desktop] hero columns top-aligned: lede top 116 vs headline 107.
 Not taken: KakaoWork's download icon in the header, because there is no app download link to point to (would be a dead control).
 Measured: errors 0 (acts too), no horizontal scroll (M1 390), drag/reset/auto/tap pass, slide buttons 1→3→1 with rapid clicks, desktop height 7325, mobile 8469.
+Artifact updated to version 1798451862-d5ff (owner-only, user asked to review it there). Figma frames swapped to 51468:2 / 51468:1898, outlines on 5 도입 문의 buttons.
