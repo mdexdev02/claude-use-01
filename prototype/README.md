@@ -23,7 +23,7 @@ PC 화면을 폭에 맞춰 줄여 보여 줍니다. 오른쪽 아래 돋보기�
 git clone --depth 1 --filter=blob:none --sparse -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git hansungit ; git -C hansungit sparse-checkout set prototype ; node hansungit/prototype/deploy.mjs
 ```
 
-`deploy.mjs`가 로그인, 프로젝트 만들기, 잠금, 올리기를 차례로 합니다. 잠금(Vercel Authentication, 모든 배포)이 켜지지 않으면 올리지 않습니다. 고친 뒤 다시 올릴 때는 `git -C hansungit pull ; node hansungit/prototype/deploy.mjs`를 씁니다.
+`deploy.mjs`가 로그인, 프로젝트 만들기, 잠금, 올리기를 차례로 합니다. 잠금(Vercel Authentication, 모든 배포)이 켜지지 않으면 올리지 않습니다. 다른 사람에게도 보여 줄 때는 끝에 `open`을 붙입니다(`node hansungit/prototype/deploy.mjs open`). 이때는 주소를 아는 사람이 로그인 없이 봅니다. 다시 올릴 때도 `open`을 붙여야 하며, 빼면 나만 보기로 돌아갑니다. 고친 뒤 다시 올릴 때는 `git -C hansungit pull ; node hansungit/prototype/deploy.mjs`를 씁니다.
 
 ## 파일
 
@@ -32,7 +32,7 @@ git clone --depth 1 --filter=blob:none --sparse -b claude/eager-rubin-gopicz htt
 | `app.js` | 화면을 그리고 누름, 팝업, 펼침, 화면 이동을 처리 |
 | `data/screens.json` | 피그마에서 옮긴 화면, 글자, 연결 |
 | `img/` | 화면에 쓰인 사진과 그림 |
-| `deploy.mjs` | Vercel에 잠근 채로 올리기 |
+| `deploy.mjs` | Vercel에 올리기 (기본은 나만 보기, `open`은 누구나 보기) |
 | `vercel.json` | 검색 노출 막기, 이미지 캐시 |
 
 화면 속 학생, 수업, 과제, 교수님 정보에는 예시 자료가 섞여 있습니다. 실제 안내로 쓰지 않습니다. 로그인 칸은 모양만 있고 입력을 받거나 보내지 않습니다.
