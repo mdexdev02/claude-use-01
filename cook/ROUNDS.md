@@ -550,3 +550,4 @@ Agreed fixes made (both critics):
 Deferred: header CTA duplicates the hero CTA on the phone first screen; tighter phone comparison cards; 지금까지 text contrast; left column dead space in the desktop sticky section; 연결 끊김 안내 touching the KPI ring at step 1.
 Rejected: "상태: 등록" chip vs other statuses (non-matching rows are dimmed on purpose, it shows the filter acting).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass; phone hero buttons bottom 764 of 844. Desktop 7325, mobile 8517.
+Artifact updated to 1798460021-c2e1. Figma frames swapped to 51474:2 / 51474:1898, outlines on 5 도입 문의 buttons, screenshot checked (Figma snapshot uses the mouse caption).
