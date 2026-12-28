@@ -675,3 +675,4 @@ Agreed fixes made:
 Not taken: moving the phone hero paragraph above the buttons (KakaoWork order, r69 note placement settled); a dark pill for the phone slide-1 tray; 상태 탭 step swapping the table to 작업중 rows only (the demo shows the tab move, real filtering is the 작업 목록 scene); hero stage running past the fold at 1440x900; FAQ hairline at x=545.
 Still deferred: desktop 지연 and 출력 camera crops at the left edge; phone 타임테이블 card height.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8646.
+Artifact updated to 1798488736-5a65. Figma frames swapped to 51490:2 / 51490:1900, outlines on 4 도입 문의 buttons (pricing ones now filled white), screenshot checked.
