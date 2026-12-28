@@ -393,6 +393,10 @@ body.mo header .end .btn.sm.pri{visibility:hidden}
 .mm li a::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:1.8px 1.8px 0 0;transform:rotate(45deg);margin-right:4px}
 .mm li a:active{opacity:.6}
 .mm-cta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm-note{margin:auto 0 12px;font-size:14px;color:#6e6e73}
+.mm .mm-note+.mm-cta{margin-top:0}
+.mm li a.is-cur{color:var(--brand)}
+.mm li a.is-cur::after{border-color:var(--brand)}
 .mm-cta .btn{height:54px;width:100%;font-size:16px;font-weight:700;padding:0 8px}
 body.mo{overflow:hidden}
 .totop{display:grid;place-items:center;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:18;width:42px;height:42px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px -4px rgba(20,20,40,.25),0 0 0 1px var(--line);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background-color .15s}
@@ -466,7 +470,8 @@ body #steps .step[data-i="1"] .tbl tbody tr:has(.c-no) td{background:#fff4f4}}
 body #hs-1 .kp{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;row-gap:0}
 body #hs-1 .kp strong{font-size:18px;margin-top:4px}
 body #hs-1 .tbl tbody tr:has(.c-no) td{background:#fff4f4}
-body #hs-1 .pg>h4,body #hs-1 .pg>.sub{display:none}}
+body #hs-1 .pg>h4,body #hs-1 .pg>.sub{display:none}
+body #steps .step[data-i="1"] .pg>.live,body #hs-1 .pg>.live{margin-top:8px}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
 nav ul a{position:relative;transition:color .2s}
 nav ul a.is-cur{color:var(--ink)}
@@ -566,6 +571,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
 </header>
 <div class="mm" id="mm" hidden>
  <ul><li><a href="#features">기능</a></li><li><a href="#how">이용 방법</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#start">로그인</a></li></ul>
+ <p class="mm-note">카카오, Apple 계정으로 바로 시작할 수 있어요.</p>
  <div class="mm-cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
 </div>
 <a class="totop" id="totop" href="#top" aria-label="맨 위로"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -856,6 +862,6 @@ let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb')
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 <script>{const c=document.querySelector('.hero-top .cta'),e=document.querySelector('.btn.inv')?.parentElement;if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62&&!(innerWidth<=600&&e&&e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>62))};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
-<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
+<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));const M=[...document.querySelectorAll('.mm li a')];let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const h=k>=0?L[k].getAttribute('href'):null;M.forEach(a=>a.classList.toggle('is-cur',a.getAttribute('href')===h))};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
 </body>
 </html>
