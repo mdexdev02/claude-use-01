@@ -299,13 +299,52 @@ footer a:hover{color:#fff}
 }
 @media(max-width:480px){nav .end .sec{display:none}.cta .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.sso span{gap:8px}.sso .lg{width:18px;height:18px;flex:none}.sso .ap .lg{width:17px;height:17px;margin-top:-2px}
+.pv{background:var(--surf);border-radius:var(--r);padding:clamp(8px,1.2vw,16px)}
+.pv-h,.pv-r{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:clamp(16px,2.4vw,40px);align-items:center;padding:clamp(16px,1.8vw,24px) clamp(16px,2vw,28px)}
+.pv-h{font-size:14px;color:var(--mute);padding-block:12px 4px}
+.pv-r{border-top:1px solid var(--line)}.pv-h+.pv-r{border-top:0}
+.pv-r b{font-size:16px;font-weight:650}
+.pv-r p{color:var(--soft);font-size:16px;line-height:1.55}
+.pv-r .pv-a{background:var(--bg);color:var(--ink);font-size:clamp(17px,1.4vw,19px);font-weight:600;line-height:1.5;padding:16px 20px;border-radius:16px;margin:-6px 0}
+.dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(28px,3vw,44px);padding-bottom:clamp(8px,1vw,12px)}
+.dif h3{font-size:clamp(18px,1.5vw,21px);font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
+.dif p{color:var(--soft);font-size:15.5px;line-height:1.6;max-width:26em}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.flow li{border-top:2px solid var(--line);padding-top:20px;transition:border-color .25s}
+.flow li:first-child,.flow li:hover{border-color:var(--brand)}
+.flow b{display:block;font-size:clamp(19px,1.6vw,22px);font-weight:650;letter-spacing:-.02em;margin-bottom:8px}
+.flow p{color:var(--soft);font-size:15.5px;line-height:1.6}
+.scope{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(40px,4.4vw,64px)}
+.sc{background:var(--surf);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:8px}
+.sc h3{font-size:clamp(20px,1.8vw,26px);font-weight:650;letter-spacing:-.03em}
+.sc p{color:var(--soft);font-size:15.5px;line-height:1.6}
+.sc .chips{padding-top:16px;margin-top:auto}.sc .chips i{background:var(--bg)}
+.sc .link{margin-top:auto;align-self:flex-start}
+.faq{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;align-items:start}
+.faq h2{position:sticky;top:120px}
+.qa{grid-column:auto;border-top:1px solid var(--line)}
+.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.4vw,19px);font-weight:600;letter-spacing:-.015em;border-radius:12px;transition:background-color .15s,color .15s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 12px no-repeat;transition:transform .25s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa summary:hover{color:var(--brand)}
+.qa summary:active{opacity:.6}
+.qa summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.qa details p{color:var(--soft);font-size:16px;line-height:1.7;padding:0 4px 24px;max-width:38em}
+#why,#how,#faq{scroll-margin-top:24px}
+@media (max-width:1080px){.pv-h{display:none}.pv-r{grid-template-columns:minmax(0,1fr);gap:8px}.pv-r .pv-a{margin:4px 0 0}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.scope,.faq,.dif{grid-template-columns:minmax(0,1fr)}.faq{gap:24px}.faq h2{position:static}.dif{gap:24px}}
+@media (max-width:600px){.flow{grid-template-columns:minmax(0,1fr);row-gap:24px}.pv{padding:4px}.pv-r{padding:18px 16px}}
 </style>
 </head>
 <body>
 <header>
  <nav class="wrap" aria-label="주 메뉴">
   <a class="logo" href="#top" aria-label="Orbit 홈"><i></i>Orbit</a>
-  <ul><li><a href="#features">기능</a></li><li><a href="#start">도입</a></li></ul>
+  <ul><li><a href="#features">기능</a></li><li><a href="#how">이용 방법</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul>
   <div class="end"><a class="btn sm sec" href="#start">로그인</a><a class="btn sm pri" href="#start">무료로 시작하기</a></div>
  </nav>
 </header>
@@ -313,15 +352,31 @@ footer a:hover{color:#fff}
 <main id="top">
  <section class="hero">
   <div class="wrap hero-top">
-   <h1>현장 일정,<br>한 화면에서 끝냅니다.</h1>
+   <h1>설치·수리 현장 배정,<br>한 화면에서 끝냅니다.</h1>
    <div>
-    <p class="lede">기사 배정부터 일정 변경, 완료 확인까지. 전화와 메신저로 흩어져 있던 현장 업무를 웹 화면 하나로 모읍니다.</p>
-    <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#features">기능 보기</a></div>
+    <p class="lede">기사를 여럿 둔 설치·수리 업체 관리자를 위한 웹 서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저 대신 화면 하나에서 처리합니다.</p>
+    <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
     <p class="note">카카오, Apple 계정으로 바로 시작할 수 있어요.</p>
    </div>
   </div>
   <div class="wrap">
    <div class="stage"><div class="try"><p id="try-msg"></p><button class="pill" id="try-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>자동으로 보기</span></button></div><div class="fit" data-crop=".6565"><div class="scene" id="hero-scene"></div></div></div>
+  </div>
+ </section>
+
+ <section class="part" id="why">
+  <div class="wrap">
+   <div class="head">
+    <h2>전화로 돌리던 배정을,<br><span>화면에서 끝냅니다.</span></h2>
+    <p>일정이 바뀌면 전화를 돌리고, 늦는 현장은 물어봐야 알고, 정산 때는 메시지를 다시 뒤지던 일. Orbit에서는 같은 일이 이렇게 바뀝니다.</p>
+   </div>
+   <div class="pv" role="table" aria-label="지금까지와 Orbit 비교">
+    <div class="pv-h" role="row"><span role="columnheader">상황</span><span role="columnheader">지금까지</span><span role="columnheader">Orbit에서는</span></div>
+    <div class="pv-r" role="row"><b role="cell">일정 변경</b><p role="cell">기사마다 전화와 메시지로 다시 알립니다.</p><p role="cell" class="pv-a">블록을 옮기면 그 기사에게 변경 알림이 갑니다.</p></div>
+    <div class="pv-r" role="row"><b role="cell">지연 파악</b><p role="cell">현장에 전화해서 물어봐야 압니다.</p><p role="cell" class="pv-a">예정 시간을 넘긴 작업만 보드에서 붉게 보입니다.</p></div>
+    <div class="pv-r" role="row"><b role="cell">수락과 거절</b><p role="cell">답장을 하나씩 확인하고 다시 배정합니다.</p><p role="cell" class="pv-a">응답은 알림함에 쌓이고, 거절된 작업은 대기함으로 돌아옵니다.</p></div>
+    <div class="pv-r" role="row"><b role="cell">기록 정리</b><p role="cell">메시지와 엑셀을 다시 모아 정리합니다.</p><p role="cell" class="pv-a">작업 목록에서 거른 뒤 작업내역을 그대로 내보냅니다.</p></div>
+   </div>
   </div>
  </section>
 
@@ -340,6 +395,11 @@ footer a:hover{color:#fff}
  <section class="xtra">
   <div class="wrap">
    <h2 class="mh">알림부터 로그인까지,<br><span>필요한 만큼만.</span></h2>
+   <div class="dif">
+    <div><h3>설치 없이 웹에서</h3><p>관리자는 브라우저에서 바로 씁니다. 따로 깔아야 할 프로그램이 없습니다.</p></div>
+    <div><h3>화면마다 한 가지 일</h3><p>배정, 현황, 기록을 나눠 두어 처음 보는 직원도 헤매지 않습니다.</p></div>
+    <div><h3>어디서 보든 같은 숫자</h3><p>타임테이블, 보드, 목록의 상태와 건수가 늘 같은 값으로 맞춰집니다.</p></div>
+   </div>
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span id="ncount">새 알림 2</span></div>
@@ -351,8 +411,41 @@ footer a:hover{color:#fff}
      </div></article>
     <div class="col">
      <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="set"><div class="sr"><span>직원</span><div class="chips" aria-hidden="true"><i>김운영</i><i>박서준</i></div></div><div class="sr"><span>기사</span><div class="chips" aria-hidden="true"><i>김민수</i><i>최유나</i><i>이도윤</i><i>+4</i></div></div><div class="sr"><span>작업 유형</span><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></div></div></article>
-     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk">카카오로 시작</span><span class="ap">Apple로 시작</span><span class="cd">회사 코드 입력</span></div></article>
+     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사 코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk"><svg class="lg" viewBox="0 0 18 18" aria-hidden="true"><path fill="#000" d="M9 1.6C4.5 1.6.9 4.4.9 7.9c0 2.2 1.5 4.2 3.8 5.3l-.9 3.3c-.1.3.3.6.5.4l3.9-2.6c.3 0 .5.1.8.1 4.5 0 8.1-2.8 8.1-6.4S13.5 1.6 9 1.6z"/></svg>카카오 로그인</span><span class="ap"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Apple로 로그인</span><span class="cd">회사 코드 입력</span></div></article>
     </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="part" id="how">
+  <div class="wrap">
+   <div class="head">
+    <h2>가입부터 첫 배정까지,<br><span>네 단계.</span></h2>
+    <p>관리자 한 명이 바로 시작할 수 있는 순서입니다. 기사는 회사 코드만 있으면 같은 팀으로 들어옵니다.</p>
+   </div>
+   <ol class="flow">
+    <li><b>가입</b><p>카카오나 Apple 계정으로 가입합니다.</p></li>
+    <li><b>회사 만들기</b><p>회사 코드를 만들어 기사에게 알려 줍니다.</p></li>
+    <li><b>유형 설정</b><p>직원, 기사, 작업 유형을 등록합니다.</p></li>
+    <li><b>첫 배정</b><p>대기함에 작업을 올리고 빈 칸으로 끌어 놓습니다.</p></li>
+   </ol>
+   <div class="scope">
+    <article class="sc"><h3>포함된 기능</h3><p>가입하면 아래 기능을 모두 씁니다.</p><div class="chips" aria-label="포함된 기능"><i>타임테이블</i><i>진행 보드</i><i>작업 목록</i><i>알림함</i><i>유형 설정</i><i>작업내역 출력</i><i>카카오·Apple 로그인</i></div></article>
+    <article class="sc"><h3>요금</h3><p>무료로 시작할 수 있고, 팀 규모에 맞는 요금은 도입 상담에서 안내합니다.</p><a class="link" href="#start">도입 문의 ›</a></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="part" id="faq">
+  <div class="wrap faq">
+   <h2>자주 묻는<br><span>질문.</span></h2>
+   <div class="qa">
+    <details><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사 코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
+    <details><summary>설치해야 하는 프로그램이 있나요?</summary><p>없습니다. 관리자 화면은 웹 브라우저에서 바로 열립니다.</p></details>
+    <details><summary>일정을 바꾸면 기사는 어떻게 알게 되나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
+    <details><summary>기사가 작업을 거절하면 어떻게 되나요?</summary><p>거절된 작업은 대기함으로 돌아오고, 알림함에 사유와 함께 표시됩니다. 다른 기사의 빈 칸으로 다시 끌어 놓으면 됩니다.</p></details>
+    <details><summary>지난 작업 기록은 어떻게 정리하나요?</summary><p>작업 목록에서 상태, 기사, 유형, 기간, 등록자로 거른 뒤 작업내역을 내보내면 됩니다.</p></details>
+    <details><summary>요금은 어떻게 되나요?</summary><p>무료로 시작할 수 있습니다. 팀 규모에 맞는 요금은 도입 문의를 남겨 주시면 안내합니다.</p></details>
    </div>
   </div>
  </section>
@@ -361,7 +454,7 @@ footer a:hover{color:#fff}
   <div class="wrap close">
    <h2>오늘 일정부터<br><span>옮겨 보세요.</span></h2>
    <div>
-    <p>회사 코드를 만들고 기사를 초대하면 바로 쓸 수 있습니다. 설치할&nbsp;프로그램은 없습니다.</p>
+    <p>회사 코드를 만들고 기사를 초대하면 오늘 일정부터 옮길 수 있습니다. 궁금한 점은 도입 문의로 남겨 주세요.</p>
     <div class="cta" style="align-items:center;gap:10px"><a class="btn inv" href="#start">무료로 시작하기</a><a class="btn ghost" href="#start">도입 문의</a></div>
    </div>
   </div>
@@ -419,9 +512,9 @@ const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class=
 
 /* features */
 const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs span'],['.tb .ctl:not(.sp):not(.dk)','.band','.tb .sp']];
-const F=[['타임테이블','기사별 하루 일정을 시간 칸 위에서 봅니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
- ['진행 보드','오늘 손이 필요한 숫자만 크게 보여 줍니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
- ['작업 목록','모든 작업을 한 표에서 찾고 거릅니다.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 일곱 건의 표.']];
+const F=[['타임테이블','누가 언제 비는지 보고, 그 자리에서 배정합니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
+ ['진행 보드','오늘 손봐야 할 작업이 먼저 눈에 띕니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
+ ['작업 목록','지난 작업을 찾고 거르고 내보내기까지, 한 표에서.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 다섯 건의 표.']];
 const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,590],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392}];
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
