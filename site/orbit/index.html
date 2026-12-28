@@ -346,7 +346,7 @@ footer a:hover{color:#fff}
 
 .pv-h,.pv-r{grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.25fr)}
 .pv-r .pv-a{background:none;padding:0;margin:0;border-radius:0;font-size:clamp(17px,1.35vw,19px);font-weight:600;color:var(--ink);display:flex;gap:12px;align-items:baseline}
-.pv-r .pv-a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);transform:translateY(-2px)}
+.pv-r .pv-a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);transform:translateY(-2px);display:none}
 .pv-r p:not(.pv-a){color:var(--mute)}
 .flow li:first-child{border-color:var(--line)}.flow li:hover{border-color:var(--brand)}
 .sc{gap:10px}.sc-cta{margin-top:auto;padding-top:20px;gap:8px;flex-wrap:wrap}
@@ -453,7 +453,7 @@ body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-even
 @media (max-width:600px) and (pointer:coarse){.drop::after{content:"여기에 배정돼요"!important}}
 /* r72: differentiators on the card grid; one accent in the comparison (violet header, no dots); phone comparison titles lead */
 @media (min-width:1081px){body .dif{grid-template-columns:calc(((100% - 12px)*.6 - 12px)/2) calc(((100% - 12px)*.6 - 12px)/2) minmax(0,1fr);column-gap:12px}}
-@media (min-width:601px){.pv .pv-r .pv-a::before{display:none}}
+
 @media (max-width:600px){body .pv .pv-r b{font-size:18px;font-weight:700;margin-bottom:4px}}
 body .sc-cta .btn.sec{background:#fff;box-shadow:none}
 body .sc-cta .btn.sec:hover{background:#f7f7f9}
