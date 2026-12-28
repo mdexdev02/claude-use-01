@@ -596,3 +596,18 @@ Deferred: desktop board table text size at step 1, 지연 ring inset at step 2, 
 Rejected: mouse cursor replaced by a tap dot (the cursor belongs to the 자동으로 보기 demo).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8751.
 Artifact updated to 1798470728-e1d5. Figma frames swapped to 51480:2 / 51480:1898, outlines on 5 도입 문의 buttons, screenshot checked.
+
+## Round 68
+
+Time: 16:04 to 16:11
+Trigger: scheduled check-in.
+Changes before critics: [desktop] 진행 보드 지연 step frames 작업중-지연-완료 so the ring sits in the middle with tiles on both sides; 출력 step frames the toolbar's right controls (cpad 40): 작업내역 출력, its ring and toast read at table size, the table ends on a clean right edge. [phone] 알림함 거절 meta "이도윤 기사 · 사유: 일정 중복" so all three items are two lines (mobile 8751→8729).
+Critics (compare/r68): opus layout 86, typography 85, color 87, fidelity 88, staging 85, interaction 86. sonnet 81, 83, 84, 85, 79, 80.
+Agreed fixes made:
+- [phone] rings drawn inside their element (inset 2px): the 변경 block is no longer sliced by the time header and the 지연 ring no longer covers the KPI panel corner (opus 5, sonnet 2).
+- [phone] hero slide 2 KPI panel tighter (row gap 6, numbers 20px) so the first status row clears the fade.
+- [phone] closing band 도입 문의 outlined like every other secondary button.
+Checked, not a bug: the 변경 toast appears 0.3 to 0.9 s after the card scrolls in (present at 0.9 s).
+Deferred: 지연 shown in red on desktop (conflicts with the settled violet ring language), phone 작업 목록 filters in two rows, comparison column on a white inset, 간편 로그인 card spacing, desktop hero fold.
+Rejected: 네 단계 steps as grey tiles (r65 list, kept as the quiet block between card sections).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8729.
