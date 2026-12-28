@@ -612,3 +612,17 @@ Deferred: 지연 shown in red on desktop (conflicts with the settled violet ring
 Rejected: 네 단계 steps as grey tiles (r65 list, kept as the quiet block between card sections).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8729.
 Artifact updated to 1798474315-9072. Figma frames swapped to 51482:2 / 51482:1898, outlines on 6 도입 문의 buttons, screenshot checked (closing band secondary outlined).
+
+## Round 69
+
+Time: 17:04 to 17:11
+Trigger: scheduled check-in.
+Changes before critics: [all] 간편 로그인 card: description to the grey 가입 화면 panel 6→28px (same as 알림함). [phone] 작업 목록 card shows all five filters on two rows, so the 필터 point (상태, 기사, 유형, 기간, 등록자) matches the screen.
+First try also spaced 유형 설정 (p margin on every card); both critics flagged its gap (48px to the first row) so the margin now applies only before the login panel (:has(+.sso)); 유형 설정 back to 6px plus its 20px panel padding.
+Critics (compare/r69): opus layout 89, typography 88, color 89, fidelity 90, staging 87, interaction 87 (best so far on every dimension). sonnet 81, 83, 85, 90, 80, 83.
+Agreed fixes made:
+- [phone] 변경 toast kept inside the card crop (it ran 2px past the card edge into the right fade, which read as grey; both critics). Now ends about 40px inside.
+- [phone] "카카오, Apple 계정으로 바로 시작할 수 있어요." sits 12px under the hero buttons, before the description (opus).
+Checked, not a bug: slide 1's card shadow on slide 2 (slides already clip, overflow hidden on all three).
+Deferred: desktop nav current-section state, sticky FAQ heading with an inquiry line, desktop comparison header in violet, desktop hero fold ending on a whole row, phone filter ring spacing.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751 (see shoot line).

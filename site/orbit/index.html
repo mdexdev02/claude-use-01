@@ -452,9 +452,11 @@ body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-even
 @media (max-width:600px){#steps .step[data-i="0"] .tb .ctl.sp{display:none!important}}
 @media (max-width:600px) and (pointer:coarse){.drop::after{content:"여기에 배정돼요"!important}}
 /* r69: card description to panel gap 28px like 알림함; phone 작업 목록 card shows all five filters on two rows */
-article.card>p{margin-bottom:22px}
+article.card>p:has(+.sso){margin-bottom:22px}
 @media (max-width:600px){
 body #steps .step[data-i="2"] .tb{flex-wrap:wrap;row-gap:8px}
+body #steps .step[data-i="0"] .mt{margin-left:-40px}
+body .hero-top .note{order:-1;margin-top:12px}
 body #steps .step[data-i="2"] .tb .ctl:not(.dk){display:inline-flex}
 body #steps .step[data-i="2"] .tb .ctl.sp:not(.dk){margin-left:0}
 }
