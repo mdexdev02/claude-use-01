@@ -565,3 +565,4 @@ Agreed fixes made:
 Deferred: same zoom across the three desktop scenes (camera rework), phone feature cards with the three sub-points, row-boundary crops instead of fades, desktop hero ending above the fold, notification rows with the tag on its own line.
 Rejected: stronger dimming in the filter step (opus) vs less dimming (r63 sonnet): kept at .8 as a middle point; white counter pill (counter now sits in its own band).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8437.
+Artifact updated to 1798463568-e2f2. Figma frames swapped to 51476:2 / 51476:1896, outlines on 5 도입 문의 buttons, screenshot checked.
