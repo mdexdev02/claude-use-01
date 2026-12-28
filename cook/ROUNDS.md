@@ -626,3 +626,4 @@ Agreed fixes made:
 Checked, not a bug: slide 1's card shadow on slide 2 (slides already clip, overflow hidden on all three).
 Deferred: desktop nav current-section state, sticky FAQ heading with an inquiry line, desktop comparison header in violet, desktop hero fold ending on a whole row, phone filter ring spacing.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7347, mobile 8751 (see shoot line).
+Artifact updated to 1798477916-92f1. Figma frames swapped to 51484:2 / 51484:1899, outlines on 6 도입 문의 buttons, screenshot checked (login note under the phone buttons, five filters).
