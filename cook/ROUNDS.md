@@ -611,3 +611,4 @@ Checked, not a bug: the 변경 toast appears 0.3 to 0.9 s after the card scrolls
 Deferred: 지연 shown in red on desktop (conflicts with the settled violet ring language), phone 작업 목록 filters in two rows, comparison column on a white inset, 간편 로그인 card spacing, desktop hero fold.
 Rejected: 네 단계 steps as grey tiles (r65 list, kept as the quiet block between card sections).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7325, mobile 8729.
+Artifact updated to 1798474315-9072. Figma frames swapped to 51482:2 / 51482:1898, outlines on 6 도입 문의 buttons, screenshot checked (closing band secondary outlined).
