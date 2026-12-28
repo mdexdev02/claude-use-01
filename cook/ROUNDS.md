@@ -335,6 +335,6 @@ Critics r40 (opus / sonnet): layout 86/81, typography 84/83, color 89/85, fideli
 
 ## Round 41
 
-Time: 00:20 to 00:27 | total elapsed 7.2h
+Time: 00:18 to 00:21 | total elapsed 7.1h
 Changes: 히어로 넓은 화면의 "에어컨 설치" 카드를 오른쪽 어두운 대기함 막대에 44px 걸치게 놓음(대기함에서 꺼낸 카드로 읽힘, 점선 화살표가 거기서 빈 칸까지), 기능 소개 문단 16→16~18px, 줄간 1.65(히어로 본문과 같은 크기).
 Measured: 오류 0, 가로 스크롤 없음, 끌기/탭/자동 통과.
