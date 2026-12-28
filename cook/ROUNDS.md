@@ -676,3 +676,17 @@ Not taken: moving the phone hero paragraph above the buttons (KakaoWork order, r
 Still deferred: desktop 지연 and 출력 camera crops at the left edge; phone 타임테이블 card height.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8646.
 Artifact updated to 1798488736-5a65. Figma frames swapped to 51490:2 / 51490:1900, outlines on 4 도입 문의 buttons (pricing ones now filled white), screenshot checked.
+
+## Round 73
+
+Time: 21:04 to 21:11
+Trigger: scheduled check-in.
+Changes before critics: [desktop] camera '1-1' (지연) now frames the whole KPI panel like step 1 (['.kp',0,1,24,1]), with the tinted late row visible below the ringed tile; '2-2' (출력) frames the toolbar from its own left edge (['.tb .ctl',0,undefined,24]). No half-cut column, dropdown or name smear. Trade-off: smaller zoom in those two steps. [phone] 타임테이블 card height measured 643 vs 721/626 (진행 보드/작업 목록): solved by the r71 title removal, no change.
+Critics (compare/r73): opus layout 88, typography 87, color 89, fidelity 90, staging 87, interaction 86. sonnet 83, 85, 86, 89, 84, 85 (sonnet staging +5 and interaction +4 on r72).
+Agreed fixes made (both critics):
+- [phone] regression from r72: the comparison dot rule also hid the phone "Orbit에서는" label (same ::before). The rule is now desktop-only and the label is back.
+- [phone] 진행 보드 card: the late row 보일러 교체 is tinted #fff4f4, like the desktop hot row.
+- [phone] 작업 목록 card: the five filter chips get the inset violet ring, so the violet 필터 point has a target.
+- [phone] hero slides mask 18px at the gutters, so slide 1's card shadow no longer smudges the left edge of slide 2.
+Not taken: nav switch at 45% (r72 moved it from 40% to 30% on the other critic's note; flip-flop, settled at 30%); a bigger desktop H1 (80px); a fill animation on the 네 단계 rules; aligning the feature step rule with the mockup top; hiding the phone header pill over the closing band (deferred).
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
