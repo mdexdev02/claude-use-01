@@ -584,7 +584,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span id="ncount">새 알림 2</span></div>
       <div class="nt new" id="nnew"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요<span class="ns">에어컨 설치 · 오늘 11:00 - 13:00</span></div><small>방금</small></div>
       <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 · 10:30 - 12:00</span></div><small>12분 전</small></div>
-      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 · 일정 중복, 대기함으로 돌아감</span></div><small>25분 전</small></div>
+      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 · 사유: 일정 중복</span></div><small>25분 전</small></div>
       <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 · 09:00 - 10:00</span></div><small>40분 전</small></div>
       <div class="nt"><i style="background:#9a9aa3"></i><div><b>배정</b>강지호 기사님께 보일러 교체를 배정했어요<span class="ns">보일러 교체 · 10:30 - 12:00</span></div><small>1시간 전</small></div>
      </div></article>
@@ -718,7 +718,7 @@ const act=k=>{if(actK===k)return 0;const prev=ACT[actK],nx=ACT[k];prev&&prev.out
 let stw=0;const spotAt=(j,late)=>{si=j;if(late&&spot.classList.contains('o-mv')){spot.classList.add('o-snap');spot.classList.remove('o-mv');requestAnimationFrame(()=>requestAnimationFrame(()=>spot.classList.remove('o-snap')))}if(innerWidth>1080&&!late&&act(cur+'-'+j)){spot.classList.add('o-mv');clearTimeout(stw);stw=setTimeout(()=>{if(si===j)spotAt(j,1)},640)}const st=steps.children[cur];if(!st)return;[...st.querySelectorAll('li')].forEach((l,k)=>l.classList.toggle('at',k===j));st.style.setProperty('--p',((j+1)/3*100)+'%');
  const els=[...fs.querySelectorAll(SP[cur][j])].slice(0,(j===0&&cur===2)||(j===2&&cur===1)?5:1);if(!els.length||innerWidth<=1080){spot.classList.remove('on');return}
  if(spot.parentElement!==fs)fs.appendChild(spot);
- let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const CAM={'1-0':['.kp',0,1,24,1],'1-1':['.kp>div',0,3,24],'1-2':['.kp>div',0,3,24],'2-0':['.tbl th',0,5,24],'2-1':['.tbl th',0,5,24],'2-2':['.tb',0,1,24,1]},cm=CAM[cur+'-'+j];els.forEach(el=>{const[x,y]=off(el);x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+el.offsetWidth);y2=Math.max(y2,y+el.offsetHeight)});
+ let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const CAM={'1-0':['.kp',0,1,24,1],'1-1':['.kp>div',1,4,24],'1-2':['.kp>div',0,3,24],'2-0':['.tbl th',0,5,24],'2-1':['.tbl th',0,5,24],'2-2':['.tb .ctl',-3,undefined,40]},cm=CAM[cur+'-'+j];els.forEach(el=>{const[x,y]=off(el);x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+el.offsetWidth);y2=Math.max(y2,y+el.offsetHeight)});
  if(x2-x1<20){const c=(x1+x2)/2;x1=c-10;x2=c+10}
  const sx=[x1,y1,x2,y2];let cpad=32;if(cm){const ce=[...fs.querySelectorAll(cm[0])].slice(cm[1],cm[2]);if(ce.length){x1=1e9;x2=-1e9;ce.forEach(el=>{const[x]=off(el);x1=Math.min(x1,x);x2=Math.max(x2,x+el.offsetWidth)});cpad=cm[3];const L0=x1>=200?200:0;if(x1-L0<=cpad+48)x1=L0+cpad}}
  const pad=8,SL=Math.max(3,sx[0]-pad),ST=Math.max(3,sx[1]-pad);spot.style.left=SL+'px';spot.style.top=ST+'px';spot.style.width=Math.min(sx[2]+pad,fs.offsetWidth-3)-SL+'px';spot.style.height=Math.min(sx[3]+pad,677)-ST+'px';spot.classList.add('on');
