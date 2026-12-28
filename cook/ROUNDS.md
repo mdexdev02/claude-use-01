@@ -1150,3 +1150,12 @@ Owner's requests of this round, grouped, and what was done.
 - Known: section times in v5 are invented examples. "15학점 권장" is the average of 61 remaining credits over four semesters, not a school rule. Drag states, month and year to-do, search, empty, offline and loading screens exist only on v4.
 - Design system page: two rows of components overlapped on the graduation card since the planner summary was added. Moved apart.
 - Exports: 22 new v5 stills and about 90 refreshed v4 stills. Not refreshed, still the older look: opened side menu, island screens, egg screens, track comparison steps, roadmap fully open, loading overview, design system foundation and modal sheets.
+
+## Round 114 (2026-12-28) no middle dot
+
+- Owner: "이런 가운데 점있는거 앞으로 절대 쓰지마 지금 쓴것도 다 수정해". Replaced in every text on v4, v5 and the design system page, hidden layers included, about 1,650 texts, and in prototype actions, layer names and the v4 and v5 variable names.
+- Rule written in docs/design-system.md, "구분 기호": comma for lists, a bar between two different facts, a slash or no mark inside one name. The week label on home follows the owner's own edit, "2026년 2학기 - 15주차", on all home screens.
+- Kept: the dots that hide a password and list bullets. Pages v1 to v3 and their variables were not touched.
+- Checks: a scan of all text on the three pages found none left. Looked at the player for home, course info with its filter, the three open side menus and the map pin, and at stills of about 40 screens. No wrapped or overlapping line seen.
+- Exports: all 124 v4 and v5 stills taken again. Nine old stills removed because the screens they showed no longer exist in that form.
+- Not run: every prototype link again.
