@@ -436,6 +436,17 @@ header .end .btn.sm.pri{transition:opacity .2s,visibility .2s}
 body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-events:none}
 .pv .pv-r{padding:18px 20px;gap:4px}.pv .pv-r .pv-a{margin-top:4px}.pv .pv-r p:not(.pv-a)::before,.pv .pv-r .pv-a::before{margin-bottom:2px}
 }
+
+/* r66: phone feature cards list their three points; the ringed one is full ink. Notification tag on its own line */
+@media (max-width:600px){
+#steps .step .si ul{display:grid;gap:8px;margin:16px 0 0;font-size:14.5px;line-height:1.5;color:#6e6e73}
+#steps .step ul li{display:block;padding:0;border:0;opacity:1}
+#steps .step ul li::before{display:none}
+#steps .step ul b{color:var(--ink);font-weight:650;margin-right:6px}
+#steps .step[data-i="0"] li:nth-child(2),#steps .step[data-i="1"] li:nth-child(2),#steps .step[data-i="2"] li:nth-child(1){color:var(--ink)}
+#steps .step[data-i="0"] li:nth-child(2) b,#steps .step[data-i="1"] li:nth-child(2) b,#steps .step[data-i="2"] li:nth-child(1) b{color:#5b45f5}
+.nt b{display:block;font-size:13px;margin:0 0 2px}
+}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
