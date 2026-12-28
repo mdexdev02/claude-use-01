@@ -336,12 +336,21 @@ footer a:hover{color:#fff}
 .qa summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .qa details p{color:var(--soft);font-size:16px;line-height:1.7;padding:0 4px 24px;max-width:38em}
 #why,#how,#faq{scroll-margin-top:24px}
+#faq{padding-bottom:clamp(96px,10vw,148px)}
 
 .mt{box-shadow:0 6px 16px -6px rgba(20,20,40,.32),0 1px 3px rgba(20,20,40,.12)}
 .xtra{padding-block:clamp(80px,8vw,112px)}
 .close{grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
 .close p{font-size:clamp(16px,1.3vw,18px);line-height:1.65;max-width:34em;margin-bottom:28px}
 @media (min-width:1081px){.close p{text-wrap:balance}.close{justify-items:center;text-align:center;padding-block:clamp(112px,11vw,168px)}.close p{margin-inline:auto}.close .cta{justify-content:center}}
+
+.pv-h,.pv-r{grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.25fr)}
+.pv-r .pv-a{background:none;padding:0;margin:0;border-radius:0;font-size:clamp(17px,1.35vw,19px);font-weight:600;color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.pv-r .pv-a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);transform:translateY(-2px)}
+.pv-r p:not(.pv-a){color:var(--mute)}
+.flow li:first-child{border-color:var(--line)}.flow li:hover{border-color:var(--brand)}
+.sc{gap:10px}.sc-cta{margin-top:auto;padding-top:20px;gap:8px;flex-wrap:wrap}
+.faq h2{font-size:clamp(32px,3.6vw,52px)}
 @media (max-width:1080px){.pv-h{display:none}.pv-r{grid-template-columns:minmax(0,1fr);gap:8px}.pv-r .pv-a{margin:4px 0 0}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.scope,.faq,.dif{grid-template-columns:minmax(0,1fr)}.faq{gap:24px}.faq h2{position:static}.dif{gap:24px}}
 @media (max-width:600px){.flow{grid-template-columns:minmax(0,1fr);row-gap:24px}.pv{padding:4px}.pv-r{padding:18px 16px}}
 </style>
@@ -373,7 +382,7 @@ footer a:hover{color:#fff}
  <section class="part" id="why">
   <div class="wrap">
    <div class="head">
-    <h2>전화로 돌리던 배정을,<br><span>화면에서 끝냅니다.</span></h2>
+    <h2>전화로 돌리던 배정을,<br><span>끌어 놓기 한 번으로.</span></h2>
     <p>일정이 바뀌면 전화를 돌리고, 늦는 현장은 물어봐야 알고, 정산 때는 메시지를 다시 뒤지던 일. Orbit에서는 같은 일이 이렇게 바뀝니다.</p>
    </div>
    <div class="pv" role="table" aria-label="지금까지와 Orbit 비교">
@@ -437,16 +446,16 @@ footer a:hover{color:#fff}
    </ol>
    <div class="scope">
     <article class="sc"><h3>포함된 기능</h3><p>가입하면 아래 기능을 모두 씁니다.</p><div class="chips" aria-label="포함된 기능"><i>타임테이블</i><i>진행 보드</i><i>작업 목록</i><i>알림함</i><i>유형 설정</i><i>작업내역 출력</i><i>카카오·Apple 로그인</i></div></article>
-    <article class="sc"><h3>요금</h3><p>무료로 시작할 수 있고, 팀 규모에 맞는 요금은 도입 상담에서 안내합니다.</p><a class="link" href="#start">도입 문의 ›</a></article>
+    <article class="sc"><h3>요금</h3><p>무료로 시작할 수 있고, 팀 규모에 맞는 요금은 도입 상담에서 안내합니다.</p><div class="cta sc-cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div></article>
    </div>
   </div>
  </section>
 
  <section class="part" id="faq">
   <div class="wrap faq">
-   <h2>자주 묻는<br><span>질문.</span></h2>
+   <h2>자주 묻는 질문.</h2>
    <div class="qa">
-    <details><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사 코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
+    <details open><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사 코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
     <details><summary>설치해야 하는 프로그램이 있나요?</summary><p>없습니다. 관리자 화면은 웹 브라우저에서 바로 열립니다.</p></details>
     <details><summary>일정을 바꾸면 기사는 어떻게 알게 되나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
     <details><summary>기사가 작업을 거절하면 어떻게 되나요?</summary><p>거절된 작업은 대기함으로 돌아오고, 알림함에 사유와 함께 표시됩니다. 다른 기사의 빈 칸으로 다시 끌어 놓으면 됩니다.</p></details>
@@ -521,7 +530,7 @@ const SP=[['.rail','.gr .blk','.now'],['.kp','.kp .late','.tabs span'],['.tb .ct
 const F=[['타임테이블','누가 언제 비는지 보고, 그 자리에서 배정합니다.',[['배정','대기함의 작업을 빈 칸으로 끌어 놓기'],['변경','블록을 옮기면 기사에게 바로 알림'],['확인','지금 시각 선으로 늦어지는 작업 확인']],()=>timetable(false),'타임테이블 화면. 기사 일곱 명의 오늘 작업 블록이 09시부터 17시 칸 위에 놓여 있다.'],
  ['진행 보드','오늘 손봐야 할 작업이 먼저 눈에 띕니다.',[['총 작업','24건 중 작업중 8, 완료 10'],['지연','예정 시간을 넘기면 그 카드만 붉게'],['상태 탭','배정됨, 작업전, 작업중, 완료로 나눠 보기']],board,'진행 보드 화면. 총 작업 24건, 작업중 8건, 지연 1건, 완료 10건 카드와 작업 상태 표.'],
  ['작업 목록','지난 작업을 찾고 거르고 내보내기까지, 한 표에서.',[['필터','상태, 기사, 유형, 기간, 등록자'],['대기함 띠','남은 작업과 거절된 작업을 맨 위에'],['출력','작업내역을 그대로 내보내기']],list,'작업 목록 화면. 필터 다섯 개와 대기함 띠, 작업 다섯 건의 표.']];
-const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,440,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,590],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392}];
+const VIEW=[{dsw:1280,d:[0,0,1280,680],p:[0,0,404,560],sw:440},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,590],sw:392},{dsw:1280,d:[0,0,1280,680],p:[0,0,392,522],sw:392}];
 const steps=$('steps'),fs=$('feat-scene');
 steps.innerHTML=F.map(([t,d,l],i)=>`<div class="step ${i?'':'on'}" data-i="${i}"><div class="si"><button class="k" type="button" aria-controls="feat-scene"><h3>${t}</h3></button><p>${d}</p><ul>${l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div><div class="mst stage"><div class="fit" data-main="1" data-key="${i}"><div class="scene" role="img" aria-label="${F[i][4]}">${F[i][3]()}</div></div></div></div>`).join('');
 let cur=-1;
