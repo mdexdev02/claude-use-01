@@ -451,6 +451,10 @@ body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-even
 .dif>div{border-left-color:#dcdce2!important}.dif>div:first-child{border-left-color:var(--brand)!important}
 @media (max-width:600px){#steps .step[data-i="0"] .tb .ctl.sp{display:none!important}}
 @media (max-width:600px) and (pointer:coarse){.drop::after{content:"여기에 배정돼요"!important}}
+/* r72: differentiators on the card grid; one accent in the comparison (violet header, no dots); phone comparison titles lead */
+@media (min-width:1081px){body .dif{grid-template-columns:calc(((100% - 12px)*.6 - 12px)/2) calc(((100% - 12px)*.6 - 12px)/2) minmax(0,1fr);column-gap:12px}}
+.pv .pv-r .pv-a::before{display:none}
+@media (max-width:600px){body .pv .pv-r b{font-size:18px;font-weight:700;margin-bottom:4px}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
 nav ul a{position:relative;transition:color .2s}
 nav ul a.is-cur{color:var(--ink)}
