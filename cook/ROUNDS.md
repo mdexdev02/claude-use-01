@@ -441,3 +441,11 @@ Critics (compare/r54, phone tour added as ptour00-11): opus layout 85, typograph
 Agreed fixes made: [desktop] 진행 보드 장면을 KPI 앞 세 칸에 맞춰 확대(본문 글자가 커짐), 작업 목록 장면은 도구줄 전체가 보이게(작업내역 출력, 새 작업 등록이 더는 잘리지 않음). 실제 화면처럼 보드 날짜 줄 오른쪽에 "연결 끊김 안내" 추가. [phone] 첫 화면의 안내 문구와 자동으로 보기 버튼을 한 줄로, 데모를 다시 .66으로(끌어 놓을 빈 칸이 가림막 위로 완전히 보임, 버튼 아래 757px로 첫 화면 안). 기능 카드 셋 모두 연보라 색(비교·FAQ 회색 카드와 구분). 비교 카드 글자와 여백 축소. 알림함은 휴대폰에서 세 건만. 모바일 높이 8497→8106.
 Rejected: 포함된 기능 카드와 요금 삭제(사용자 체크리스트의 진행 과정·범위·요금 항목), 자동으로 보기 라벨 숨기기(버튼이 "다시 해 보기"로 바뀌므로 글자가 필요), 휴대폰 목업의 브라우저 바 제거(데스크톱과 같은 장치 언어 유지), 작업 목록 sticky 위치 변경(tour04는 구간이 끝나며 풀리는 순간).
 Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 높이 7277 그대로.
+
+## Round 55
+
+Time: 06:21 to 06:22 | total elapsed 12.5h
+Trigger: scheduled check-in (written for r54, which was already done; ran as r55).
+Change: [desktop/phone] 작업 목록 목업을 5행에서 8행으로(식기세척기 설치 작업중, 정수기 점검 완료, 에어컨 수리 배정됨 추가), "24건 중 8건 표시", 페이지 번호 1-3(24÷8=3, 이전엔 1-5로 숫자가 안 맞았음). 페이지 번호 아래 약 120px 빈 공간이 표로 채워짐. 필터 장면은 여전히 "등록 상태 2건 표시"로 맞음.
+Critics: not run this round (r54 critics ran 50분 전, change is one table). Next round runs them.
+Measured: 오류 0(acts 포함), 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자동/탭 통과, 데스크톱 높이 7277.
