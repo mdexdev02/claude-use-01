@@ -20,7 +20,7 @@ PC 화면을 폭에 맞춰 줄여 보여 줍니다. 오른쪽 아래 돋보기�
 터미널에 한 줄을 붙여넣습니다. Node.js와 Git이 있어야 합니다.
 
 ```bash
-git clone -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git hansungit ; node hansungit/prototype/deploy.mjs
+git clone --depth 1 --filter=blob:none --sparse -b claude/eager-rubin-gopicz https://github.com/mdexdev02/claude-use-01.git hansungit ; git -C hansungit sparse-checkout set prototype ; node hansungit/prototype/deploy.mjs
 ```
 
 `deploy.mjs`가 로그인, 프로젝트 만들기, 잠금, 올리기를 차례로 합니다. 잠금(Vercel Authentication, 모든 배포)이 켜지지 않으면 올리지 않습니다. 고친 뒤 다시 올릴 때는 `git -C hansungit pull ; node hansungit/prototype/deploy.mjs`를 씁니다.
