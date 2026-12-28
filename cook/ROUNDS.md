@@ -535,3 +535,4 @@ Already present (critic claim rejected): 작업내역 출력 button with the rin
 Critics (compare/r63, rendered with the header bug): opus layout 79, typography 80, color 83, fidelity 85, staging 80, interaction 78. sonnet 70, 82, 84, 85, 76, 80.
 Deferred: phone Korean lines breaking short (text-wrap:balance on FAQ), 자동으로 보기 pill smaller on phone, 지연 row and table opacity on desktop.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
+Artifact updated to 1798456579-3a73. Figma frames swapped to 51472:2 / 51472:1894, outlines on 5 도입 문의 buttons, screenshot checked.
