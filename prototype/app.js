@@ -86,7 +86,7 @@
   const el = (cls, css) => { const e = document.createElement('div'); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; };
 
   /* 첫 화면들의 바다 그림은 잘라 두지 않고 창 끝까지 이어 보이게 */
-  const o1440 = e => !RAW && cur && SC[cur].hero && parseFloat(e.style.width) >= 1440;
+  const o1440 = e => { const w = e.style.width; return !RAW && cur && SC[cur].hero && parseFloat(w) * (w.endsWith('%') ? 14.4 : 1) >= 1439; };
   function paint(e, f, use) {
     const css = [];
     let over = false;
@@ -101,7 +101,7 @@
           g.style.cssText = `object-fit:cover;left:${-x / a * 100}%;top:${-y / d * 100}%;width:${100 / a}%;height:${100 / d}%`;
         } else if (p[3] === 'FIT') g.style.objectFit = 'contain';
         else if (w.className === 'im big') {
-          const [iw, ih] = D.IM[p[1]], W = parseFloat(e.style.width), H = parseFloat(e.style.height), k = Math.max(W / iw, H / ih);
+          const [iw, ih] = D.IM[p[1]], pc = (v, t) => parseFloat(v) * (v.endsWith('%') ? t / 100 : 1), W = pc(e.style.width, 1440), H = pc(e.style.height, 900), k = Math.max(W / iw, H / ih);
           g.style.cssText = `left:${(W - iw * k) / 2}px;top:${(H - ih * k) / 2}px;width:${iw * k}px;height:${ih * k}px`;
         }
         w.append(g); e.append(w);
@@ -178,6 +178,10 @@
   const isShell = o => o._sh === undefined ? (o._sh = !!(o.w === 1440 && o.c && o.c.some(k => N[k].ab && N[k].h === 72 && N[k].w === 1440))) : o._sh;
   /* 지도는 카드 너비만큼 통째로 커짐 */
   const isMap = o => o.w > 400 && !!(o.c && o.c.some(k => N[k].c && N[k].c.some(q => N[q].f && N[q].f[0] && N[q].f[0][1] === '76b53d09')));
+  /* 왼쪽 메뉴를 접으면 본문이 그만큼 왼쪽으로 */
+  const RAIL = '1170:60098', SLIDE = 172;
+  const hasRail = o => o._rl === undefined ? (o._rl = !!(o.l && o.c && o.c.some(k => N[k].vb === RAIL))) : o._rl;
+  const slide = e => { const { o, sc } = e._fd, on = val(RAIL, sc); e.style.paddingLeft = px((o.l[4] < 248 ? o.l[4] + SLIDE : o.l[4]) - (on ? SLIDE : 0)); for (const k of e.children) if (k._r && N[k._r.i].fs) k.style.translate = on ? px(N[k._r.i].fs) : ''; };
   function wide(o, po, css, root, path) {
     const deep = path.split('.').length;
     if (isShell(o)) css.push('width:100%', 'height:auto', 'min-height:var(--vh)');
@@ -187,6 +191,8 @@
       else if (o.ab && o.w >= 1440 && o.h >= po.h - 1) css.push(o.k === 'R' ? 'left:0;right:0;width:auto;top:0;bottom:0;height:auto' : `position:${FIXED};left:0;right:0;top:0;bottom:0;width:auto;height:auto;overflow:auto`);
       else if (!o.ab && o.z && o.z[1] !== 1 && o.h > 600 && po.h <= 900) css.push(`height:calc(var(--vh) - ${px(po.h - o.h)})`, 'min-height:600px');
     }
+    /* 첫 화면들의 위아래 어두운 그라디언트는 그림과 함께 창 끝까지 */
+    if (SC[cur].hero && path[0] === 's' && o.k === 'R' && o.w === 1440 && o.f && o.f.every(p => p[0] === 'l')) css.push('left:-1200px;right:auto;width:3840px');
     /* 화면을 덮는 메뉴 판 */
     if (deep === 2 && path[0] === 'p' && po.w === 1440) {
       if (o.y + o.h === 900) css.push('bottom:0;height:auto');
@@ -208,10 +214,17 @@
   /* 오래된 사파리는 zoom을 건 요소의 크기를 줄이기 전 값으로 알려 준다 */
   const OLDZOOM = (() => { const t = el('', 'position:absolute;width:100px;height:1px;zoom:.5'); document.body.append(t); const w = t.getBoundingClientRect().width; t.remove(); return w > 75; })();
   const rect = e => { const b = e.getBoundingClientRect(), k = OLDZOOM ? zoom : 1; return { top: b.top * k, bottom: b.bottom * k, width: b.width * k }; };
-  const popFit = p => { if (PHONE && !p.full) p.e.style.zoom = Math.min(1, (document.documentElement.clientWidth - 24) / SC[p.id].w) * p.big; };
+  /* 휴대폰을 눕혔을 때 카메라 쪽 여백: 그림 화면은 끝까지 채우고 나머지는 비켜 둔다 */
+  const notch = el('', 'position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)');
+  if (PHONE) document.body.append(notch);
+  const safe = () => { const c = getComputedStyle(notch); return PHONE ? [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0] : [0, 0]; };
+  let gapL = 0;
+  const popFit = p => { if (PHONE && !p.full) { const [l, r] = safe(); p.e.style.zoom = Math.min(1, (document.documentElement.clientWidth - l - r - 24) / SC[p.id].w) * p.big; } };
   function fit() {
     if (RAW) return;
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight, hero = cur && SC[cur].hero;
+    const hero = cur && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
+    const vw = document.documentElement.clientWidth - l - r0, vh = window.innerHeight;
+    if (PHONE) document.body.style.margin = `0 ${r0}px 0 ${gapL = l}px`;
     zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / 1440 : vw > 1920 ? vw / 1920 : 1;
     const r = document.documentElement.style;
     let tall = vh / zoom;
@@ -375,6 +388,7 @@
         });
       }
     }
+    if (!RAW && hasRail(o)) { e._fd = { o, sc: sc2 }; e.classList.add('rail'); slide(e); }
     if (gloss) {
       /* 반투명 유리 카드: 뒤에 깔린 그림자가 비치고 안쪽 빛이 글자 위에 얹힘 */
       const back = el('im');
@@ -398,6 +412,8 @@
       if (ints.some(q => q[0] === 'ON_DRAG')) out.classList.add('drag');
       for (const q of ints) if (q[0] === 'AFTER_DELAY' && q[2] >= .01) setTimeout(() => { if (out.isConnected) run(q[1], out); }, q[2] * 1000);
     }
+    /* 머리줄, 메뉴, 펼친 목록은 본문 위 */
+    if (!RAW && po && o.ab && hasRail(po) && o.fs !== -86 && !(o.w >= 1440 && o.h > 72)) out.style.zIndex = 20;
     out._r = { i, i0, path, po, sc, root, dep, ints, want: o._want, grp };
     P.set(path, out);
     return out;
@@ -415,6 +431,7 @@
     const act = document.activeElement && document.activeElement._r && e.contains(document.activeElement) ? document.activeElement._r.path : null;
     const n = R(r.i0, r.path, r.po, r.sc, r.root);
     if (e.style && e.style.zIndex && n.style) n.style.zIndex = e.style.zIndex;
+    else if (n.style && r.po && r.po.rz && !n.style.zIndex) n.style.zIndex = r.po.c.length - +r.path.split('.').pop();
     if (e.classList && e.classList.contains('flow') && n.classList) n.classList.add('flow');
     e.replaceWith(n);
     place(n);
@@ -434,6 +451,7 @@
       }
     };
     walk(stage); walk(layer);
+    if (hit(RAIL, ch)) { document.querySelectorAll('.rail').forEach(slide); fit(); }
   }
   const hit = (id, ch) => {
     if (ch.has(id)) return true;
@@ -646,7 +664,7 @@
   function zoomTo(to, x, y, x2 = x, y2 = y) {
     to = Math.min(Math.max(to, 1), Math.max(BIG() * 1.6, 3));
     if (to < 1.08) to = 1;
-    const k = to / big, sx = (window.scrollX + x) * k - x2, sy = (window.scrollY + y) * k - y2;
+    const k = to / big, sx = (window.scrollX + x - gapL) * k + gapL - x2, sy = (window.scrollY + y) * k - y2;
     big = to;
     fit();
     window.scrollTo(sx, sy);
@@ -671,7 +689,7 @@
       e.preventDefault(); release(); down = null; skip = true;
       const p = pops[pops.length - 1], a = mid(e.touches), pop = p && !p.full ? p : null;
       g = { a, b: a, k: 1, pop, t: pop ? pop.e : document.body };
-      const o = pop ? pop.e.getBoundingClientRect() : { left: -window.scrollX, top: -window.scrollY };
+      const o = g.t.getBoundingClientRect();
       g.t.style.transformOrigin = pop ? '50% 50%' : `${a.x - o.left}px ${a.y - o.top}px`;
     }, { passive: false });
     document.addEventListener('touchmove', e => {
