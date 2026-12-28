@@ -657,3 +657,4 @@ Agreed fixes made:
 Settled after flip-flopping critics (r68 sonnet two rows, r70/r71 opus one row): the phone 작업 목록 card keeps two filter rows with 작업내역 출력 right-aligned; all five filters named in the card point are visible. Added to the rejected list.
 Deferred: comparison column emphasis (dot plus violet header), phone comparison card titles 18px, desktop camera crops at the left edge in the 지연 and 출력 steps, differentiator columns on the card grid, phone 타임테이블 card height.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8767.
+Artifact updated to 1798485129-b3e4. Figma frames swapped to 51488:2 / 51488:1899, outlines on 6 도입 문의 buttons, screenshot checked (phone card mocks without the in-app title).
