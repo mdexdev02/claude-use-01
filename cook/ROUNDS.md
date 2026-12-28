@@ -402,7 +402,7 @@ Measured: 오류 0, 가로 스크롤 없음(T1 820, M1 390), 끌기/리셋/자�
 
 ## Round 50
 
-Time: 03:34 to 03:58 | total elapsed 10.7h
+Time: 03:34 to 03:41 | total elapsed 10.4h
 Critics (r50, new sections included): opus layout 84, typography 82, color 85, fidelity 83, staging 80, interaction 80. sonnet 70, 77, 79, 76, 70, 72.
 Changes: FAQ 아래 여백이 0이라 검은 띠에 붙어 있던 것 수정(padding-bottom clamp(96px,10vw,148px), sonnet 지적). 비교 표 "Orbit에서는" 칸의 흰 알약 네 개가 무거운 버튼처럼 보여(두 critic 공통) 보라 점 + 17-19px 600 글자로 바꾸고 결과 칸을 왼쪽으로 당김. 비교 섹션 제목 둘째 줄이 첫 화면 "한 화면에서 끝냅니다"와 겹쳐 "끌어 놓기 한 번으로."로 변경. 네 단계의 첫 줄만 보라색이라 멈춘 진행 표시처럼 읽혀 모두 같은 회색 선으로, hover만 보라. 요금 카드의 작은 글자 링크를 무료로 시작하기/도입 문의 버튼 두 개로. FAQ 제목 한 줄, 첫 질문 기본 펼침. 휴대폰 타임테이블 목업 배율 0.81→0.89(오른쪽 36px를 잘라 흐리게).
 Rejected: 단계 숫자 1-4/01-04(두 critic 제안, 금지 목록의 숫자 카운터). 차별점 세 줄 삭제(sonnet 제안, 사용자가 차별점을 적으라고 함). 휴대폰 첫 화면 목업 확대(시도했으나 끌어야 할 작업 카드가 오른쪽에서 잘려 되돌림).
