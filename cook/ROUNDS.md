@@ -524,3 +524,14 @@ Agreed fixes made (both critics):
 Rejected: "ptour00 starts at 3/3" (the harness had swiped to 3/3 before the tour; a fresh load starts at 1/3). Solid header on desktop and table zoom on desktop feature scenes deferred (camera work).
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass, back-to-top hidden on scroll down, shown on scroll up. Desktop 7325, mobile 8469.
 Artifact updated to 1798453121-6dab. Figma frames swapped to 51470:2 / 51470:1898, outlines on 5 도입 문의 buttons, screenshot checked.
+
+## Round 63
+
+Time: 11:10 to 11:15
+Trigger: scheduled check-in.
+Changes: [desktop] header solid white (no blur smudges), 1px #EDEDF0 line once scrolled, navy solid over the closing band. [desktop] board/jobs table text in the sticky scenes 12.5→15px (th 14px), about 13px on screen. [phone] 작업 목록 card toolbar shows 작업내역 출력 instead of 새 작업 등록, matching the "내보내기" copy.
+Bug found by both critics and fixed: the scrolled-header class name "sc" collided with the existing .sc card style (grey slab, 144px tall, rounded). Renamed to "hdl"; verified 72px desktop / 60px phone, radius 0, white.
+Already present (critic claim rejected): 작업내역 출력 button with the ring at the desktop 출력 step (acts.png).
+Critics (compare/r63, rendered with the header bug): opus layout 79, typography 80, color 83, fidelity 85, staging 80, interaction 78. sonnet 70, 82, 84, 85, 76, 80.
+Deferred: phone Korean lines breaking short (text-wrap:balance on FAQ), 자동으로 보기 pill smaller on phone, 지연 row and table opacity on desktop.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
