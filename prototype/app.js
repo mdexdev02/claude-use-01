@@ -599,7 +599,7 @@
     release(); down = null;
     if (e.button || !d || skip) { skip = false; return; }
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
-    const hit = press(document.elementFromPoint(e.clientX, e.clientY));
+    const hit = press(e.pointerType === 'touch' ? near(e.clientX, e.clientY) : document.elementFromPoint(e.clientX, e.clientY));
     if (e.pointerType === 'touch' && !hit) hover(document.elementFromPoint(e.clientX, e.clientY));
     if (PHONE) {
       /* 빈 곳을 두 번 두드리면 그 자리를 키우거나 되돌림 */
@@ -609,6 +609,17 @@
     if (e.pointerType === 'mouse') hover(document.elementFromPoint(e.clientX, e.clientY));
   });
   document.addEventListener('pointercancel', () => { release(); down = null; skip = false; });
+  /* 손가락으로 눌렀을 때 12px 안에 아주 작은 버튼(눈, 닫기)이 있으면 그 버튼으로 봄 */
+  function near(x, y) {
+    const t = document.elementFromPoint(x, y), of = n => n && chain(n).find(k => has(k, 'ON_CLICK')), me = of(t);
+    const tiny = n => { const r = n.getBoundingClientRect(); return r.width < 28 && r.height < 28; };
+    if (me && tiny(me)) return t;
+    for (const d of [6, 12]) for (let i = 0; i < 8; i++) {
+      const n = document.elementFromPoint(x + d * Math.cos(i * Math.PI / 4), y + d * Math.sin(i * Math.PI / 4)), q = of(n);
+      if (q && q !== me && tiny(q) && (!me || me.contains(q))) return n;
+    }
+    return t;
+  }
   function press(t) {
     if (t && t.classList.contains('pop') && !t.classList.contains('full')) return shut();
     const q = chain(t).find(k => has(k, 'ON_CLICK'));

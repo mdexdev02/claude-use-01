@@ -1212,3 +1212,12 @@ Owner's requests of this round, grouped, and what was done.
 - Pass, emulated phone 390 x 760 and 844 x 330: login typing, menu, side panel, back, course popup, pinch on page and popup, double tap. 1440 desktop unchanged.
 - Not run: a real iPhone or Android phone, drag in the planner by touch, the Vercel upload itself (needs the owner's login). The deploy script was run only against a stand-in for the Vercel tool.
 - Known: the phone view is the desktop design zoomed, not a phone layout.
+
+## Round 119 (2026-12-28), 로그인 비밀번호 보기
+
+- 사용자 말: "로그인할때 눈킬때 비번 안보임 이거 고쳐"
+- 원인: 웹으로 옮길 때 컴포넌트 글자 속성에 연결된 변수 33곳이 빠짐. 눈 아이콘은 바뀌는데 비밀번호 글자는 점 그대로였음. Figma 파일의 연결은 정상이라 고치지 않음.
+- 고침: 비밀번호 3화면(입력 중, 입력 완료, 오류), 강의 정보 필터 칩 6개(3화면)와 더 보기 버튼, 시설 검색창 글자를 변수에 다시 연결. TO-DO 장소 글자 8곳은 바꾸는 동작이 없어 그대로 둠.
+- 추가: 휴대폰에서 28px보다 작은 버튼은 손가락이 12px 안으로 빗나가도 눌리게 함.
+- 확인: 비밀번호 3화면을 PC 1440, 휴대폰 크기 390과 844에서 켬, 끔, 켬. 필터 5개 고르기(PC). 메뉴, 팝업, 뒤로 가기, 확대는 전에 쓰던 검사를 다시 실행.
+- 하지 않은 확인: 실제 휴대폰, 시설 검색창과 더 보기 버튼의 글자 바뀜.
