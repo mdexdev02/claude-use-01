@@ -427,6 +427,15 @@ header.dk .mb:hover{background:rgba(255,255,255,.1)}
 /* r64: phone lines fill the card, smaller play pill */
 @media (max-width:600px){.qa summary,.close p{text-wrap:wrap}.dif p,.qa details p{max-width:none}
 .hero .try .pill{height:32px;padding:0 12px 0 10px;font-size:13px;font-weight:600;gap:5px}.hero .try .pill svg{width:10px;height:10px}}
+
+/* r65: header CTA waits for the hero buttons on phone, darker 지금까지 text, tighter phone comparison, help link clear of the ring */
+.pv .pv-r p:not(.pv-a){color:#6e6e73}
+.live .dc{transform:translateY(-4px)}
+@media (max-width:600px){
+header .end .btn.sm.pri{transition:opacity .2s,visibility .2s}
+body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-events:none}
+.pv .pv-r{padding:18px 20px;gap:4px}.pv .pv-r .pv-a{margin-top:4px}.pv .pv-r p:not(.pv-a)::before,.pv .pv-r .pv-a::before{margin-bottom:2px}
+}
 /* 진행 보드 KPI: one grey panel, four columns (user's screen, 2026-12-28) */
 .kp{gap:0;background:#f1f1f4;border-radius:14px;padding:18px 0 20px;margin-bottom:24px}
 .kp div{background:none;border-radius:10px;padding:4px 22px;font-size:13.5px;font-weight:500;color:#3d3d45}
@@ -783,5 +792,6 @@ let q=0;t.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;
 let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb');if(!b)return;const i=Math.max(0,Math.min(L-1,(tg??at())+ +b.dataset.d));tg=i;clearTimeout(tt);tt=setTimeout(()=>tg=null,700);t.scrollTo({left:i*(t.clientWidth-48+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
+<script>{const c=document.querySelector('.hero-top .cta');if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
 </body>
 </html>
