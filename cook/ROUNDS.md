@@ -658,3 +658,20 @@ Settled after flip-flopping critics (r68 sonnet two rows, r70/r71 opus one row):
 Deferred: comparison column emphasis (dot plus violet header), phone comparison card titles 18px, desktop camera crops at the left edge in the 지연 and 출력 steps, differentiator columns on the card grid, phone 타임테이블 card height.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8767.
 Artifact updated to 1798485129-b3e4. Figma frames swapped to 51488:2 / 51488:1899, outlines on 6 도입 문의 buttons, screenshot checked (phone card mocks without the in-app title).
+
+## Round 72
+
+Time: 20:05 to 20:11
+Trigger: scheduled check-in.
+Changes before critics: [desktop] differentiator columns on the card grid (64/412/760, the third starts at the right card's edge); comparison Orbit에서는 column keeps only the violet header (row dots removed). [phone] comparison card titles 18px/700 so each card has a clear top.
+Critics (compare/r72): opus layout 88, typography 87, color 89, fidelity 89, staging 87, interaction 87. sonnet 81, 83, 85, 89, 79, 81.
+Agreed fixes made:
+- [phone] FAQ question "일정이 바뀌면 기사는 어떻게 아나요?" (was two lines; all six rows now 71px).
+- [phone] 포함된 기능 chip padding 9px: two rows of four and three, 카카오·Apple 로그인 no longer alone.
+- [all] pricing 도입 문의 white fill, no outline (the outline vanished on the grey card).
+- [desktop] comparison row hairlines inset to the text edge.
+- [desktop] differentiator text max-width 340px so the three blocks wrap alike.
+- [desktop] nav scroll spy switch point 30% of the viewport (was 40%; 자주 묻는 질문 lit while the cards still filled the top).
+Not taken: moving the phone hero paragraph above the buttons (KakaoWork order, r69 note placement settled); a dark pill for the phone slide-1 tray; 상태 탭 step swapping the table to 작업중 rows only (the demo shows the tab move, real filtering is the 작업 목록 scene); hero stage running past the fold at 1440x900; FAQ hairline at x=545.
+Still deferred: desktop 지연 and 출력 camera crops at the left edge; phone 타임테이블 card height.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8646.

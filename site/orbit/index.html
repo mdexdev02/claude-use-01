@@ -455,6 +455,11 @@ body:not(.hcta) header .end .btn.sm.pri{opacity:0;visibility:hidden;pointer-even
 @media (min-width:1081px){body .dif{grid-template-columns:calc(((100% - 12px)*.6 - 12px)/2) calc(((100% - 12px)*.6 - 12px)/2) minmax(0,1fr);column-gap:12px}}
 .pv .pv-r .pv-a::before{display:none}
 @media (max-width:600px){body .pv .pv-r b{font-size:18px;font-weight:700;margin-bottom:4px}}
+body .sc-cta .btn.sec{background:#fff;box-shadow:none}
+body .sc-cta .btn.sec:hover{background:#f7f7f9}
+@media (max-width:600px){body .sc .chips i{padding:0 9px!important}}
+@media (min-width:601px){body .pv .pv-h,body .pv .pv-r{margin-inline:clamp(16px,2vw,28px);padding-inline:0}}
+@media (min-width:1081px){body .dif p{max-width:340px}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
 nav ul a{position:relative;transition:color .2s}
 nav ul a.is-cur{color:var(--ink)}
@@ -651,7 +656,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
    <div class="qa">
     <details open><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사 코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
     <details><summary>설치해야 하는 프로그램이 있나요?</summary><p>없습니다. 관리자 화면은 웹 브라우저에서 바로 열립니다.</p></details>
-    <details><summary>일정을 바꾸면 기사는 어떻게 알게&nbsp;되나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
+    <details><summary>일정이 바뀌면 기사는 어떻게&nbsp;아나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
     <details><summary>기사가 작업을 거절하면 어떻게 되나요?</summary><p>거절된 작업은 대기함으로 돌아오고, 알림함에 사유와 함께 표시됩니다. 다른 기사의 빈 칸으로 다시 끌어 놓으면 됩니다.</p></details>
     <details><summary>지난 작업 기록은 어떻게 정리하나요?</summary><p>작업 목록에서 상태, 기사, 유형, 기간, 등록자로 거른 뒤 작업내역을 내보내면 됩니다.</p></details>
     <details><summary>요금은 어떻게 되나요?</summary><p>무료로 시작할 수 있습니다. 팀 규모에 맞는 요금은 도입 문의를 남겨 주시면 안내합니다.</p></details>
@@ -844,6 +849,6 @@ let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb')
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 <script>{const c=document.querySelector('.hero-top .cta');if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
-<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let q=0;const f=()=>{q=0;const y=innerHeight*.4;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
+<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
 </body>
 </html>
