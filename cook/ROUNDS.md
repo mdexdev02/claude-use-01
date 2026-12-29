@@ -805,3 +805,4 @@ Fixes made after critics:
 - [desktop] comparison table: hairline under the 상황 | 지금까지 | Orbit에서는 header row; phone cards keep no top line. (opus)
 Not taken: a white surface behind the Orbit에서는 column (the violet header is the one accent), hiding neighbouring hero slides (the peek is the swipe hint), bigger step list type (settled), the FAQ icon (both are the same 12px glyph, the open one rotated 45°), grey instead of tinted phone feature cards (KakaoWork pattern), framing both phone tables alike.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
+Artifact updated to 1798522166-dc7c. Figma: page children listed first (unchanged since r80); this run's frames 51534:2 / 51534:1890 removed, new 51538:2 (x=0) and 51538:1889 (x=2503, right of the owner's screenshot +200). Owner items untouched. 4 Orbit에서는 labels, 0 middle dots, two 도입 문의 outlines; screenshot checked (comparison header line present).
