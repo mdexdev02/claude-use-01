@@ -733,3 +733,4 @@ Fixes made after critics:
 - [phone] FAQ answers text-wrap: pretty (there was no forced <br>).
 Not taken: the phone 박지훈 block badge (the block is 91px wide, badge hidden on purpose); a 4-across KPI row in the phone 진행 보드 card; equal-height slide captions; shorter slide-1 caption; FAQ list x alignment; neutral chips are already single 1px #e3e3e8.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Artifact updated to 1798503552-6f0c. Figma frames swapped to 51500:2 / 51500:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), outlines on 4 도입 문의 buttons, screenshot checked.
