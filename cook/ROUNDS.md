@@ -806,3 +806,15 @@ Fixes made after critics:
 Not taken: a white surface behind the Orbit에서는 column (the violet header is the one accent), hiding neighbouring hero slides (the peek is the swipe hint), bigger step list type (settled), the FAQ icon (both are the same 12px glyph, the open one rotated 45°), grey instead of tinted phone feature cards (KakaoWork pattern), framing both phone tables alike.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
 Artifact updated to 1798522166-dc7c. Figma: page children listed first (unchanged since r80); this run's frames 51534:2 / 51534:1890 removed, new 51538:2 (x=0) and 51538:1889 (x=2503, right of the owner's screenshot +200). Owner items untouched. 4 Orbit에서는 labels, 0 middle dots, two 도입 문의 outlines; screenshot checked (comparison header line present).
+
+## Round 82
+
+Time: 06:21 to 06:30
+Trigger: scheduled check-in.
+Checked first: r81 changes measured at 1440, 1080, 820, 600 and 390. Found the new comparison header line also drawn at 820 to 1080, where the header row is hidden; now off below 1081 (.pv .pv-h+.pv-r{border-top:0} in the 1080 block).
+Critics (compare/r82): opus layout 90, typography 89, color 91, fidelity 91, staging 89, interaction 89. sonnet 84, 83, 86, 89, 83, 85.
+Fixes made after critics (both critics on the first):
+- [desktop] FAQ answers max-width 38em → 40em: the first answer now runs as one 618px line instead of a balanced 314+300 column; longer answers stay balanced (355+367). Below about 1200 the first answer balances again into two even lines.
+- [phone] 작업 목록 상태: 등록 ring loses its soft halo, so all three phone rings are the same bare violet stroke. Desktop rings keep theirs.
+Not taken: longer hero captions on slides 2 and 3 (would add copy for spacing), the 지연 ring width (settled), balanced phone intros (ruled out), the inactive step opacity, the 4px FAQ inset and column realignment of the comparison card, the 변경 ring offset (probe found no separate ring element; left for a later look), the hero sliver (not reproduced at 1280x800), shorter phone FAQ rows.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
