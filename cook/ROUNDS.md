@@ -763,3 +763,15 @@ Fixes made after critics (opus, each checked in the page):
 Not taken: re-gridding the closing band (centred on desktop is settled), a fade change on hero slides, bigger 네 단계 type, FAQ x offset, 회사 코드 field padding (measured 24px inside the pill on phone), a tighter 네 단계 list, more padding under the features section, a shorter 첫 배정 line.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Artifact updated to 1798510975-306a. Figma frames swapped to 51508:2 / 51508:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), screenshot checked.
+
+## Round 79
+
+Time: 03:15 to 03:26
+Trigger: scheduled check-in.
+Changes before critics: [desktop] table columns whose text would start inside the right fade keep their cell backgrounds and hide their text (.colcut, set per camera step), so the 등록자 and 최근 수정 slivers are gone; timetable blocks still run off frame like a calendar. Gap above the grey 알림부터 로그인까지 band 83px to 141px at 1280 (152px at 1440); desktop height 7385 to 7443.
+Critics (compare/r79): opus layout 90, typography 88, color 91, fidelity 90, staging 89, interaction 90. sonnet 86, 87, 89, 89, 84, 86.
+Fixes made after critics:
+- [desktop] both critics: 알림함 rows were spread by space-between with about 24px gaps. Now 8px gaps, with the spare height inside the rows and their content centred; the card keeps its height (673px, same as 간편 로그인). Phone gap 6px to 8px.
+- [phone] sonnet, second time: 회사 코드 입력 placeholder 10px to 20px from the pill edge.
+Not taken: hiding text under the bottom fade too (the rows there read as a list that continues); a halo on the phone 변경 and 지연 rings; moving the resting 에어컨 설치 card; a bigger date line in the board mockup; more line-break work (keep-all and the r76 bindings already apply); more table columns in the phone cards; darker 지금까지 text (it is #6e6e73, measured about 4.6:1 on the card); aligning the step rule with the sticky frame; a hairline in the phone menu.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7443, mobile 8735.

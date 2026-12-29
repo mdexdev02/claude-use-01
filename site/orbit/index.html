@@ -250,7 +250,8 @@ h2 span{color:var(--mute)}
 .more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,3vw,44px)}
 .col{display:grid;gap:12px}
 .card{background:var(--bg);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.card.wide{gap:28px;justify-content:flex-start}.card.wide .nl{flex:1;justify-content:space-between}
+.card.wide{gap:28px;justify-content:flex-start}.card.wide .nl{flex:1;justify-content:space-between;gap:8px}
+.card.wide .nl .nt{flex:1 1 auto;align-content:center}
 .nh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;padding:0 4px 4px}.nh span{color:var(--brand);font-weight:600}
 .card h3{font-size:clamp(20px,1.8vw,26px);font-weight:650;letter-spacing:-.025em}
 .card p{font-size:15.5px;color:var(--soft);max-width:30em}
@@ -483,6 +484,7 @@ body .hero .hsl:nth-child(2) .fit{-webkit-mask-image:linear-gradient(#000 calc(1
 body #steps .step[data-i="1"] .kp{padding:10px 8px 12px;row-gap:4px}
 body #steps .step[data-i="1"] .kp>div{padding:10px 22px}
 body #steps .step[data-i="0"] .hz .now{display:block}
+body .sso .cd{padding-left:20px}
 body #steps .step[data-i="1"] .tbl th,body #hs-1 .tbl th{box-shadow:1px 0 0 #f3f3f6}
 body #steps .step[data-i="1"] .tbl tbody tr:has(.c-no) td,body #hs-1 .tbl tbody tr:has(.c-no) td{box-shadow:1px 0 0 #fff4f4}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
