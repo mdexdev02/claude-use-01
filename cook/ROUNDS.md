@@ -819,3 +819,15 @@ Fixes made after critics (both critics on the first):
 Not taken: longer hero captions on slides 2 and 3 (would add copy for spacing), the 지연 ring width (settled), balanced phone intros (ruled out), the inactive step opacity, the 4px FAQ inset and column realignment of the comparison card, the 변경 ring offset (probe found no separate ring element; left for a later look), the hero sliver (not reproduced at 1280x800), shorter phone FAQ rows.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
 Artifact updated to 1798525838-2e19. Figma: page children listed first (unchanged); this run's 51538:2 / 51538:1889 removed, new 51541:2 (x=0, 6939 tall) and 51541:1891 (x=2503). Owner items untouched. 4 labels, 0 middle dots, two 도입 문의 outlines; screenshot checked (first FAQ answer on one line). Desktop page 7444 → 7417 from the one-line answer.
+
+## Round 83
+
+Time: 07:22 to 07:31
+Trigger: scheduled check-in.
+Changes before critics: [phone] 타임테이블 card 변경 ring drawn outside the block (2px white gap, 2px violet) instead of inset on the block, so it no longer merges with the block's violet bar; the row's .o-top clip-path opened 6px at the top in this step so the ring's top edge shows.
+Critics (compare/r83): opus layout 90, typography 89, color 91, fidelity 92, staging 89, interaction 89. sonnet 88, 88, 90, 85, 85, 87.
+Fixes made after critics (sonnet):
+- [phone] 진행 보드 지연 ring loses its lavender fill, so every phone ring is a bare stroke.
+- [phone] 카카오 and Apple 로그인 pills 13px with a 6px icon gap: Apple label now about 16px clear of each side (was about 11).
+Not taken: matching the now-line time on the phone (the phone window starts just before 10:00, so 09:46 cannot show without shifting the whole timetable), the phone FAQ answer gap (measured 30px on phone and 31px on desktop, already the same), the phone comparison wraps (pretty already gives the best breaks: 206+117 vs 251+73), the header pill hiding earlier (r81 rule is the middle of two opposite critic asks), the step 3 rule outlasting the stage at the section end (pre-existing hand-off, measured the same before r80), removing the slide-1 bubble, the bottom fades on phone cards (settled), the hero technician order, FAQ x and closing band padding.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
