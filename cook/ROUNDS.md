@@ -891,3 +891,17 @@ Changes:
 Not critiqued this round (spacing-only owner ask); critics resume at r87.
 Measured: errors 0 (acts too), no horizontal scroll at 1280/1360/1440/1600/1920, drag/reset/auto/tap pass. Desktop page 5898 → 6466 (from the extra space).
 Artifact updated to 1798534684-3446. Figma: page children listed first (unchanged); this run's desktop 51551:3155 replaced by 51556:2 (x=0); phone 51551:1700 kept (phone layout did not change this round). Owner items untouched. 0 middle dots, dark-band 도입 문의 outline, hero card present; screenshot checked.
+
+## Round 87
+
+Time: 09:25 to 09:45
+Trigger: scheduled check-in (no new owner words since r86).
+Changes before critics: [phone] roomier rhythm to match r86: section tops 88 → 112, heading to content 32 → 40, 알림함 band 64/80 → 96/104, FAQ to closing band 96 → 120.
+Critics (compare/r87, with phone tour): opus layout 86, typography 85, color 88, fidelity 90, staging 85, interaction 84. sonnet 83, 84, 86, 85, 80, 82.
+Fixes made after critics (both on the first two):
+- 알림함 card loses its inner 알림함 title and sentence (they repeated the H2 and the rows). Desktop: H2 centred and the list is one 760px white panel; phone keeps the full-width card.
+- [phone] feature cards 12 → 40px apart.
+- Closing band: the line 무료로 시작하고, 궁금한 점은 도입 문의로 남겨 주세요 only restated its two buttons; removed. Buttons 48px under the heading on desktop, 36px on phone. (opus)
+- [phone] FAQ cards 8 → 12px apart, 알림함 rows 12px apart, card padding 28/24. (opus)
+Not taken: cutting the FAQ to three questions (buyers scan the FAQ for exactly those answers, so it is the one place a fact may be said again), dropping the hero card sentence (it is the only desktop instruction and changes after the drop), moving the hero card inside the 120px margin (its overlap with the frame edge follows the owner's reference), removing the in-app page title from the feature stages (product fidelity), reworking phone hero slides 2 and 3 into an assign, notify, accept story (bigger change; candidate for a later round), the 16px gap above phone card mockups.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 6466 → 6432, phone 6093 → 6015.

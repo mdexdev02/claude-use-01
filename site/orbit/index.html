@@ -214,7 +214,7 @@ h2 span{color:var(--mute)}
 @keyframes fl-in{to{opacity:1;transform:none}}
 @media (min-width:1280px) and (max-width:1439px){body .hero .stage .try{--tw:214px;padding:16px 18px;gap:10px;font-size:14px}body .hero .stage .try b{font-size:15px;margin-bottom:2px}body .hero .stage .try .pill{height:36px}}
 @media (min-width:1081px) and (max-width:1279px){body .hero .stage .try{position:static;width:auto;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:0 auto 16px;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--ink);font-size:15px}body .hero .stage .try p{width:auto}body .hero .stage .try b{display:inline;font-size:inherit;margin:0}body .hero .stage .try .pill{background:#fff}body .hero .stage .try .pill:hover{background:#f1f3f8}body .hero .stage .try .pill:active{background:#e8ebf2}}
-@media (min-width:1081px){.xtra .more{grid-template-columns:minmax(0,1fr)}.xtra .card.wide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,72px);align-items:start;padding:clamp(28px,3vw,44px)}.xtra .card.wide h3{font-size:clamp(24px,2vw,30px)}}
+@media (min-width:1081px){.xtra .more{grid-template-columns:minmax(0,1fr)}.xtra .mh{text-align:center}.xtra .card.wide{display:block;width:min(100%,760px);margin-inline:auto;padding:clamp(28px,3vw,40px)}.xtra .card.wide .nl{gap:10px}}
 @media (prefers-reduced-motion:reduce){body .hero .stage .try{animation:none;opacity:1;transform:none}}
 @media (min-width:1081px){.step{justify-content:flex-start!important;padding-block:0!important;min-height:70vh!important}.si{position:sticky;top:calc(var(--pt,200px) - 24px);padding-block:24px}.step:last-child{min-height:76vh!important}.step:last-child .si{min-height:calc(var(--pinh,0px) + 24px)}}
 @media (max-width:1080px){.step li{padding-left:0!important}.step li::before{display:none}.step.on li:not(.at){color:var(--soft)}.step.on li:not(.at) b{color:var(--ink)}}
@@ -593,7 +593,8 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .hero .try .pill{flex:none;height:38px;padding:0 14px 0 12px;font-size:13.5px;gap:6px}
 }
 @media (min-width:1081px){.hero{padding-top:clamp(48px,5vw,80px)}.hero .stage{margin-top:clamp(64px,6vw,96px)}.part{padding-top:clamp(136px,12vw,184px)}.head{margin-bottom:clamp(56px,5.6vw,88px)}.xtra{margin-top:clamp(136px,12vw,184px);padding-block:clamp(120px,11vw,168px)}.xtra .more{margin-top:clamp(56px,5.6vw,88px)}#faq{padding-bottom:clamp(160px,13vw,200px)}.hero-top{gap:clamp(56px,6vw,104px)}}
-@media (max-width:600px){body .part{padding-top:112px}body .head{margin-bottom:40px}body .xtra{margin-top:96px;padding-block:104px}body .xtra .more{margin-top:40px}body #faq{padding-bottom:120px}}
+@media (max-width:600px){body .part{padding-top:112px}body #steps .step{margin-bottom:40px}body #steps .step:last-child{margin-bottom:0}body .qa{gap:12px}body .xtra .card.wide{padding:28px 24px}body .xtra .card.wide .nl{gap:12px}body .head{margin-bottom:40px}body .xtra{margin-top:96px;padding-block:104px}body .xtra .more{margin-top:40px}body #faq{padding-bottom:120px}}
+.end-band .close .cta{margin-top:20px}@media (max-width:600px){body .end-band .close .cta{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -641,7 +642,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap">
    <h2 class="mh">기사의 답은,<br><span>알림함에 쌓입니다.</span></h2>
    <div class="more">
-    <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
+    <article class="card wide" aria-label="알림함">
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span id="ncount">새 알림 2</span></div>
       <div class="nt new" id="nnew"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요<span class="ns">에어컨 설치 | 오늘 11:00 - 13:00</span></div><small>방금</small></div>
       <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 | 10:30 - 12:00</span></div><small>12분 전</small></div>
@@ -685,8 +686,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap close">
    <h2>오늘 일정부터<br><span>옮겨 보세요.</span></h2>
    <div>
-    <p>무료로 시작하고, 궁금한 점은 도입 문의로 남겨 주세요.</p>
-    <div class="cta" style="align-items:center;gap:10px"><a class="btn inv" href="#start">무료로 시작하기</a><a class="btn ghost" href="#start">도입 문의</a></div>
+        <div class="cta" style="align-items:center;gap:10px"><a class="btn inv" href="#start">무료로 시작하기</a><a class="btn ghost" href="#start">도입 문의</a></div>
    </div>
   </div>
   <footer class="wrap">
