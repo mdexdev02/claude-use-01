@@ -181,12 +181,24 @@
   /* 왼쪽 메뉴를 접으면 본문이 그만큼 왼쪽으로 */
   const RAIL = '1170:60098', SLIDE = 172;
   const hasRail = o => o._rl === undefined ? (o._rl = !!(o.l && o.c && o.c.some(k => N[k].vb === RAIL))) : o._rl;
-  const slide = e => { const { o, sc } = e._fd, on = val(RAIL, sc); e.style.paddingLeft = px((o.l[4] < 248 ? o.l[4] + SLIDE : o.l[4]) - (on ? SLIDE : 0)); for (const k of e.children) if (k._r && N[k._r.i].fs) k.style.translate = on ? px(N[k._r.i].fs) : ''; };
+  /* 휴대폰은 왼쪽 메뉴와 대화 목록 칸 없이 그리고, 둘 다 화면을 덮는 메뉴 안에 둔다 */
+  const SIDE = 248, isChats = o => !o.ab && o.w === 240 && o.h > 700;
+  const shellOf = id => { let i = SC[id].r; if (!isShell(N[i]) && N[i].c && isShell(N[N[i].c[0]])) i = N[i].c[0]; return isShell(N[i]) && hasRail(N[i]) ? N[i] : null; };
+  const slide = e => {
+    const { o, sc } = e._fd;
+    if (PHONE) {
+      e.style.paddingLeft = px(o.c.some(k => isChats(N[k])) ? 48 : Math.max(0, (o.l[4] < SIDE ? o.l[4] + SLIDE : o.l[4]) - SIDE));
+      for (const k of e.children) if (k._r && N[k._r.i].fs) k.style.translate = px(N[k._r.i].fs * SIDE / SLIDE);
+      return;
+    }
+    const on = val(RAIL, sc); e.style.paddingLeft = px((o.l[4] < 248 ? o.l[4] + SLIDE : o.l[4]) - (on ? SLIDE : 0)); for (const k of e.children) if (k._r && N[k._r.i].fs) k.style.translate = on ? px(N[k._r.i].fs) : '';
+  };
   const zw = o => o.k === 'T' ? (o.a[2] === 'WIDTH_AND_HEIGHT' ? 1 : (o.z || [0])[0]) : (o.z || [0])[0];
   function wide(o, po, css, root, path) {
     const deep = path.split('.').length;
     if (isShell(o)) css.push('width:100%', 'height:auto', 'min-height:var(--vh)');
-    if (isShell(po)) {
+    if (PHONE && isShell(po) && hasRail(po) && ((o.ab && o.x === 0 && ((o.y === 0 && o.h === 72) || o.w === 248 || o.w === 76)) || isChats(o))) css.push('display:none!important');
+    else if (isShell(po)) {
       if (o.ab && o.x === 0 && o.y === 0 && o.h === 72) css.push(`position:${FIXED};left:0;right:0;top:0;width:auto`);
       else if (o.ab && o.x === 0 && (o.w === 248 || o.w === 76)) css.push(PHONE ? 'position:absolute;top:72px;overflow:hidden' : 'position:fixed;top:72px;bottom:0;height:auto;overflow-y:auto;overflow-x:hidden');
       else if (o.ab && o.w >= 1440 && o.h >= po.h - 1) css.push(o.k === 'R' ? 'left:0;right:0;width:auto;top:0;bottom:0;height:auto' : `position:${FIXED};left:0;right:0;top:0;bottom:0;width:auto;height:auto;overflow:auto`);
@@ -234,10 +246,11 @@
   const OLDZOOM = (() => { const t = el('', 'position:absolute;width:100px;height:1px;zoom:.5'); document.body.append(t); const w = t.getBoundingClientRect().width; t.remove(); return w > 75; })();
   const rect = e => { const b = e.getBoundingClientRect(), k = OLDZOOM ? zoom : 1; return { top: b.top * k, bottom: b.bottom * k, width: b.width * k }; };
   /* 휴대폰을 눕혔을 때 카메라 쪽 여백: 그림 화면은 끝까지 채우고 나머지는 비켜 둔다 */
-  const notch = el('', 'position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)');
+  const notch = el('', 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)');
   if (PHONE) document.body.append(notch);
   const safe = () => { const c = getComputedStyle(notch); return PHONE ? [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0] : [0, 0]; };
-  let gapL = 0;
+  let gapL = 0, gapT = 0;
+  const TOP = 52;
   const popFit = p => {
     if (!PHONE || p.full) return;
     const [l, r] = safe(), room = document.documentElement.clientWidth - l - r, w = SC[p.id].w, k = Math.min(1, (room - (p.bar ? 0 : 24)) / w);
@@ -256,16 +269,19 @@
     if (RAW) return;
     const hero = cur && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
     const vw = document.documentElement.clientWidth - l - r0, vh = window.innerHeight;
-    if (PHONE) document.body.style.margin = `0 ${r0}px 0 ${gapL = l}px`;
-    zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / 1440 : vw > 1920 ? vw / 1920 : 1;
+    const sh = PHONE && cur ? shellOf(cur) : null, page = sh ? 1440 - SIDE - (sh.c.some(k => isChats(N[k])) ? 240 : 0) : 1440;
+    zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / page : vw > 1920 ? vw / 1920 : 1;
     const r = document.documentElement.style;
     let tall = vh / zoom;
     if (PHONE) {
       stage.style.width = vw / zoom + 'px';
-      if (!hero) tall = 900;
+      if (!hero) tall = page < 1000 ? Math.max(900, (vh - TOP) / zoom + 72) : 900;   // 대화 화면은 입력 칸이 창 맨 아래로
       zoom *= big;
+      gapT = sh ? TOP + (parseFloat(getComputedStyle(notch).paddingTop) || 0) : 0;
+      document.body.style.margin = `${sh ? gapT - 72 * zoom : 0}px ${r0}px 0 ${gapL = l}px`;
       pops.forEach(popFit);
     }
+    if (PHONE) document.documentElement.classList.toggle('chat', page < 1000);
     r.setProperty('--z', zoom); r.setProperty('--vh', tall + 'px');
     stage.className = hero ? 'hero' : '';
     if (!hero) stage.style.height = '';
@@ -484,7 +500,7 @@
         k = nx;
       }
     };
-    walk(stage); walk(layer);
+    walk(stage); walk(layer); if (PHONE) walk(topbar);
     if (hit(RAIL, ch)) { document.querySelectorAll('.rail').forEach(slide); fit(); }
   }
   const hit = (id, ch) => {
@@ -555,15 +571,12 @@
   const FULL = id => SC[id].w >= 1440;
   function open(id, swap) {
     if (!SC[id]) return;
+    if (PHONE && FULL(id)) return drawer(true);
     const s = SC[id], full = FULL(id), w = el('pop' + (full ? ' full' : '') + (swap ? ' swap' : ''));
     const e = R(s.r, 'p' + (++popSeq), null, null, { pop: 1, full });
     w.append(e); layer.append(w); place(w);
     const p = { id, w, e, full, big: 1, from: document.activeElement };
     pops.push(p);
-    if (PHONE && full) {
-      w.style.top = window.scrollY / zoom + 'px'; w.style.width = stage.style.width;
-      w.style.setProperty('--vh', Math.max(900, (document.documentElement.scrollHeight - window.scrollY) / zoom) + 'px');
-    }
     dock(p); popFit(p);
     if (!full) { e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); }
   }
@@ -582,6 +595,7 @@
     fit();
     const e = R(s.r, 's', null, null, { fx: s.fx, hero: s.hero });
     stage.replaceChildren(e);
+    if (PHONE) { drawer(false); header(); }
     fit();
     place(e);
     if (tr && tr[0] === 'DISSOLVE') e.animate([{ opacity: .4 }, { opacity: 1 }], { duration: Math.min(tr[1] * 1000, 300), easing: 'ease-out' });
@@ -649,6 +663,7 @@
   document.addEventListener('pointerup', e => {
     const d = down;
     release(); down = null;
+    if (PHONE && e.target.closest && e.target.closest('.top,.menu')) return;
     if (e.button || !d || skip) { skip = false; return; }
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
     const hit = press(e.pointerType === 'touch' ? near(e.clientX, e.clientY) : document.elementFromPoint(e.clientX, e.clientY));
@@ -679,6 +694,7 @@
     return !!q;
   }
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.isConnected && !pops.length) return drawer(false);
     if (e.key === 'Escape' && pops.length) return shut();
     if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('hit')) { e.preventDefault(); press(document.activeElement); }
   });
@@ -691,6 +707,99 @@
   }, { passive: false });
   document.addEventListener('dragstart', e => e.preventDefault());
 
+  /* ---------- 휴대폰 머리줄과 메뉴 ---------- */
+  const topbar = el('top'), menu = el('menu');
+  let burger = null, links = false;
+  const LINE = {
+    menu: 'M4 7h16M4 12h16M4 17h16', x: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
+    go: 'M8 16l8-8M9.5 8H16v6.5', pen: 'M12 5H7.5A2.5 2.5 0 005 7.5v9A2.5 2.5 0 007.5 19h9a2.5 2.5 0 002.5-2.5V12M10 14l.6-2.8L17.8 4a1.55 1.55 0 012.2 2.2l-7.2 7.2z',
+  };
+  const line = (n, w = 24) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LINE[n]}"/></svg>`;
+  const kids = i => N[i].c || [];
+  const down1 = (i, f) => { if (f(N[i])) return i; for (const k of kids(i)) { const q = down1(k, f); if (q !== undefined) return q; } };
+  const all = (i, f, out = []) => { if (N[i].vb && !val(N[i].vb)) return out; if (f(N[i])) out.push(i); else for (const k of kids(i)) all(k, f, out); return out; };
+  const word = i => { const t = down1(i, o => o.k === 'T'); return t === undefined ? '' : N[t].t.map(q => Array.isArray(q) ? q[0] : q).join('').trim(); };
+  const tap = i => { const q = (N[i].i || []).map(k => I[k]).find(k => k[0] === 'ON_CLICK'); return q ? q[1] : null; };
+  const lead = i => { const a = tap(i); return a ? X[a[0]] : []; };
+  const art = (i, k) => { const b = el('art'), e = R(i, 'm' + i, null, null, { pop: 1 }); e.style.height = px(N[i].h); b.style.zoom = k; b.append(e); return b; };
+  function btn(cls, inner, fn, label) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls;
+    for (const x of [].concat(inner)) typeof x === 'string' ? b.insertAdjacentHTML('beforeend', x) : b.append(x);
+    if (label) b.setAttribute('aria-label', label);
+    b.addEventListener('click', fn);
+    return b;
+  }
+  const plain = t => { const s = document.createElement('span'); s.textContent = t; return s; };
+  function header() {
+    const sh = shellOf(cur);
+    topbar.remove();
+    if (!sh) return;
+    const h = sh.c.find(k => N[k].ab && N[k].h === 72 && N[k].w === 1440), [logo, ...rest] = all(h, o => !!o.i && !!o.c);
+    burger = btn('ic', line('menu'), () => drawer(true), '메뉴 열기');
+    topbar.replaceChildren(burger, btn('logo', art(kids(logo)[0], .84), () => run(tap(logo)), '홈'), el('gap'));
+    for (const q of rest) {
+      const face = N[q].w === 130;
+      topbar.append(btn(face ? 'face' : 'note', art(face ? kids(q)[0] : q, face ? .8 : .85), () => run(tap(q)), face ? '마이페이지' : word(q)));
+    }
+    document.body.append(topbar);
+  }
+  /* 메뉴 항목은 화면 자료에 있는 메뉴 판에서 그대로 읽는다 */
+  const boards = D.S.filter(s => s.n.startsWith('P-M'));
+  const board = t => boards.find(s => s.n.endsWith(t));
+  const part = q => { const n = SC[q].s.slice(0, 2); return /^0[567]$/.test(n) ? '05' : n; };
+  function drawer(on) {
+    if (!on) { if (menu.isConnected) { menu.remove(); document.documentElement.classList.remove('lock'); if (burger && burger.isConnected) burger.focus({ preventScroll: true }); } return; }
+    const leave = a => () => { drawer(false); run(a); };
+    const site = board('학교 바로가기'), more = board('탐색');
+    const side = down1(site.r, o => o.w === 248 && o.h > 700), rows = kids(side).filter(k => N[k].i && tap(k));
+    const main = rows.filter(k => lead(k)[0] === 'N'), big = main.filter(k => !/설정|마이페이지/.test(word(k))), small = main.filter(k => !big.includes(k));
+    const icon = k => down1(k, o => o.w === 16 && o.h === 16 && o.k === 'F');
+    const list = el('list');
+    for (const k of big) {
+      const here = part(lead(k)[1]) === part(cur), b = btn('row' + (here ? ' here' : ''), [art(icon(k), 1.5), plain(word(k))], leave(tap(k)));
+      if (here) b.setAttribute('aria-current', 'page');
+      list.append(b);
+    }
+    const group = t => { const h = el('head'); h.append(plain(t)); h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); list.append(h); };
+    /* 한성잇 AI에서는 지난 대화를 여기서 고른다 */
+    const sh = shellOf(cur), panel = sh && sh.c.find(k => isChats(N[k]));
+    if (panel) {
+      const chats = all(panel, o => o.w === 208 && o.h === 56 && !!o.i).filter(k => tap(k).some(a => X[a][0] === 'N'));
+      if (chats.length) { group('대화'); for (const k of chats) list.append(btn('item', plain(word(k)), leave(tap(k)))); }
+    }
+    group('탐색');
+    for (const k of all(more.r, o => o.w === 196 && !!o.i)) if (lead(k)[0] !== 'X') {
+      const a = tap(k).filter(q => X[q][0] === 'N'), here = part(X[a[0]][1]) === part(cur);
+      const b = btn('item' + (here ? ' here' : ''), plain(word(k)), leave(a));
+      if (here) b.setAttribute('aria-current', 'page');
+      list.append(b);
+    }
+    const box = el('links'), fold = btn('head fold', plain('학교 바로가기'), () => { links = !links; mark(); });
+    const mark = () => { box.hidden = !links; fold.setAttribute('aria-expanded', links); fold.lastChild.tagName === 'svg' && fold.lastChild.remove(); fold.insertAdjacentHTML('beforeend', line(links ? 'minus' : 'plus', 20)); };
+    for (const g of all(site.r, o => o.w === 196 && o.l && kids(D.N.indexOf(o)).length > 2 && !o.i && N[o.c[0]].w === 164)) {
+      const h = el('sub'); h.append(plain(word(kids(g)[0]))); box.append(h);
+      for (const k of kids(g).slice(1)) if (tap(k)) box.append(btn('item', [plain(word(k)), line('go', 18)], () => run(tap(k))));
+    }
+    mark();
+    const out = rows.find(k => word(k) === '로그아웃');
+    list.append(fold, box, btn('item out', plain('로그아웃'), leave(tap(out))));
+    const fresh = D.S.find(s => s.n === '한성잇 AI'), foot = el('foot'), pill = el('pair');
+    pill.append(...small.reverse().map(k => btn('ic', art(icon(k), 1.5), leave(tap(k)), word(k))));
+    foot.append(btn('new', [line('pen', 22), plain('새 대화')], () => { drawer(false); if (cur !== fresh.id) go(fresh.id); }), pill);
+    const x = btn('ic x', line('x'), () => drawer(false), '메뉴 닫기');
+    menu.replaceChildren(list, x, foot);
+    menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', '메뉴');
+    document.body.append(menu);
+    document.documentElement.classList.add('lock');
+    x.focus({ preventScroll: true });
+  }
+  /* 왼쪽으로 밀면 닫힘 */
+  let pull = null;
+  menu.addEventListener('pointerdown', e => { pull = [e.clientX, e.clientY]; });
+  menu.addEventListener('pointermove', e => { if (pull && pull[0] - e.clientX > 64 && Math.abs(e.clientY - pull[1]) < 48) { pull = null; drawer(false); } });
+  menu.addEventListener('pointercancel', () => { pull = null; });
+
   /* ---------- 휴대폰 확대 ---------- */
   let tapAt = 0;
   const BIG = () => Math.max(2, .8 / (zoom / big));   // 글자가 제 크기의 80%로 보이는 배율
@@ -698,7 +807,7 @@
   function zoomTo(to, x, y, x2 = x, y2 = y) {
     to = Math.min(Math.max(to, 1), Math.max(BIG() * 1.6, 3));
     if (to < 1.08) to = 1;
-    const k = to / big, sx = (window.scrollX + x - gapL) * k + gapL - x2, sy = (window.scrollY + y) * k - y2;
+    const k = to / big, sx = (window.scrollX + x - gapL) * k + gapL - x2, sy = (window.scrollY + y - gapT) * k + gapT - y2;
     big = to;
     fit();
     window.scrollTo(sx, sy);
@@ -719,7 +828,7 @@
     let g = null;
     const mid = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
     document.addEventListener('touchstart', e => {
-      if (e.touches.length !== 2) return;
+      if (e.touches.length !== 2 || menu.isConnected) return;
       e.preventDefault(); release(); down = null; skip = true;
       const p = pops[pops.length - 1], a = mid(e.touches), pop = p && !p.full ? p : null;
       g = { a, b: a, k: 1, pop, t: pop ? pop.e : document.body };

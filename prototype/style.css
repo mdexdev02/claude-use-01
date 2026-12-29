@@ -27,13 +27,13 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 @media (prefers-reduced-motion:reduce){.flow,.pop{animation:none}}
 .sh{position:absolute;inset:0;border-radius:inherit}
 [data-at]{scroll-margin-top:88px}
+.phone [data-at]{scroll-margin-top:calc(68px / var(--z))}
 .map{zoom:var(--mz,1)}
 .phone{overflow-x:auto;touch-action:pan-x pan-y}
 .phone .drag{touch-action:pan-y}
 .phone body{position:relative}
 .phone #layer{position:absolute;left:0;top:0;zoom:1}
 .phone .pop{padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px calc(12px + env(safe-area-inset-left,0px));justify-content:safe center;touch-action:pan-x pan-y}
-.phone .pop.full{position:absolute;inset:auto;left:0;padding:0;justify-content:flex-start;overflow:visible;zoom:var(--z)}
 .phone .pop.sheet{padding:48px env(safe-area-inset-right,0px) calc(73px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);align-items:safe end}
 .sheet>.n{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 .bar{position:fixed;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e3e7ef}
@@ -44,4 +44,39 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .bar .tx{font-size:16px!important}
 .bar:not(:has(.tx)){display:none}
 .glass{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;width:44px;height:44px;display:grid;place-items:center;border:1px solid #e3e7ef;border-radius:12px;background:#fff;color:#172033}
+.chat .glass{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .glass.on .v{display:none}
+
+/* 휴대폰 머리줄 */
+.top{position:fixed;z-index:9;left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) calc(12px + env(safe-area-inset-right,0px)) 0 calc(4px + env(safe-area-inset-left,0px));display:flex;align-items:center;gap:4px;background:#fff}
+.top button,.menu button{font:inherit;color:inherit;background:none;border:0;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+.top button:focus-visible,.menu button:focus-visible{outline:2px solid #2855e5;outline-offset:-2px}
+.top .gap{flex:1}
+.art{pointer-events:none;flex:none}
+.ic{width:44px;height:44px;flex:none;justify-content:center;border-radius:22px}
+.top .logo,.top .note,.top .face{height:44px;flex:none}
+.top .face{width:44px;justify-content:center}
+/* 휴대폰 메뉴 */
+.lock,.lock body{overflow:hidden}
+.menu{position:fixed;z-index:11;inset:0;touch-action:pan-y;color:#172033;background:linear-gradient(90deg,rgba(226,230,238,.97),rgba(247,248,250,.95) 48%,rgba(255,255,255,.93) 72%);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);animation:menu .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes menu{from{opacity:0;transform:translateX(-24px)}}
+.menu .list{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(64px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));scrollbar-width:none}
+.menu .list::-webkit-scrollbar{display:none}
+.menu .list button{width:100%;border-radius:16px}
+.menu .list button:active,.ic:active{background:rgba(23,32,51,.06)}
+.menu .row{height:56px;padding:0 12px;gap:20px;font-size:22px}
+.menu .item{height:48px;padding:0 12px;font-size:17px;justify-content:space-between}
+.menu .item svg{color:#8a93a6}
+.menu .here{font-weight:600}
+.menu .head{padding:28px 12px 8px;font-size:15px;font-weight:600}
+.menu .list .fold{height:48px;margin-top:20px;padding:0 12px;justify-content:space-between}
+.menu .sub{padding:16px 12px 4px;font-size:13px;color:#667085}
+.menu .out{margin-top:20px;color:#667085}
+.menu .x{position:absolute;right:calc(8px + env(safe-area-inset-right,0px));top:calc(4px + env(safe-area-inset-top,0px))}
+.menu .foot{position:absolute;left:0;right:0;bottom:0;padding:40px calc(20px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none;background:linear-gradient(rgba(250,251,252,0),rgba(250,251,252,.94) 64%)}
+.foot>*{pointer-events:auto}
+.menu .new{height:52px;padding:0 24px 0 20px;gap:10px;border-radius:26px;background:#2855e5;color:#fff;font-size:17px;font-weight:500}
+.menu .new:active{background:#1f45c4}
+.pair{display:flex;gap:8px;height:52px;padding:4px 8px;border-radius:26px;border:1px solid #e3e7ef;background:rgba(255,255,255,.86)}
+@media (max-height:480px){.menu .list{padding-top:12px}.menu .row{height:48px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){.menu{animation:none}}
