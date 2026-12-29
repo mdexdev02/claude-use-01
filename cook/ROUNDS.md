@@ -748,3 +748,17 @@ Fixes made after critics:
 Not taken: hiding the desktop header CTA while the hero buttons show (a standard desktop pattern); shortening the slot pill (r71 wording); reversing the two-tone H2 weight (heading changes are settled); an intro line for 알림부터 로그인까지; an earlier time axis in the phone 타임테이블 card; more padding inside the phone 지연 ring; a tighter closing band.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Artifact updated to 1798507287-b71c. Figma frames swapped to 51502:2 / 51502:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), outlines on 4 도입 문의 buttons, screenshot checked.
+
+## Round 78
+
+Time: 02:13 to 02:22
+Trigger: scheduled check-in.
+Changes before critics: [phone] 진행 보드 card KPI cells 10px vertical padding (was 4px), row gap and panel padding reduced to keep the panel height, so the 지연 ring has room on every side; the 타임테이블 card shows the now-line (it was hidden by the .hz rule although the 확인 point names it).
+Critics (compare/r78): opus layout 92, typography 91, color 92, fidelity 92, staging 91, interaction 91 (highest so far). sonnet 84, 83, 86, 89, 82, 85.
+Fixes made after critics (opus, each checked in the page):
+- [phone] header 무료로 시작하기 pill hides while the 요금 card buttons are on screen too (measured: hidden at pricing, shown mid-page).
+- [phone] 1px seam in the 진행 보드 card and hero slide 2 tables at the 시간 column, from sub-pixel gaps between scaled cells. Covered with a 1px shadow in the cell colour on the header and late rows.
+- [all] 요금 card 도입 문의 now has the same 1px #e5e5ea outline as the hero one.
+- [all] closing band 도입 문의 outline .36. The r75 rule used .close, but the class is .end-band, so it never applied (measured .25 desktop, .28 phone before).
+Not taken: re-gridding the closing band (centred on desktop is settled), a fade change on hero slides, bigger 네 단계 type, FAQ x offset, 회사 코드 field padding (measured 24px inside the pill on phone), a tighter 네 단계 list, more padding under the features section, a shorter 첫 배정 line.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
