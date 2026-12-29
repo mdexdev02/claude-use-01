@@ -155,7 +155,7 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .hint.gone,.path.gone{opacity:0}.hint.in::after{display:none}.hint.in{font-size:12.5px;padding:0 12px;height:30px}
 .hint.up::after{bottom:auto;top:-5px}.hint.rt::after{left:auto;right:-4px;top:12px;bottom:auto}
 .tray{display:none}.hz .tray{display:flex;align-items:flex-start;height:96px;margin:0 0 14px;border-radius:12px;background:#f5f5f8;padding:10px 14px;font-size:12px;font-weight:600;color:#8a8a93}
-.path{position:absolute;height:0;border-top:1.5px dashed #8f80ff;z-index:2;pointer-events:none;transition:opacity .2s}
+.path{position:absolute;height:0;border-top:1.5px dashed #8f80ff;z-index:2;pointer-events:none;transition:opacity .2s}#hero-scene .path{display:none!important}#hint.rt{display:none!important}
 .path::before{content:"";position:absolute;left:-1px;top:-5.5px;width:8px;height:8px;border-left:1.5px solid #8f80ff;border-bottom:1.5px solid #8f80ff;transform:rotate(45deg)}
 .drag.held{cursor:grabbing;transform:rotate(-1deg) scale(1.05);box-shadow:0 28px 50px -14px rgba(30,20,90,.45),0 0 0 1px rgba(91,69,245,.3);transition:transform .2s,box-shadow .2s}
 .drag.back{transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),transform .2s}
@@ -210,8 +210,10 @@ h2 span{color:var(--mute)}
 .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
 .step:first-child{min-height:56vh;justify-content:flex-start;padding-top:12px}
 .step{transition:opacity .35s}
-@media (min-width:1081px){.hero{background:radial-gradient(56% 46% at 50% 78%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(180deg,#dfe8f7 0%,#e9eff9 48%,#f1f4fa 100%);overflow:clip}header:not(.hdl):not(.dk){background:#dfe8f7}header:not(.hdl):not(.dk) .btn.sec,.hero .cta .btn.sec{background:#fff;box-shadow:0 1px 2px rgba(30,45,90,.06)}header:not(.hdl):not(.dk) .btn.sec:hover,.hero .cta .btn.sec:hover{background:#f1f3f8}header:not(.hdl):not(.dk) .btn.sec:active,.hero .cta .btn.sec:active{background:#e8ebf2}.hero .stage{background:none;border-radius:0;padding:0;margin-top:clamp(28px,2.8vw,44px);overflow:visible}.hero .stage{--dw:min(76%,1020px)}.hero .hs{width:var(--dw);margin-inline:auto;background:#1b1b22;padding:10px 10px 0;border-radius:24px 24px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 100px -30px rgba(30,45,90,.28),0 0 0 1px rgba(20,20,30,.06)}.hero .hsl .fit{border-radius:16px 16px 0 0;overflow:hidden;box-shadow:none}body .hero .stage .try{position:absolute;z-index:4;left:max(24px,calc((100% - var(--dw))/2 - 190px));top:clamp(120px,11vw,168px);width:252px;margin:0;padding:20px;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:16px;min-height:0;background:#fff;border-radius:20px;font-size:14.5px;line-height:1.5;color:#55555c;box-shadow:0 24px 64px rgba(30,45,90,.13),0 0 0 1px rgba(30,45,90,.05);opacity:0;transform:translateY(12px);animation:fl-in .8s cubic-bezier(.2,.7,.2,1) .4s forwards}body .hero .stage .try p{flex:none;width:100%}body .hero .stage .try b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}body .hero .stage .try .pill{background:#f1f3f8;box-shadow:none}body .hero .stage .try .pill:hover{background:#e8ebf2}body .hero .stage .try .pill:active{background:#dfe3ea}}
+@media (min-width:1081px){.hero{background:radial-gradient(56% 46% at 50% 78%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(180deg,#dfe8f7 0%,#e9eff9 48%,#f1f4fa 100%);overflow:clip}header:not(.hdl):not(.dk){background:#dfe8f7}header:not(.hdl):not(.dk) .btn.sec,.hero .cta .btn.sec{background:#fff;box-shadow:0 1px 2px rgba(30,45,90,.06)}header:not(.hdl):not(.dk) .btn.sec:hover,.hero .cta .btn.sec:hover{background:#f1f3f8}header:not(.hdl):not(.dk) .btn.sec:active,.hero .cta .btn.sec:active{background:#e8ebf2}.hero .stage{background:none;border-radius:0;padding:0;margin-top:clamp(28px,2.8vw,44px);overflow:visible}.hero .stage{--dw:min(76%,1020px)}.hero .hs{width:var(--dw);margin-inline:auto;background:#1b1b22;padding:10px 10px 0;border-radius:24px 24px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 100px -30px rgba(30,45,90,.28),0 0 0 1px rgba(20,20,30,.06)}.hero .hsl .fit{border-radius:16px 16px 0 0;overflow:hidden;box-shadow:none}body .hero .stage .try{position:absolute;z-index:4;left:max(24px,calc((100% - var(--dw))/2 - 190px));top:clamp(148px,11.4vw,168px);width:252px;margin:0;padding:20px;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:16px;min-height:0;background:#fff;border-radius:20px;font-size:14.5px;line-height:1.5;color:#55555c;box-shadow:0 24px 64px rgba(30,45,90,.13),0 0 0 1px rgba(30,45,90,.05);opacity:0;transform:translateY(12px);animation:fl-in .8s cubic-bezier(.2,.7,.2,1) .4s forwards}body .hero .stage .try p{flex:none;width:100%}body .hero .stage .try b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}body .hero .stage .try .pill{background:#f1f3f8;box-shadow:none}body .hero .stage .try .pill:hover{background:#e8ebf2}body .hero .stage .try .pill:active{background:#dfe3ea}}
 @keyframes fl-in{to{opacity:1;transform:none}}
+@media (min-width:1081px) and (max-width:1279px){body .hero .stage .try{position:static;width:auto;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:0 auto 16px;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--ink);font-size:15px}body .hero .stage .try p{width:auto}body .hero .stage .try b{display:inline;font-size:inherit;margin:0}body .hero .stage .try .pill{background:#fff}body .hero .stage .try .pill:hover{background:#f1f3f8}body .hero .stage .try .pill:active{background:#e8ebf2}}
+@media (min-width:1081px){.xtra .more{grid-template-columns:minmax(0,1fr)}.xtra .card.wide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,72px);align-items:start;padding:clamp(28px,3vw,44px)}.xtra .card.wide h3{font-size:clamp(24px,2vw,30px)}}
 @media (prefers-reduced-motion:reduce){body .hero .stage .try{animation:none;opacity:1;transform:none}}
 @media (min-width:1081px){.step{justify-content:flex-start!important;padding-block:0!important;min-height:70vh!important}.si{position:sticky;top:calc(var(--pt,200px) - 24px);padding-block:24px}.step:last-child{min-height:76vh!important}.step:last-child .si{min-height:calc(var(--pinh,0px) + 24px)}}
 @media (max-width:1080px){.step li{padding-left:0!important}.step li::before{display:none}.step.on li:not(.at){color:var(--soft)}.step.on li:not(.at) b{color:var(--ink)}}
@@ -611,7 +613,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap hero-top">
    <h1>설치와 수리 현장 배정,<br>한 화면에서 끝냅니다.</h1>
    <div>
-    <p class="lede">기사를 여럿 둔 설치, 수리 업체 관리자를 위한 웹&nbsp;서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저&nbsp;대신 화면 하나에서 처리합니다.</p>
+    <p class="lede">기사를 여럿 둔 설치, 수리 업체 관리자를 위한 웹&nbsp;서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저&nbsp;없이 처리합니다.</p>
     <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
     <p class="note">카카오, Apple 계정으로 바로 시작할 수 있어요.</p>
    </div>
@@ -625,7 +627,6 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap">
    <div class="head">
     <h2>매일 여는<br><span>세 개의 화면.</span></h2>
-    <p>배정은 타임테이블, 현황은 진행&nbsp;보드, 기록은&nbsp;작업&nbsp;목록. 화면마다 한&nbsp;가지 일만 하고, 상태와 숫자는 어디서&nbsp;보든 같습니다.</p>
    </div>
    <div class="feat">
     <div class="steps" id="steps"></div>
@@ -635,7 +636,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
  </section>
  <section class="xtra">
   <div class="wrap">
-   <h2 class="mh">알림부터 로그인까지,<br><span>필요한 만큼만.</span></h2>
+   <h2 class="mh">기사의 답은,<br><span>알림함에 쌓입니다.</span></h2>
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span id="ncount">새 알림 2</span></div>
@@ -645,10 +646,6 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
       <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 | 09:00 - 10:00</span></div><small>40분 전</small></div>
       <div class="nt"><i style="background:#9a9aa3"></i><div><b>배정</b>강지호 기사님께 보일러 교체를 배정했어요<span class="ns">보일러 교체 | 10:30 - 12:00</span></div><small>1시간 전</small></div>
      </div></article>
-    <div class="col">
-     <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="set"><div class="sr"><span>직원</span><div class="chips" aria-hidden="true"><i>김운영</i><i>박서준</i></div></div><div class="sr"><span>기사</span><div class="chips" aria-hidden="true"><i>김민수</i><i>최유나</i><i>이도윤</i><i>+4</i></div></div><div class="sr"><span>작업 유형</span><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></div></div></article>
-     <article class="card"><h3>간편 로그인</h3><p>카카오, Apple 계정으로 가입하고 회사&nbsp;코드로 팀에 합류합니다.</p><div class="sso" aria-hidden="true"><span class="kk"><svg class="lg" viewBox="0 0 18 18" aria-hidden="true"><path fill="#000" d="M9 1.6C4.5 1.6.9 4.4.9 7.9c0 2.2 1.5 4.2 3.8 5.3l-.9 3.3c-.1.3.3.6.5.4l3.9-2.6c.3 0 .5.1.8.1 4.5 0 8.1-2.8 8.1-6.4S13.5 1.6 9 1.6z"/></svg>카카오 로그인</span><span class="ap"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Apple로 로그인</span><span class="cd">회사 코드 입력</span></div></article>
-    </div>
    </div>
   </div>
  </section>
@@ -657,13 +654,12 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap">
    <div class="head">
     <h2>가입부터 첫 배정까지,<br><span>네 단계.</span></h2>
-    <p>관리자 한 명이 바로 시작할 수 있는 순서입니다. 기사는 회사&nbsp;코드만 있으면 같은 팀으로 들어옵니다.</p>
    </div>
    <ol class="flow">
     <li><b>가입</b><p>카카오나 Apple 계정으로 가입합니다.</p></li>
     <li><b>회사 만들기</b><p>회사 코드를 만들어 기사에게 알려 줍니다.</p></li>
     <li><b>유형 설정</b><p>직원, 기사, 작업 유형을 등록합니다.</p></li>
-    <li><b>첫 배정</b><p>대기함에 작업을 올리고 빈 칸으로 끌어 놓습니다.</p></li>
+    <li><b>첫 배정</b><p>기사에게 배정 알림이 가고, 수락하면 일정이 확정됩니다.</p></li>
    </ol>
   </div>
  </section>
@@ -672,7 +668,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap faq">
    <h2>자주 묻는 질문.</h2>
    <div class="qa">
-    <details open><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사&nbsp;코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
+    <details><summary>기사도 따로 가입해야 하나요?</summary><p>카카오나 Apple 계정으로 가입한 뒤, 관리자가 알려 준 회사&nbsp;코드를 입력하면 같은 팀으로 들어옵니다.</p></details>
     <details><summary>설치해야 하는 프로그램이 있나요?</summary><p>없습니다. 관리자 화면은 웹 브라우저에서 바로 열립니다.</p></details>
     <details><summary>일정이 바뀌면 기사는 어떻게&nbsp;아나요?</summary><p>타임테이블에서 블록을 옮기면 해당 기사에게 변경 알림이 갑니다.</p></details>
     <details><summary>기사가 작업을 거절하면 어떻게 되나요?</summary><p>거절된 작업은 대기함으로 돌아오고, 알림함에 사유와 함께 표시됩니다. 다른 기사의 빈 칸으로 다시 끌어 놓으면 됩니다.</p></details>
@@ -686,7 +682,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
   <div class="wrap close">
    <h2>오늘 일정부터<br><span>옮겨 보세요.</span></h2>
    <div>
-    <p>회사 코드를 만들고 기사를 초대하면 오늘 일정부터 옮길&nbsp;수 있습니다. 궁금한 점은 도입 문의로 남겨 주세요.</p>
+    <p>무료로 시작하고, 궁금한 점은 도입 문의로 남겨 주세요.</p>
     <div class="cta" style="align-items:center;gap:10px"><a class="btn inv" href="#start">무료로 시작하기</a><a class="btn ghost" href="#start">도입 문의</a></div>
    </div>
   </div>
@@ -842,7 +838,7 @@ function hero(){
  park();
 }
 $('try-btn').onclick=()=>done?hero():auto();
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+$('chips')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 hero();
 lay();
 }

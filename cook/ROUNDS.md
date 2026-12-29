@@ -855,3 +855,25 @@ Fixes made after critics:
 Not taken: moving the caption and 자동으로 보기 pill into the browser bar (the instruction must stay readable before the try), frosted cards (blur over a dark frame reads grey), extending the band to the fold at any height (fold varies; band ends at the frame cut), avatars on the alert card, retinting the phone hero (owner set the phone pattern separately).
 Measured: errors 0 (acts too), no horizontal scroll at 1100/1280/1440/820/390, drag/reset/auto/tap pass. Desktop page 7417 → 7323.
 Artifact updated (r84). Figma: page children listed first (unchanged); this run's 51545:2 / 51545:1891 removed, new 51548:2 (x=0) and 51548:1937 (x=2503). Owner items untouched. 0 middle dots; Orbit에서는 label nodes 1 desktop + 4 phone; two dark-band 도입 문의 outlines plus the phone hero one; screenshot checked. figsnap now forces .flt visible (animations are off in snapshots).
+
+## Round 85
+
+Time: 08:24 to 09:05
+Trigger: scheduled check-in, then owner feedback mid-round. Owner's words: "아 너무 복잡한데, 정보가 너무 분산된 느낌이야. 전에 내가 디자인 우선순위로 두라 했던거 기억나지 그거 참고해서 다시 리디자인해. /cook"
+Checked first (scheduled candidate): the desktop features end. The last step's .si now gets min-height = pin height + 24 from a JS-set --pinh, so the step 3 text and the stage release on the same scroll pixel (measured at 1440, 1280 and 1100).
+Read again: the priority style write-up (docs/priority-style-reference.md, restored from commit 921bc76 into scratch; not in this branch) and the memory note on it. Rules used: one biggest thing per screen, one coloured surface, never the same fact twice, cards as one block, few type sizes.
+Diagnosis (mine): the same facts (late jobs, accept/reject, records, login, types) appeared up to four times: comparison table, floating cards, features, summary cards.
+Changes before critics:
+- Removed the before/after comparison section (#why). The problem stays in the hero paragraph.
+- Hero: the three floating cards are gone (their numbers are inside the product screen). The 직접 해 보세요 instruction and 자동으로 보기 now live in one white card over the frame's left edge, so the hero is two tiers: text, then product.
+- Removed the three abstract one-liners above the 알림함 bento and the 포함된 기능 and 요금 cards under the four steps (pricing answer stays in the FAQ).
+Critics (compare/r85, full-desk.jpg added): opus layout 84, typography 85, color 86, fidelity 88, staging 84, interaction 82. sonnet 80, 81, 79, 90, 82, 81. (Lower than r83 because the brief to them was the owner's complaint.)
+Fixes made after critics (both critics on 1 to 4):
+- Removed the paragraphs under 매일 여는 세 개의 화면 (restated the three step titles) and beside 가입부터 첫 배정까지 (restated step 2).
+- 알림함 is now the section's only card: full width, title and line left, rows right. 유형 설정 and 간편 로그인 cards removed (step 3, step 1 and the FAQ say the same). H2 now 기사의 답은, 알림함에 쌓입니다. The chips handler got an optional call so the page script survives without that card.
+- Hero: the dashed arrow from the waiting card to the slot is hidden (the slot pill, the cursor and the card carry it). Card sits from the 작업 목록 row down at 1280 and up, and returns to an in-line caption above the frame at 1081 to 1279, where the gutter is too small and the card covered the names column.
+- Phone: the 끌어서 배정 tray hint is hidden; caption and slot remain.
+- FAQ opens with every item closed. Step 4 now says the result (기사에게 배정 알림이 가고, 수락하면 일정이 확정됩니다). Closing line shortened to 무료로 시작하고, 궁금한 점은 도입 문의로 남겨 주세요. Hero paragraph ends 전화와 메신저 없이 처리합니다 (the H1 already says 한 화면).
+Not taken: shortening the 진행 보드 point 총 작업 24건 중 작업중 8, 완료 10 (it explains what the board shows), shortening the card's sentence (it changes after the drop and is the only instruction on desktop now).
+Measured: errors 0 (acts too), no horizontal scroll at 1100/1279/1280/1440/820/390, drag/reset/auto/tap pass. Desktop page 7323 → 5898. Phone 8767 → 5889.
+Decisions: floating cards from r84 dropped although they came from the owner's reference; the reference's edge-overlap idea stays with the one instruction card. Easy to bring back.
