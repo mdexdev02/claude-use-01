@@ -718,3 +718,18 @@ Agreed fixes made:
 Not taken: single-colour alert dots (status colours are the product's own meaning); moving 로그인 out of the menu list; removing <br> in FAQ answers; tighter 네 단계 rows; narrower right fade over the 출력 ring (deferred again); hero slide 2 fade start; hero right-column wrap.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Artifact updated to 1798499779-fb86. Figma frames swapped to 51498:2 / 51498:1900 (phone 8729 tall, 4 Orbit에서는 labels), outlines on 4 도입 문의 buttons (dark band .36), screenshot checked.
+
+## Round 76
+
+Time: 00:08 to 00:18
+Trigger: scheduled check-in.
+Changes before critics: [desktop] feature mockup right fade 64px to 32px and 출력 step padding 36 (text 9.6px, was 9.7px), so the 출력 ring, its toast and 연결 끊김 안내 sit clear of the fade; non-breaking spaces in 회사 코드, 메신저 대신, 이렇게 바뀝니다.
+Critics (compare/r76): opus layout 88, typography 87, color 89, fidelity 90, staging 86, interaction 86. sonnet 83, 84, 86, 85, 81, 84.
+Fixes made after critics:
+- [desktop] 출력 step hides the 새 작업 등록 stub at the right edge while 출력 is pressed; toast 8px lower, clear of the ring (opus).
+- [phone] hero slide 3 drops its in-app 작업 목록 title like slide 2, since the caption names the screen (opus).
+- [desktop] the nav underline clears once the FAQ section has passed the 30% line, so nothing is underlined over the closing band (opus).
+- [all] middle dots removed from all screen text, following the user's standing rule (memory, 2026-12-28): " · " separators are now " | "; 설치·수리 became 설치와 수리 in the H1 and 설치, 수리 in the intro; 카카오·Apple became 카카오, Apple.
+- [phone] FAQ answers text-wrap: pretty (there was no forced <br>).
+Not taken: the phone 박지훈 block badge (the block is 91px wide, badge hidden on purpose); a 4-across KPI row in the phone 진행 보드 card; equal-height slide captions; shorter slide-1 caption; FAQ list x alignment; neutral chips are already single 1px #e3e3e8.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.

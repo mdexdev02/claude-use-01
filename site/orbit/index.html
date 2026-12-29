@@ -99,6 +99,8 @@ h1{font-size:clamp(40px,5.3vw,76px);line-height:1.06;letter-spacing:-.038em;font
 .ctl{height:34px;border:1px solid #e3e3e8;border-radius:9px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:#fff;white-space:nowrap}
 .ctl.g{background:#ececf0;border-color:#ececf0}
 .ctl.fon{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}.ctl.pressed{border-color:#5b45f5;color:#5b45f5;font-weight:600;position:relative}.mt.mr{left:auto;right:0}
+.tb .sp.pressed+.dk{visibility:hidden}
+.tb .sp .mt.mr{margin-top:8px}
 .kp div{transition:background-color .6s,color .6s}.tbl tr td{transition:opacity .35s}.tbl tr.dim td{opacity:.8}.tbl tr.hot td{background:#fff4f4;transition:background-color .5s}.kp .late.fl{animation:fl 1.1s ease-out}@keyframes fl{0%{background:#f1f1f4;color:#17171c}100%{background:#fde9e9;color:#d1343a}}
 .ctl.dk{background:#17171c;color:#fff;border-color:#17171c;font-weight:600}
 .seg{display:inline-flex;background:#f0f0f3;border-radius:9px;padding:3px;gap:2px}
@@ -470,10 +472,11 @@ body #steps .step[data-i="1"] .tbl tbody tr:has(.c-no) td{background:#fff4f4}}
 body #hs-1 .kp{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;row-gap:0}
 body #hs-1 .kp strong{font-size:18px;margin-top:4px}
 body #hs-1 .tbl tbody tr:has(.c-no) td{background:#fff4f4}
-body #hs-1 .pg>h4,body #hs-1 .pg>.sub{display:none}
+body #hs-1 .pg>h4,body #hs-1 .pg>.sub,body #hs-2 .pg>h4{display:none}
 body #steps .step[data-i="1"] .pg>.live,body #hs-1 .pg>.live{margin-top:8px}
 body #steps .step[data-i="1"] .kp{padding-inline:8px}
-body .close .btn.ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}}
+body .close .btn.ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}
+body details p{text-wrap:pretty}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
 nav ul a{position:relative;transition:color .2s}
 nav ul a.is-cur{color:var(--ink)}
@@ -581,9 +584,9 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
 <main id="top">
  <section class="hero">
   <div class="wrap hero-top">
-   <h1>설치·수리 현장 배정,<br>한 화면에서 끝냅니다.</h1>
+   <h1>설치와 수리 현장 배정,<br>한 화면에서 끝냅니다.</h1>
    <div>
-    <p class="lede">기사를 여럿 둔 설치·수리 업체 관리자를 위한 웹&nbsp;서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저&nbsp;대신 화면 하나에서 처리합니다.</p>
+    <p class="lede">기사를 여럿 둔 설치, 수리 업체 관리자를 위한 웹&nbsp;서비스입니다. 배정, 일정 변경, 완료 확인을 전화와 메신저&nbsp;대신 화면 하나에서 처리합니다.</p>
     <div class="cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div>
     <p class="note">카카오, Apple 계정으로 바로 시작할 수 있어요.</p>
    </div>
@@ -632,11 +635,11 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
    <div class="more">
     <article class="card wide"><div><h3>알림함</h3><p>배정, 변경, 수락, 거절, 완료. 기사의 응답이 오는 순간 관리자에게 알려 줍니다.</p></div>
      <div class="nl" aria-label="알림 예시"><div class="nh">오늘 알림<span id="ncount">새 알림 2</span></div>
-      <div class="nt new" id="nnew"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요<span class="ns">에어컨 설치 · 오늘 11:00 - 13:00</span></div><small>방금</small></div>
-      <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 · 10:30 - 12:00</span></div><small>12분 전</small></div>
-      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 · 사유: 일정 중복</span></div><small>25분 전</small></div>
-      <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 · 09:00 - 10:00</span></div><small>40분 전</small></div>
-      <div class="nt"><i style="background:#9a9aa3"></i><div><b>배정</b>강지호 기사님께 보일러 교체를 배정했어요<span class="ns">보일러 교체 · 10:30 - 12:00</span></div><small>1시간 전</small></div>
+      <div class="nt new" id="nnew"><i style="background:#5b45f5"></i><div><b>작업 수락</b>최유나 기사님이 에어컨 설치를 수락했어요<span class="ns">에어컨 설치 | 오늘 11:00 - 13:00</span></div><small>방금</small></div>
+      <div class="nt new"><i style="background:#ee9a12"></i><div><b>일정 변경</b>보일러 교체가 10:30으로 바뀌었어요<span class="ns">박지훈 기사 | 10:30 - 12:00</span></div><small>12분 전</small></div>
+      <div class="nt"><i style="background:#d1343a"></i><div><b>작업 거절</b>가스레인지 교체가 거절됐어요<span class="ns">이도윤 기사 | 사유: 일정 중복</span></div><small>25분 전</small></div>
+      <div class="nt"><i style="background:#3a9a2a"></i><div><b>완료 보고</b>정하린 기사님이 후드 청소를 마쳤어요<span class="ns">후드 청소 | 09:00 - 10:00</span></div><small>40분 전</small></div>
+      <div class="nt"><i style="background:#9a9aa3"></i><div><b>배정</b>강지호 기사님께 보일러 교체를 배정했어요<span class="ns">보일러 교체 | 10:30 - 12:00</span></div><small>1시간 전</small></div>
      </div></article>
     <div class="col">
      <article class="card"><h3>유형 설정</h3><p>직원, 기사, 작업 유형을 정해 두면 배정과 필터에 그대로 쓰입니다.</p><div class="set"><div class="sr"><span>직원</span><div class="chips" aria-hidden="true"><i>김운영</i><i>박서준</i></div></div><div class="sr"><span>기사</span><div class="chips" aria-hidden="true"><i>김민수</i><i>최유나</i><i>이도윤</i><i>+4</i></div></div><div class="sr"><span>작업 유형</span><div class="chips" id="chips" role="group" aria-label="작업 유형 예시"><button type="button" aria-pressed="false">설치</button><button type="button" class="on" aria-pressed="true">점검</button><button type="button" aria-pressed="false">수리</button><button type="button" aria-pressed="false">A/S</button></div></div></div></article>
@@ -659,7 +662,7 @@ header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
     <li><b>첫 배정</b><p>대기함에 작업을 올리고 빈 칸으로 끌어 놓습니다.</p></li>
    </ol>
    <div class="scope">
-    <article class="sc"><h3>포함된 기능</h3><p>가입하면 아래 기능을 모두 씁니다.</p><div class="chips" aria-label="포함된 기능"><i>타임테이블</i><i>진행 보드</i><i>작업 목록</i><i>알림함</i><i>유형 설정</i><i>작업내역 출력</i><i>카카오·Apple 로그인</i></div></article>
+    <article class="sc"><h3>포함된 기능</h3><p>가입하면 아래 기능을 모두 씁니다.</p><div class="chips" aria-label="포함된 기능"><i>타임테이블</i><i>진행 보드</i><i>작업 목록</i><i>알림함</i><i>유형 설정</i><i>작업내역 출력</i><i>카카오, Apple 로그인</i></div></article>
     <article class="sc"><h3>요금</h3><p>무료로 시작할 수 있고, 팀 규모에 맞는 요금은 도입 상담에서 안내합니다.</p><div class="cta sc-cta"><a class="btn pri" href="#start">무료로 시작하기</a><a class="btn sec" href="#start">도입 문의</a></div></article>
    </div>
   </div>
@@ -701,7 +704,7 @@ const P={srch:'<circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3 3"/>',cal:'<
 const ic=(n,s='')=>`<svg class="ic" viewBox="0 0 16 16" style="${s}" aria-hidden="true">${P[n]}</svg>`;
 const side=on=>`<aside class="side"><div class="logo"><i style="background:#fff"></i>Orbit</div><div class="srch">${ic('srch')}검색</div>`+
  [['cal','타임테이블'],['list','작업 목록'],['board','진행 보드'],['ppl','조직 설정']].map(([i,t])=>`<div class="mi ${t===on?'on':''}">${ic(i)}${t}</div>`).join('')+
- `<hr><div class="mi">${ic('bell')}알림함</div><div class="mi">${ic('user')}마이페이지</div><div class="prof"><em>${ic('user')}</em><div>오르빗<small><b>총 관리자</b> · OO건설</small></div>${ic('out','margin-left:auto;width:18px;height:18px;color:#9a9aa8')}</div></aside>`;
+ `<hr><div class="mi">${ic('bell')}알림함</div><div class="mi">${ic('user')}마이페이지</div><div class="prof"><em>${ic('user')}</em><div>오르빗<small><b>총 관리자</b> | OO건설</small></div>${ic('out','margin-left:auto;width:18px;height:18px;color:#9a9aa8')}</div></aside>`;
 const browser=(url,on,body,extra='',cls='')=>`<div class="brw ${cls}"><div class="chrome"><i></i><i></i><i></i><div class="url">${ic('lock','width:12px;height:12px')}orbit.app/${url}</div></div><div class="app">${side(on)}<div class="pg">${body}</div></div>${extra}</div>`;
 
 /* timetable: hours 09-17 */
@@ -720,9 +723,9 @@ const timetable=hero=>{
  `${hero?'<div class="tray" id="tray"><span>대기함</span></div>':''}<div class="tt"><div class="grid"><div class="gh"><div>기사</div><div class="hrs">${hrs}</div></div>`+
  rows.map(([n,r,js],ri)=>`<div class="gr"><div class="who"><em></em><div>${n}<small>${r}</small></div></div><div class="lane" ${ri===1&&hero?'id="lane-t"':''}>${js.map(j=>blk(...j)).join('')}${hero&&ri===1?`<div class="drop" id="drop" style="left:${X(11)}%;width:${X(13)-X(11)}%"></div>`:''}</div></div>`).join('')+
  `<div class="now" style="left:calc(122px + (100% - 122px) * ${(50/60)/8})"></div></div><div class="rail"><svg class="ic" viewBox="0 0 16 16" style="width:18px;height:18px" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 2.5v11"/></svg><div><b ${hero?'id="qn"':''}>5건</b><br>대기함</div></div></div>`;
- const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 · 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
+ const extra=hero?`<div class="drag" id="card" tabindex="0" role="button" aria-label="에어컨 설치 작업 카드. Enter를 누르면 최유나 기사의 11시 칸에 배정합니다."><div class="blk b-reg" style="left:0;width:100%"><span class="st">등록</span><b>에어컨 설치</b><small>11:00 - 13:00 | 대기함</small><span class="who2">${ic('grp','width:11px;height:11px')}직원 (박서준)</span></div></div>`+
   `<div class="path" id="path"></div><div class="hint" id="hint">여기에 놓으면 배정돼요</div><svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#17171c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`+
-  `<div class="toast wait" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 · 11:00 - 13:00 · 방금</small></div></div>`:'';
+  `<div class="toast wait" id="toast" aria-live="polite"><em id="t-ic">${ic('inbox','width:18px;height:18px')}</em><div><b id="t-h">새 작업이 대기함에 들어왔어요</b><small id="t-s">에어컨 설치 | 11:00 - 13:00 | 방금</small></div></div>`:'';
  return browser('timetable','타임테이블',body,extra,'s-tt');
 };
 const chip=k=>`<span class="c c-${{등록:'reg',배정됨:'asg',작업전:'rdy',작업중:'doing',완료:'done',거절:'no',지연:'no'}[k]}">${k}</span>`;
@@ -733,7 +736,7 @@ const board=()=>browser('board','진행 보드',`<h4>진행 보드</h4><div clas
  [[['등록'],'박서준','인덕션 수리','09:00 - 11:00','박대리 기사'],[['배정됨'],'김하늘','에어컨 설치','09:30 - 10:30','김주임 기사'],[['작업전'],'이도현','배관 점검','10:00 - 12:00','이과장 기사'],[['작업중','지연'],'최수아','보일러 교체','10:30 - 11:30','최대리 기사'],[['작업중'],'정민호','식기세척기 설치','13:00 - 15:00','정주임 기사'],[['작업중'],'한예린','후드 청소','14:00 - 15:30','한대리 기사'],[['완료'],'오지환','정수기 점검','15:00 - 17:00','오과장 기사'],[['거절'],'서유진','가스레인지 교체','16:00 - 17:00','서주임 기사']]
  .map(([s,c,n,t,w])=>`<tr><td>${s.map(chip).join('')}</td><td class="m">${c}</td><td class="n">${n}</td><td class="m">${t}</td><td class="m">${w}</td></tr>`).join('')+`</tbody></table>`,'','s-bd');
 const list=()=>browser('jobs','작업 목록',`<h4>작업 목록</h4><div class="tb">${['상태','담당기사','작업유형','기간','등록자'].map(t=>`<span class="ctl">${t} ${ic('chev')}</span>`).join('')}<span class="ctl sp">작업내역 출력</span><span class="ctl dk">${ic('plus')}새 작업 등록</span></div>`+
- `<div class="band">${ic('box','width:18px;height:18px')}대기함 잔여 · 거절 작업<span>대기 5건 · 거절 1건</span></div>`+
+ `<div class="band">${ic('box','width:18px;height:18px')}대기함 잔여 | 거절 작업<span>대기 5건 | 거절 1건</span></div>`+
  `<div class="lst"><table class="tbl"><thead><tr><th>작업명</th><th>상태</th><th>담당기사</th><th>작업유형</th><th>예정시간</th><th>등록자</th><th>최근 수정일</th></tr></thead><tbody>`+
  [['배관 설치',['배정됨'],'박대리 기사','설치','09:00 - 11:00','10분 전'],['에어컨 설치',['배정됨'],'김주임 기사','설치','09:30 - 10:30','1시간 전'],['인덕션 설치',['등록','거절'],'이과장 기사','설치','10:00 - 12:00','3시간 전'],['보일러 설치',['등록'],'최대리 기사','설치','10:30 - 11:30','어제'],['후드 설치',['작업전'],'정주임 기사','설치','13:00 - 15:00','2일 전'],['식기세척기 설치',['작업중'],'박대리 기사','설치','13:00 - 15:00','2일 전'],['정수기 점검',['완료'],'김주임 기사','점검','14:00 - 15:00','3일 전'],['에어컨 수리',['배정됨'],'이과장 기사','수리','15:30 - 17:00','3일 전']]
  .map(([n,s,w,k,t,u])=>`<tr><td class="n" style="font-weight:500">${n}</td><td>${s.map(chip).join('')}</td><td>${w}</td><td>${k}</td><td class="m">${t}</td><td class="m">김운영</td><td class="m">${u}</td></tr>`).join('')+
@@ -819,9 +822,9 @@ function place(){
  done=true;card.remove();cursor.style.opacity=0;drop.remove();
  const lane=$('lane-t');lane.insertAdjacentHTML('beforeend',blk(11,13,'asg','에어컨 설치','11:00 - 13:00','배정됨','land'));
  const b=lane.lastElementChild;$('qn').textContent='4건';
- toast('send','최유나 기사님께 배정했어요','기사 앱으로 알림을 보냈어요 · 에어컨 설치 11:00');
+ toast('send','최유나 기사님께 배정했어요','기사 앱으로 알림을 보냈어요 | 에어컨 설치 11:00');
  msg('<b>배정 완료.</b> 기사가 수락하면 상태가 작업전으로 바뀝니다.');
- timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('grp','최유나 기사님이 작업을 수락했어요','에어컨 설치 · 11:00 - 13:00 · 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
+ timer=setTimeout(()=>{b.className='blk b-rdy';b.querySelector('.st').textContent='작업전';toast('grp','최유나 기사님이 작업을 수락했어요','에어컨 설치 | 11:00 - 13:00 | 방금');msg('<b>수락까지 끝.</b> 전화 한 통 없이 일정이 확정됐습니다.')},1900);
  $('try-btn').lastChild.textContent='다시 해 보기';
 }
 const auto=()=>{if(done)return;$('hint').classList.add('gone');$('path').classList.add('gone');const d=rel(drop),c=rel(card);card.classList.add('back','held');cursor.style.opacity=0;card.style.left=(d.x+(d.w-c.w)/2)+'px';card.style.top=(d.y+(d.h-c.h)/2)+'px';drop.classList.add('hot');setTimeout(place,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
@@ -864,6 +867,6 @@ let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb')
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 <script>{const c=document.querySelector('.hero-top .cta'),e=document.querySelector('.btn.inv')?.parentElement;if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62&&!(innerWidth<=600&&e&&e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>62))};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
-<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));const M=[...document.querySelectorAll('.mm li a')];let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const h=k>=0?L[k].getAttribute('href'):null;M.forEach(a=>a.classList.toggle('is-cur',a.getAttribute('href')===h))};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
+<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));const M=[...document.querySelectorAll('.mm li a')];let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});if(k>=0&&S[k].getBoundingClientRect().bottom<y)k=-1;L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const h=k>=0?L[k].getAttribute('href'):null;M.forEach(a=>a.classList.toggle('is-cur',a.getAttribute('href')===h))};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
 </body>
 </html>
