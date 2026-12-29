@@ -890,3 +890,4 @@ Changes:
 - Hero card: now overlaps only the frame's bezel (18px), sitting in the page gutter, so it never covers sidebar labels or the profile row at any width (it cut 작업 목록, 마이페이지 or 오르빗 at 1280 to 1439 before). Narrower (214px) from 1280 to 1439.
 Not critiqued this round (spacing-only owner ask); critics resume at r87.
 Measured: errors 0 (acts too), no horizontal scroll at 1280/1360/1440/1600/1920, drag/reset/auto/tap pass. Desktop page 5898 → 6466 (from the extra space).
+Artifact updated to 1798534684-3446. Figma: page children listed first (unchanged); this run's desktop 51551:3155 replaced by 51556:2 (x=0); phone 51551:1700 kept (phone layout did not change this round). Owner items untouched. 0 middle dots, dark-band 도입 문의 outline, hero card present; screenshot checked.
