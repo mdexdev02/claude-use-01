@@ -34,5 +34,14 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .phone #layer{position:absolute;left:0;top:0;zoom:1}
 .phone .pop{padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px calc(12px + env(safe-area-inset-left,0px));justify-content:safe center;touch-action:pan-x pan-y}
 .phone .pop.full{position:absolute;inset:auto;left:0;padding:0;justify-content:flex-start;overflow:visible;zoom:var(--z)}
+.phone .pop.sheet{padding:48px env(safe-area-inset-right,0px) calc(73px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);align-items:safe end}
+.sheet>.n{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+.bar{position:fixed;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e3e7ef}
+.bar .dock,.bar .dock>.n:last-child:not(.hit),.bar .dock>.n:not(.hit)>.n{width:100%!important;height:48px!important;align-items:stretch!important}
+.bar .dock>.n:first-child{display:none!important}
+.bar .dock>.n.hit,.bar .dock>.n:not(.hit)>.n>.n{flex:1 1 0!important;width:auto!important;height:48px!important;align-items:center!important;border-radius:24px!important}
+.bar .dock>.n:not(.hit)>.n>.n:first-child:not(:last-child){flex:0 0 28%!important}
+.bar .tx{font-size:16px!important}
+.bar:not(:has(.tx)){display:none}
 .glass{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;width:44px;height:44px;display:grid;place-items:center;border:1px solid #e3e7ef;border-radius:12px;background:#fff;color:#172033}
 .glass.on .v{display:none}

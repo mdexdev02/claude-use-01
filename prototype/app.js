@@ -238,7 +238,20 @@
   if (PHONE) document.body.append(notch);
   const safe = () => { const c = getComputedStyle(notch); return PHONE ? [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0] : [0, 0]; };
   let gapL = 0;
-  const popFit = p => { if (PHONE && !p.full) { const [l, r] = safe(); p.e.style.zoom = Math.min(1, (document.documentElement.clientWidth - l - r - 24) / SC[p.id].w) * p.big; } };
+  const popFit = p => {
+    if (!PHONE || p.full) return;
+    const [l, r] = safe(), room = document.documentElement.clientWidth - l - r, w = SC[p.id].w, k = Math.min(1, (room - (p.bar ? 0 : 24)) / w);
+    p.e.style.zoom = k * p.big;
+    if (p.bar) { p.bar.style.width = k * w + 'px'; p.bar.style.left = l + (room - k * w) / 2 + 'px'; }
+  };
+  /* 휴대폰: 과목 정보 창의 버튼 줄은 창 아래에 실제 크기로 고정하고, 창은 그 위에 붙임 */
+  const dock = p => {
+    if (!PHONE || p.full) return;
+    const d = p.e.querySelector('.dock');
+    if (!d) return;
+    if (!p.bar) { p.w.append(p.bar = el('bar')); p.w.classList.add('sheet'); }
+    p.bar.replaceChildren(d);
+  };
   function fit() {
     if (RAW) return;
     const hero = cur && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
@@ -425,6 +438,7 @@
       e.append(b);
     }
     if (o.id) out.dataset.at = o.id;
+    if (o.dk) out.classList.add('dock');
     if (!RAW && po && isMap(o)) { e.classList.add('map'); e.dataset.w = po.w; e.style.width = px(po.w); }
     if (ints) {
       if (ints.some(q => q[0] === 'ON_CLICK')) { out.classList.add('hit'); out.tabIndex = 0; out.setAttribute('role', 'button'); }
@@ -453,6 +467,7 @@
     else if (n.style && r.po && r.po.rz && !n.style.zIndex) n.style.zIndex = r.po.c.length - +r.path.split('.').pop();
     if (e.classList && e.classList.contains('flow') && n.classList) n.classList.add('flow');
     e.replaceWith(n);
+    pops.forEach(dock);
     place(n);
     for (const [p, x, y] of keep) { const q = P.get(p); if (q && q.isConnected) { q.scrollLeft = x; q.scrollTop = y; } }
     if (act) { const q = P.get(act); if (q && q.focus) q.focus({ preventScroll: true }); }
@@ -549,7 +564,7 @@
       w.style.top = window.scrollY / zoom + 'px'; w.style.width = stage.style.width;
       w.style.setProperty('--vh', Math.max(900, (document.documentElement.scrollHeight - window.scrollY) / zoom) + 'px');
     }
-    popFit(p);
+    dock(p); popFit(p);
     if (!full) { e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); }
   }
   function shut(quick) {
