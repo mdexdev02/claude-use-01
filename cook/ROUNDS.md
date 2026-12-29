@@ -775,3 +775,4 @@ Fixes made after critics:
 - [phone] sonnet, second time: 회사 코드 입력 placeholder 10px to 20px from the pill edge.
 Not taken: hiding text under the bottom fade too (the rows there read as a list that continues); a halo on the phone 변경 and 지연 rings; moving the resting 에어컨 설치 card; a bigger date line in the board mockup; more line-break work (keep-all and the r76 bindings already apply); more table columns in the phone cards; darker 지금까지 text (it is #6e6e73, measured about 4.6:1 on the card); aligning the step rule with the sticky frame; a hairline in the phone menu.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7443, mobile 8735.
+Artifact updated to 1798514798-5ddd. Figma frames swapped to 51510:2 / 51510:1890 (desktop 6965, phone 8735 tall, 4 Orbit에서는 labels, 0 middle dots), screenshot checked.
