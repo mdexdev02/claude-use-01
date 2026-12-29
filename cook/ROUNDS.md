@@ -762,3 +762,4 @@ Fixes made after critics (opus, each checked in the page):
 - [all] closing band 도입 문의 outline .36. The r75 rule used .close, but the class is .end-band, so it never applied (measured .25 desktop, .28 phone before).
 Not taken: re-gridding the closing band (centred on desktop is settled), a fade change on hero slides, bigger 네 단계 type, FAQ x offset, 회사 코드 field padding (measured 24px inside the pill on phone), a tighter 네 단계 list, more padding under the features section, a shorter 첫 배정 line.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Artifact updated to 1798510975-306a. Figma frames swapped to 51508:2 / 51508:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), screenshot checked.
