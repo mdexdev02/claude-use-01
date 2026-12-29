@@ -906,3 +906,12 @@ Fixes made after critics (both on the first two):
 Not taken: cutting the FAQ to three questions (buyers scan the FAQ for exactly those answers, so it is the one place a fact may be said again), dropping the hero card sentence (it is the only desktop instruction and changes after the drop), moving the hero card inside the 120px margin (its overlap with the frame edge follows the owner's reference), removing the in-app page title from the feature stages (product fidelity), reworking phone hero slides 2 and 3 into an assign, notify, accept story (bigger change; candidate for a later round), the 16px gap above phone card mockups.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 6466 → 6432, phone 6093 → 6015.
 Artifact updated to 1798536696-dfb6. Figma: children listed first (unchanged); this run's 51556:2 and 51551:1700 replaced by desktop 51558:2 (x=0) and phone 51558:1705 (x=2503). Owner items untouched. 0 middle dots, 도입 문의 outlines on dark and light, hero card present, closing line gone; screenshot checked.
+
+## Round 88
+
+Time: 10:04 to 10:15
+Trigger: scheduled check-in (no new owner words since r86).
+Change: [phone] hero slides 2 and 3 captions were the same sentences as the 진행 보드 and 작업 목록 cards below (오늘 손봐야 할 작업이 먼저 눈에 띕니다, and the 작업 목록 line). Now the captions are the screen names only, so each benefit is said once, in its card.
+Not taken: turning slides 2 and 3 into an assign, notify, accept story. Slide 1's demo already plays exactly that story (drop → toast → 작업전 with the 수락 toast), so story slides would repeat the demo; and a technician-side screen would need a real technician app UI, which is not confirmed (open question). The carousel stays because the owner asked for the KakaoWork behaviour.
+Not critiqued (two-string change); critics resume when layout changes.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Heights unchanged (desktop 6432, phone 6015).

@@ -857,7 +857,7 @@ if(t){let q=0,ly=scrollY;const f=()=>{q=0;const y=scrollY,up=y<ly-2,dn=y>ly+2;if
 </script>
 <script>
 {const t=document.getElementById('hs'),c=document.getElementById('hsc'),n=document.getElementById('hsn'),m=document.getElementById('try-msg'),tr=m&&m.closest('.try');
-if(t&&c&&n){const L=t.children.length,CAP=[null,'<b>진행 보드.</b> 오늘 손봐야 할 작업이 먼저 눈에 띕니다.','<b>작업 목록.</b> 지난 작업을 찾고 그대로 내보냅니다.'];let cur=0,keep='';
+if(t&&c&&n){const L=t.children.length,CAP=[null,'<b>진행 보드</b>','<b>작업 목록</b>'];let cur=0,keep='';
 const at=()=>{const w=t.clientWidth-48+12;return w>0?Math.round(t.scrollLeft/w):0};
 const set=i=>{if(i===cur)return;if(cur===0&&m)keep=m.innerHTML;cur=i;c.textContent=(i+1)+' / '+L;n.querySelectorAll('.hsb').forEach(b=>b.disabled=(+b.dataset.d<0?i===0:i===L-1));if(m){m.innerHTML=i?CAP[i]:keep}tr&&tr.classList.toggle('off',!!i)};
 n.querySelector('.hsb[data-d="-1"]').disabled=true;
