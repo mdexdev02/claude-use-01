@@ -789,3 +789,19 @@ Fixes made after critics (opus, second round in a row for the first):
 Not taken: the 지연 ring ending near 완료 (desktop), the 상태 탭 KPI crop (settled), the truncated 인덕… block (natural for an 80-minute block), more line-break work, bigger 알림함 secondary text, a tighter hero right column, the first step's rule while the stage is still arriving (it lines up once pinned), the 7px offset between the 포함된 기능 and 요금 bottom rows, rewording the 알림함 description.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7443, mobile 8760.
 Artifact updated to 1798518448-00dc. Figma: new frames 51534:2 / 51534:1890 (phone 8761 tall, 4 Orbit에서는 labels, 0 middle dots). The old desktop frame 51510:2 was removed; the old phone frame 51510:1890 was already gone. The page now holds three items this run did not make (Logo 51512:10201, Logo 51520:24404, screenshot 51520:24410 at x=1700), left untouched; the phone frame moved to x=2503 so it does not cover the screenshot.
+
+## Round 81
+
+Time: 05:19 to 05:28
+Trigger: scheduled check-in.
+Checked first: the 포함된 기능 chips and 요금 buttons already end on one bottom line (275/275 at 1280); only their centres differ because the buttons are taller. No change.
+Changes before critics: [all] 요금 sentence balanced (no break between 도입 and 상담에서).
+Critics (compare/r81): opus layout 90, typography 89, color 89, fidelity 91, staging 90, interaction 90. sonnet 84, 83, 85, 90, 83, 85.
+Fixes made after critics:
+- [all] 알림함 card: 6px between title and description like the other two cards (was 0, its heading sits in a wrapper outside the card's flex gap). Measured 6/6/6 at 1280 and 390. (sonnet)
+- [phone] header 무료로 시작하기 hides only once at least half of the hero, 요금 or closing-band button row is on screen (was: any pixel). (sonnet)
+- [phone] 작업 목록 card and hero slide 3 list: right border dropped at the cut edge. (opus)
+- [desktop] FAQ answers text-wrap balance: 497+117 → 314+300 and 570+152 → 355+367. Phone keeps pretty (balance squeezed lines to 166px). (opus, two rounds running)
+- [desktop] comparison table: hairline under the 상황 | 지금까지 | Orbit에서는 header row; phone cards keep no top line. (opus)
+Not taken: a white surface behind the Orbit에서는 column (the violet header is the one accent), hiding neighbouring hero slides (the peek is the swipe hint), bigger step list type (settled), the FAQ icon (both are the same 12px glyph, the open one rotated 45°), grey instead of tinted phone feature cards (KakaoWork pattern), framing both phone tables alike.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
