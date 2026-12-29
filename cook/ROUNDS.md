@@ -734,3 +734,16 @@ Fixes made after critics:
 Not taken: the phone 박지훈 block badge (the block is 91px wide, badge hidden on purpose); a 4-across KPI row in the phone 진행 보드 card; equal-height slide captions; shorter slide-1 caption; FAQ list x alignment; neutral chips are already single 1px #e3e3e8.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
 Artifact updated to 1798503552-6f0c. Figma frames swapped to 51500:2 / 51500:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), outlines on 4 도입 문의 buttons, screenshot checked.
+
+## Round 77
+
+Time: 01:11 to 01:20
+Trigger: scheduled check-in.
+Changes before critics: [phone] slide captions bottom-aligned for a 12px gap above the browser bar on every slide (reverted, see below); hero slide 2 bottom fade 40px to 14px, so the 보일러 교체 late row reads clearly.
+Critics (compare/r77): opus layout 88, typography 86, color 89, fidelity 91, staging 88, interaction 86. sonnet 83, 84, 85, 86, 82, 84.
+Fixes made after critics:
+- [phone] both critics: the bottom-aligned one-line captions made the text jump 21px on every swipe. Reverted to top alignment; the first line now sits at the same y on all three slides (the uneven gap above the browser bar is the smaller cost).
+- [phone] sonnet, second round in a row: the neutral 작업 목록 chips drew a 1px border plus a 1px inset shadow (2px). Shadow removed; they now match 작업내역 출력.
+- [desktop][phone] opus: the 기능 nav item and its ☰ menu row stay current through the 알림부터 로그인까지 section (.xtra), so nothing goes blank between 기능 and 이용 방법. Measured: 3300, 3800 and 4400 give 기능; 4800 이용 방법; 6400 none.
+Not taken: hiding the desktop header CTA while the hero buttons show (a standard desktop pattern); shortening the slot pill (r71 wording); reversing the two-tone H2 weight (heading changes are settled); an intro line for 알림부터 로그인까지; an earlier time axis in the phone 타임테이블 card; more padding inside the phone 지연 ring; a tighter closing band.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.

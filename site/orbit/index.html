@@ -468,7 +468,7 @@ body .sc-cta .btn.sec:hover{background:#f7f7f9}
 @media (min-width:1081px){body .dif p{max-width:340px}}
 @media (max-width:600px){body .hs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 body #steps .step[data-i="1"] .tbl tbody tr:has(.c-no) td{background:#fff4f4}}
-@media (max-width:600px){body #steps .step[data-i="2"] .tb .ctl:not(.sp):not(.dk):not(.fon){box-shadow:inset 0 0 0 1px #e3e3e8}
+@media (max-width:600px){body #steps .step[data-i="2"] .tb .ctl:not(.sp):not(.dk):not(.fon){box-shadow:none}
 body #hs-1 .kp{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;row-gap:0}
 body #hs-1 .kp strong{font-size:18px;margin-top:4px}
 body #hs-1 .tbl tbody tr:has(.c-no) td{background:#fff4f4}
@@ -477,7 +477,6 @@ body #steps .step[data-i="1"] .pg>.live,body #hs-1 .pg>.live{margin-top:8px}
 body #steps .step[data-i="1"] .kp{padding-inline:8px}
 body .close .btn.ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}
 body details p{text-wrap:pretty}
-body .hero .stage .try.off{align-items:flex-end}
 body .hero .hsl:nth-child(2) .fit{-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
 nav ul a{position:relative;transition:color .2s}
@@ -869,6 +868,6 @@ let tg=null,tt=0;n.addEventListener('click',e=>{const b=e.target.closest('.hsb')
 </script>
 <script>{const h=document.querySelector('header');if(h){let q=0;const f=()=>{q=0;h.classList.toggle('hdl',scrollY>4)};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}}</script>
 <script>{const c=document.querySelector('.hero-top .cta'),e=document.querySelector('.btn.inv')?.parentElement;if(c){let q=0;const f=()=>{q=0;document.body.classList.toggle('hcta',c.getBoundingClientRect().bottom<62&&!(innerWidth<=600&&e&&e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>62))};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}}</script>
-<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));const M=[...document.querySelectorAll('.mm li a')];let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});if(k>=0&&S[k].getBoundingClientRect().bottom<y)k=-1;L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const h=k>=0?L[k].getAttribute('href'):null;M.forEach(a=>a.classList.toggle('is-cur',a.getAttribute('href')===h))};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
+<script>{const L=[...document.querySelectorAll('nav ul a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));const M=[...document.querySelectorAll('.mm li a')];let q=0;const f=()=>{q=0;const y=innerHeight*.3;let k=-1;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});if(k>=0&&(S[k].id==='features'&&document.querySelector('.xtra')||S[k]).getBoundingClientRect().bottom<y)k=-1;L.forEach((a,i)=>{a.classList.toggle('is-cur',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const h=k>=0?L[k].getAttribute('href'):null;M.forEach(a=>a.classList.toggle('is-cur',a.getAttribute('href')===h))};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()}</script>
 </body>
 </html>
