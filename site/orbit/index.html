@@ -210,7 +210,7 @@ h2 span{color:var(--mute)}
 .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
 .step:first-child{min-height:56vh;justify-content:flex-start;padding-top:12px}
 .step{transition:opacity .35s}
-@media (min-width:1081px){.step{justify-content:flex-start!important;padding-block:0!important;min-height:70vh!important}.si{position:sticky;top:calc(var(--pt,200px) + 4px);padding-block:24px}.step:last-child{min-height:76vh!important}}
+@media (min-width:1081px){.step{justify-content:flex-start!important;padding-block:0!important;min-height:70vh!important}.si{position:sticky;top:calc(var(--pt,200px) - 24px);padding-block:24px}.step:last-child{min-height:76vh!important}}
 @media (max-width:1080px){.step li{padding-left:0!important}.step li::before{display:none}.step.on li:not(.at){color:var(--soft)}.step.on li:not(.at) b{color:var(--ink)}}
 .step{transition:opacity .35s,transform .35s}.step:not(.on){opacity:.3}@media (min-width:1081px){.step.past{opacity:0;transform:translateY(-24px);pointer-events:none}}.step:not(.on):hover{opacity:.5}
 .step .k{display:block;width:100%;padding-top:20px;box-shadow:inset 0 2px 0 var(--line);transition:box-shadow .3s;border-radius:0}
@@ -485,6 +485,7 @@ body #steps .step[data-i="1"] .kp{padding:10px 8px 12px;row-gap:4px}
 body #steps .step[data-i="1"] .kp>div{padding:10px 22px}
 body #steps .step[data-i="0"] .hz .now{display:block}
 body .sso .cd{padding-left:20px}
+body .mm .mm-note{border-top:1px solid #ededf0;padding-top:20px}
 body #steps .step[data-i="1"] .tbl th,body #hs-1 .tbl th{box-shadow:1px 0 0 #f3f3f6}
 body #steps .step[data-i="1"] .tbl tbody tr:has(.c-no) td,body #hs-1 .tbl tbody tr:has(.c-no) td{box-shadow:1px 0 0 #fff4f4}}
 /* r70: desktop nav marks the section in view; comparison "after" header in violet */
