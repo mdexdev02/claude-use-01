@@ -878,3 +878,15 @@ Not taken: shortening the 진행 보드 point 총 작업 24건 중 작업중 8, 
 Measured: errors 0 (acts too), no horizontal scroll at 1100/1279/1280/1440/820/390, drag/reset/auto/tap pass. Desktop page 7323 → 5898. Phone 8767 → 5889.
 Decisions: floating cards from r84 dropped although they came from the owner's reference; the reference's edge-overlap idea stays with the one instruction card. Easy to bring back.
 Artifact updated to 1798533371-107c. Figma: page children listed first (unchanged); this run's 51548:2 / 51548:1937 removed, new 51551:3155 (desktop, x=0) and 51551:1700 (phone, x=2503). Owner items untouched. 0 middle dots; dark-band 도입 문의 outlines; screenshot checked. The first desktop import (51551:2) dropped the hero card because the snapshot froze its entrance at opacity 0; figsnap now forces .hero .try visible, that frame was replaced. The Figma snapshot still opens the first FAQ item on purpose (shows the open state); the live page starts closed.
+
+## Round 86
+
+Time: 08:45 to 09:05
+Trigger: owner feedback. Owner's words: "여백이 너무 좁아 널널하게 그리고 메인문구 행간 왤케 좁아"
+Changes:
+- Leading: H1 106% → 120% (letter spacing -.038em → -.03em), H2 108% → 122% (-.04em → -.032em), desktop and tablet. The phone keeps its own 128% and 132%.
+- Gutters: content width min(1280, 100% - 2 x max(5vw,20)) → min(1200, 100% - 2 x max(8vw,24)). Side margin 80 → 120 at 1440, 102 at 1280, 88 at 1100.
+- Vertical rhythm, 1081px and up: hero top 36 → 48-80, headline to device 44 → 64-96, hero columns gap 48 → 56-104, section top 112 → 136-184, heading to content 52 → 56-88, 알림함 band 112 → 120-168 inside and 136-184 above, FAQ to closing band 144 → 160-200.
+- Hero card: now overlaps only the frame's bezel (18px), sitting in the page gutter, so it never covers sidebar labels or the profile row at any width (it cut 작업 목록, 마이페이지 or 오르빗 at 1280 to 1439 before). Narrower (214px) from 1280 to 1439.
+Not critiqued this round (spacing-only owner ask); critics resume at r87.
+Measured: errors 0 (acts too), no horizontal scroll at 1280/1360/1440/1600/1920, drag/reset/auto/tap pass. Desktop page 5898 → 6466 (from the extra space).
