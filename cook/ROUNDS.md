@@ -747,3 +747,4 @@ Fixes made after critics:
 - [desktop][phone] opus: the 기능 nav item and its ☰ menu row stay current through the 알림부터 로그인까지 section (.xtra), so nothing goes blank between 기능 and 이용 방법. Measured: 3300, 3800 and 4400 give 기능; 4800 이용 방법; 6400 none.
 Not taken: hiding the desktop header CTA while the hero buttons show (a standard desktop pattern); shortening the slot pill (r71 wording); reversing the two-tone H2 weight (heading changes are settled); an intro line for 알림부터 로그인까지; an earlier time axis in the phone 타임테이블 card; more padding inside the phone 지연 ring; a tighter closing band.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7385, mobile 8729.
+Artifact updated to 1798507287-b71c. Figma frames swapped to 51502:2 / 51502:1900 (phone 8729 tall, 4 Orbit에서는 labels, 0 middle dots), outlines on 4 도입 문의 buttons, screenshot checked.
