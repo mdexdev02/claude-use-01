@@ -916,3 +916,12 @@ Not taken: turning slides 2 and 3 into an assign, notify, accept story. Slide 1'
 Not critiqued (two-string change); critics resume when layout changes.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Heights unchanged (desktop 6432, phone 6015).
 Artifact updated to 1798538832-a58d. Figma not refreshed: the change shows only after swiping to phone slide 2 or 3, and the Figma frames capture slide 1, so 51558:2 and 51558:1705 already match this round.
+
+## Round 88b (Figma comments)
+
+Trigger: owner's words: "지금 코멘트 달린거 수정 ㄱ". Unresolved comments on page 소개페이지 (all written 2026-12-29 04:10 to 04:22 UTC on an earlier frame):
+- "기능, 이용방법 이런거 누르면 내려가게" (liinn). The web nav already scrolled to its sections, but after r86's bigger section padding the heading landed about 280px down. Fix: at 1081px and up, #features, #how and #faq have scroll-margin-top calc(48px - section padding), so each heading lands 128px from the top (56px under the 72px header) at 1100, 1440 and 1920 (measured). In Figma, desktop frame 51558:2: the nav items 기능 (51558:11), 이용 방법 (51558:14) and 자주 묻는 질문 (51558:16) now have On click → Scroll to the section heading (51558:478, 51558:1592, 51558:1625), scroll animate, ease in and out, 0.6s. The frame is already the flow start (Flow 1). Read back: 3 interactions, as intended.
+- "liinn 도메인" (준용): a note to a teammate about the domain; no domain is decided, so nothing changed (orbit.app stays a stand-in).
+- "꼭 전달 / 꼭 전달하기" and replies: notes between teammates, not design asks; left alone.
+Comments were not marked resolved (other people's threads in a shared file; the owner's standing auto-resolve rule covers the 한성잇! file only).
+IMPORTANT for later Figma refreshes: a new import replaces 51558:2, so the three nav Scroll to interactions must be added again on the new frame.
