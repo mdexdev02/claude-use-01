@@ -832,3 +832,26 @@ Fixes made after critics (sonnet):
 Not taken: matching the now-line time on the phone (the phone window starts just before 10:00, so 09:46 cannot show without shifting the whole timetable), the phone FAQ answer gap (measured 30px on phone and 31px on desktop, already the same), the phone comparison wraps (pretty already gives the best breaks: 206+117 vs 251+73), the header pill hiding earlier (r81 rule is the middle of two opposite critic asks), the step 3 rule outlasting the stage at the section end (pre-existing hand-off, measured the same before r80), removing the slide-1 bubble, the bottom fades on phone cards (settled), the hero technician order, FAQ x and closing band padding.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass.
 Artifact updated to 1798529516-d15c. Figma: page children listed first (unchanged); this run's 51541:2 / 51541:1891 removed, new 51545:2 (x=0) and 51545:1891 (x=2503). Owner items untouched. 4 labels, 0 middle dots, two 도입 문의 outlines; screenshot checked.
+
+## Round 84
+
+Time: 07:40 to 08:10
+Trigger: owner request, with a new reference (refs/R04-user-hero-2026-12-29.png). Owner's words: "랜딩 페이지 상단 화면구성을 이런 느낌으로 하고싶어. 핸드폰 대신 데스크탑 목업이겠지." Also "계속 다듬어". The planned features-section-end fix moved to r85.
+Changes before critics (desktop, 1081px and up; tablet and phone unchanged):
+- Hero rebuilt after R04: headline left, paragraph and buttons right as before; below them a full-bleed cool band behind the top, the live timetable centred in a dark desktop frame (10px bezel, 24px top radius) cut at the band's bottom, and three floating white cards overlapping the frame edges (two left, one right). Header takes the band colour at the top, white again once scrolled.
+- Cards use only data the mockups already show: 오늘 전체 작업 24건 with 작업중 8, 완료 10; an alert; the late 보일러 교체 job. Entrance rise 0.35/0.5/0.65s, off under reduced motion. Cards never take clicks, so the drag demo works through them.
+- Card x is computed from the frame edge (--dw), so nothing cuts sidebar labels at 1100 to 1440; .hero .stage overflow opened so cards can leave the frame, .hero overflow clip keeps the frame shadow inside the band. crop .74 tried and dropped (empty strip below the last row).
+Critics (compare/r84, mock row 1 = R04 vs render): opus layout 85, typography 87, color 84, fidelity 89, staging 83, interaction 87. sonnet 80, 87, 83, 89, 77, 80.
+Fixes made after critics:
+- Alert card now shows the existing 작업 거절 | 가스레인지 교체 alert (red dot) instead of 최유나's acceptance, which only happens after the drop. (sonnet)
+- 지연 card drops the 10:30 - 11:30 time: the hero now-line sits before 10:00, so a 10:30 job cannot already be late. (sonnet)
+- Band made visible: #dfe8f7 to #f1f4fa with a soft white bloom behind the frame. (both)
+- Caption row tightened and stage margin 44-72 → 28-44px: frame top 441 → 412 at 1440. (both)
+- Right card narrower (208px) and lower (64%), clear of the 5건 대기함 label and the dragged card. (both)
+- Cards get a wide soft shadow (0 24px 64px, .13); the 24건 card gets a status bar in the board's chip colours (8/24 작업중, 10/24 완료, rest grey). (both)
+- Frame bezel #1b1b22 with a 1px inner highlight and a broader ambient shadow. (sonnet)
+- 도입 문의 and 로그인 on the band are white with hover #f1f3f8 and press #e8ebf2 (they were invisible on the tint).
+- 거절 alert set on two even lines (가스레인지 교체가 / 거절됐어요); Figma had broken it as 거절됐/어요.
+Not taken: moving the caption and 자동으로 보기 pill into the browser bar (the instruction must stay readable before the try), frosted cards (blur over a dark frame reads grey), extending the band to the fold at any height (fold varies; band ends at the frame cut), avatars on the alert card, retinting the phone hero (owner set the phone pattern separately).
+Measured: errors 0 (acts too), no horizontal scroll at 1100/1280/1440/820/390, drag/reset/auto/tap pass. Desktop page 7417 → 7323.
+Artifact updated (r84). Figma: page children listed first (unchanged); this run's 51545:2 / 51545:1891 removed, new 51548:2 (x=0) and 51548:1937 (x=2503). Owner items untouched. 0 middle dots; Orbit에서는 label nodes 1 desktop + 4 phone; two dark-band 도입 문의 outlines plus the phone hero one; screenshot checked. figsnap now forces .flt visible (animations are off in snapshots).

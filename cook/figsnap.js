@@ -41,7 +41,7 @@ const fs = require('fs');
       });
     }
     const css = `header{position:relative!important}
-*{animation:none!important}
+*{animation:none!important}.flt{opacity:1!important;transform:none!important}
 .qa summary::after{content:'+'!important;background:none!important;width:auto!important;height:auto!important;font-size:24px;font-weight:300;line-height:1;transform:none!important}.qa details[open] summary::after{content:'\u2212'!important}
 ${desk ? `.feat{grid-template-columns:minmax(0,1fr)!important}.steps{display:block}
 #steps .step{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,4vw,64px);min-height:0!important;opacity:1!important;transform:none!important;margin-bottom:clamp(96px,8vw,128px);align-items:center}
