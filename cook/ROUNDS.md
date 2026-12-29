@@ -776,3 +776,15 @@ Fixes made after critics:
 Not taken: hiding text under the bottom fade too (the rows there read as a list that continues); a halo on the phone 변경 and 지연 rings; moving the resting 에어컨 설치 card; a bigger date line in the board mockup; more line-break work (keep-all and the r76 bindings already apply); more table columns in the phone cards; darker 지금까지 text (it is #6e6e73, measured about 4.6:1 on the card); aligning the step rule with the sticky frame; a hairline in the phone menu.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7443, mobile 8735.
 Artifact updated to 1798514798-5ddd. Figma frames swapped to 51510:2 / 51510:1890 (desktop 6965, phone 8735 tall, 4 Orbit에서는 labels, 0 middle dots), screenshot checked.
+
+## Round 80
+
+Time: 04:18 to 04:27
+Trigger: scheduled check-in.
+Changes before critics: [desktop] the step text column sticks 28px higher, so the active step's rule is level with the top of the grey stage (measured 173/173 at 1280); the scroll hand-over between steps is unchanged. [phone] hairline and 20px above the ☰ menu's login note and buttons.
+Critics (compare/r80): opus layout 90, typography 89, color 91, fidelity 90, staging 88, interaction 89. sonnet 83, 83, 85, 90, 83, 84.
+Fixes made after critics (opus, second round in a row for the first):
+- [phone] 진행 보드 and 작업 목록 card tables, and hero slides 2 and 3, now run to the frame edge (were 14px short with a rounded right edge), so all three screens crop the same way as the timetable. The KPI panel and filters keep their inset.
+- [phone] the 네 단계 list closes with a 2px rule under 첫 배정, like the rules above each row.
+Not taken: the 지연 ring ending near 완료 (desktop), the 상태 탭 KPI crop (settled), the truncated 인덕… block (natural for an 80-minute block), more line-break work, bigger 알림함 secondary text, a tighter hero right column, the first step's rule while the stage is still arriving (it lines up once pinned), the 7px offset between the 포함된 기능 and 요금 bottom rows, rewording the 알림함 description.
+Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Desktop 7443, mobile 8760.
