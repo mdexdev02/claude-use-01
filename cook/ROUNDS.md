@@ -915,3 +915,4 @@ Change: [phone] hero slides 2 and 3 captions were the same sentences as the 진�
 Not taken: turning slides 2 and 3 into an assign, notify, accept story. Slide 1's demo already plays exactly that story (drop → toast → 작업전 with the 수락 toast), so story slides would repeat the demo; and a technician-side screen would need a real technician app UI, which is not confirmed (open question). The carousel stays because the owner asked for the KakaoWork behaviour.
 Not critiqued (two-string change); critics resume when layout changes.
 Measured: errors 0 (acts too), no horizontal scroll, drag/reset/auto/tap pass. Heights unchanged (desktop 6432, phone 6015).
+Artifact updated to 1798538832-a58d. Figma not refreshed: the change shows only after swiping to phone slide 2 or 3, and the Figma frames capture slide 1, so 51558:2 and 51558:1705 already match this round.
