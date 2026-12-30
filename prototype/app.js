@@ -252,12 +252,17 @@
   let gapL = 0, gapT = 0;
   const TOP = 52;
   /* 휴대폰용 한 줄 배치가 따로 있는 화면(m)은 폭 393으로 짠 것을 실제 크기로 그린다 */
-  const REAL = id => PHONE && id && SC[id].m !== undefined, MOB = 393;
+  /* 따로 짠 배치가 없는 화면(LINE1)은 PC 배치를 아래 reflow()가 한 줄로 다시 놓는다 */
+  const LINE1 = id => PHONE && !!id && SC[id].m === undefined && !SC[id].hero && SC[id].w >= 1440;
+  const SEA = id => PHONE && !!id && !!SC[id].hero && innerWidth < 600 && innerHeight > innerWidth;
+  let wasSea = false;
+  const REAL = id => PHONE && !!id && (SC[id].m !== undefined || LINE1(id) || SEA(id)), MOB = 393;
   const popFit = p => {
     if (!PHONE || p.full) return;
-    const [l, r] = safe(), room = document.documentElement.clientWidth - l - r, w = SC[p.id].w, k = Math.min(1, (room - (p.bar ? 0 : 24)) / w);
-    p.e.style.zoom = k * p.big;
-    if (p.bar) { p.bar.style.width = k * w + 'px'; p.bar.style.left = l + (room - k * w) / 2 + 'px'; }
+    const [l, r] = safe(), room = document.documentElement.clientWidth - l - r, full = p.bar && p.bar.querySelector('.tx'), w = Math.min(SC[p.id].w, room - (full ? 0 : 24));
+    p.e.style.zoom = p.big;
+    if (p.width !== w) { p.width = w; reflow(p.e, w); }
+    if (p.bar) { p.bar.style.width = w + 'px'; p.bar.style.left = l + (room - w) / 2 + 'px'; }
   };
   /* 휴대폰: 과목 정보 창의 버튼 줄은 창 아래에 실제 크기로 고정하고, 창은 그 위에 붙임 */
   const dock = p => {
@@ -269,7 +274,7 @@
   };
   function fit() {
     if (RAW) return;
-    const hero = cur && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
+    const sea1 = SEA(cur), hero = cur && !sea1 && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
     const vw = document.documentElement.clientWidth - l - r0, vh = window.innerHeight;
     const real = REAL(cur), sh = PHONE && cur ? shellOf(cur) : null, page = real ? MOB : sh ? 1440 - SIDE - (sh.c.some(k => isChats(N[k])) ? 240 : 0) : 1440;
     zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : real && vw > 480 ? 1 : vw < 1400 ? vw / page : vw > 1920 ? vw / 1920 : 1;
@@ -277,7 +282,7 @@
     let tall = vh / zoom;
     if (PHONE) {
       stage.style.width = vw / zoom + 'px';
-      if (real) tall = (vh - TOP) / zoom;
+      if (real) tall = (vh - (sea1 ? 0 : TOP)) / zoom;
       else if (!hero) tall = page < 1000 ? Math.max(900, (vh - TOP) / zoom + 72) : 900;   // 대화 화면은 입력 칸이 창 맨 아래로
       zoom *= big;
       gapT = sh ? TOP + (parseFloat(getComputedStyle(notch).paddingTop) || 0) : 0;
@@ -286,7 +291,7 @@
     }
     if (PHONE) { document.documentElement.classList.toggle('chat', !real && page < 1000); document.documentElement.classList.toggle('real', real); }
     r.setProperty('--z', zoom); r.setProperty('--vh', tall + 'px');
-    stage.className = hero ? 'hero' : '';
+    stage.className = hero ? 'hero' : sea1 ? 'sea' : '';
     if (!hero) stage.style.height = '';
     else {
       /* 아래쪽은 바다뿐이면 자르고, 글자나 버튼이 있으면 스크롤 */
@@ -295,9 +300,9 @@
       for (const t of stage.querySelectorAll('.hit,.tx')) { const b = rect(t); if (b.width < 1200 * zoom) low = Math.max(low, b.bottom - top); }
       stage.style.height = Math.max(tall * zoom, Math.min(low + 24, 900 * zoom)) / zoom + 'px';
     }
-    for (const m of stage.querySelectorAll('.map')) { const w = m.parentNode.clientWidth; if (w) { r.setProperty('--mz', w / parseFloat(m.dataset.w)); break; } }
+    if (!LINE1(cur)) for (const m of stage.querySelectorAll('.map')) { const w = m.parentNode.clientWidth; if (w) { r.setProperty('--mz', w / parseFloat(m.dataset.w)); break; } }
   }
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => { fit(); if (LINE1(cur) && stage.firstChild && stage.firstChild._w !== lineW()) reflow(stage.firstChild, lineW()); if (cur && SC[cur].hero && PHONE) { if (SEA(cur) !== wasSea) show(cur); else if (wasSea) sea(stage.firstChild); } });
 
   /* ---------- 요소 하나 그리기 ---------- */
   function R(i, path, po, sc, root) {
@@ -488,6 +493,7 @@
     e.replaceWith(n);
     pops.forEach(dock);
     place(n);
+    if (PHONE) again(n);
     for (const [p, x, y] of keep) { const q = P.get(p); if (q && q.isConnected) { q.scrollLeft = x; q.scrollTop = y; } }
     if (act) { const q = P.get(act); if (q && q.focus) q.focus({ preventScroll: true }); }
     return n;
@@ -513,6 +519,532 @@
     if (ch.has('#' + v[0])) return true;
     return Object.values(v[2]).some(x => x && x.a && ch.has(x.a));
   };
+
+  /* ---------- 휴대폰: PC 배치를 한 줄로 다시 놓기 ----------
+     크기를 줄이지 않고 놓는 방법만 바꾼다. 카드는 위아래로, 표는 두 줄 목록으로, 학기 보드는 한 학기씩 옆으로. */
+  const lineW = () => Math.min(480, Math.round(document.documentElement.clientWidth - safe()[0] - safe()[1] > 480 ? 480 : MOB));
+  const ink = document.createElement('canvas').getContext('2d'), inkC = new Map();
+  const nd = e => N[e._r.i];
+  const nodes = e => [...e.children].filter(k => k._r);
+  const inFlow = e => nodes(e).filter(k => !nd(k).ab);
+  function textW(e, o) {
+    if (o.g !== undefined) return o.w;
+    const runs = o.tb ? [[e.textContent, ...o.t[0].slice(1)]] : o.t;
+    let w = 0, top = 0;
+    for (const q of runs) q[0].split(/[\n\u2028]/).forEach((t, j) => {
+      const k = q[2] + q[1] + t;
+      if (!inkC.has(k)) { ink.font = `${WG[q[2]] || 400} ${q[1]}px "Pretendard Variable",Pretendard,sans-serif`; inkC.set(k, ink.measureText(t).width + t.length * (q[4] || 0) / 100 * q[1]); }
+      if (j) w = 0;
+      w += inkC.get(k); top = Math.max(top, w);
+    });
+    return Math.ceil(top) + 1;
+  }
+  /* 줄바꿈 없이 다 보이려면 필요한 폭 */
+  function need(e) {
+    const o = nd(e);
+    if (o.k === 'T') return textW(e, o);
+    const f = (o.z || [0])[0] === 2;
+    if (!o.c || !o.l) return f ? 0 : o.w;
+    const k = inFlow(e);
+    if (!k.length) return f ? 0 : o.w;
+    const pad = o.l[2] + o.l[4], gap = o.l[6] === 3 ? 8 : Math.max(o.l[5], 0), all = k.map(need);
+    return pad + (o.l[0] === 'H' ? all.reduce((a, b) => a + b, 0) + gap * (all.filter(v => v > 0).length - 1) : Math.max(...all));
+  }
+  const css = (e, m) => { if (e._was === undefined) e._was = e.style.cssText; for (const k in m) e.style.setProperty(k, m[k]); };
+  const wordy = e => /\S/.test(e.textContent);
+  const lineOf = o => (o.k !== 'T') && !(o.c && o.c.length) && (o.w <= 1.5 || o.h <= 1.5);
+  const hollow = e => nd(e).k === 'T' ? !wordy(e) : !wordy(e) && !e.querySelector('svg,img') && !nd(e).i && !(nd(e).f && nd(e).f.length) && !nd(e).s;
+  const wrapT = (e, w) => { const o = nd(e); css(e, { 'white-space': 'normal', 'word-break': 'keep-all', 'overflow-wrap': 'anywhere', height: 'auto', 'min-width': '0', 'max-width': px(w), overflow: 'visible', 'text-overflow': 'clip' }); if (o.t.length > 1) css(e, { 'line-height': 'normal' }); };
+
+  /* 표의 한 줄인지: 가로로 셋 이상 나란한, 낮고 긴 줄 */
+  const isRow = e => { const o = nd(e); return !!(o.l && o.l[0] === 'H' && !(o.s && o.r && o.r[0]) && o.w > 480 && o.h <= 84 && cellsOf(e).length >= 3 && cellsOf(e).filter(chipish).length < 3); };
+  const chipish = q => { const c = nd(q); if (c.k !== 'F') return false; if (c.s && c.r && c.r[0] >= 12 && c.h >= 28) return true; const z = inFlow(q); return !(c.f && c.f.length) && z.length > 0 && z.length < 4 && chipish(z[0]); };
+  const gather = e => {
+    if (isRow(e)) return [e];
+    const o = nd(e);
+    if (o.k !== 'F' || !o.l || o.l[0] !== 'V' || o.s || o.w < 480 || o.l[4] > 8) return null;
+    const out = [];
+    for (const k of inFlow(e)) { if (lineOf(nd(k)) || nd(k).h < 1) continue; const r = gather(k); if (!r) return null; out.push(...r); }
+    return out.length ? out : null;
+  };
+  const cellsOf = e => inFlow(e).filter(k => !lineOf(nd(k)));
+  const plainRow = e => cellsOf(e).every(k => { const c = nd(k), z = c.k === 'F' && !c.i && !(c.f && c.f.length) ? inFlow(k) : []; return c.k === 'T' || hollow(k) || (z.length === 1 && nd(z[0]).k === 'T'); }) && !nd(e).i;
+
+  const bare = e => { const o = nd(e); return need(e) - (o.k === 'F' && o.l ? o.l[2] + o.l[4] : 0); };
+  function table(rows, W, head) {
+    const n = Math.max(...rows.map(r => cellsOf(r).length)), same = rows.length > 1 && rows.every(r => cellsOf(r).length === n);
+    if (same && n >= 3) {
+      const col = [...Array(n)].map((_, j) => Math.max(...rows.map(r => Math.max(bare(cellsOf(r)[j]), 12)))), gap = 8;
+      const sum = col.reduce((a, b) => a + b, 0) + gap * (n - 1), pad = r => Math.min(nd(r).l[4], 8) + Math.min(nd(r).l[2], 8);
+      if (sum + Math.max(...rows.map(pad)) <= W) {
+        const big = col.indexOf(Math.max(...col.slice(0, 2)));
+        for (const r of rows) {
+          css(r, { width: 'auto', 'align-self': 'stretch', 'padding-left': px(Math.min(nd(r).l[4], 8)), 'padding-right': px(Math.min(nd(r).l[2], 8)), gap: px(gap), 'justify-content': 'flex-start' });
+          cellsOf(r).forEach((k, j) => css(k, { flex: j === big ? `1 1 ${px(col[j])}` : `0 0 ${px(col[j])}`, width: 'auto', 'min-width': '0', 'padding-left': '0', 'padding-right': '0' }));
+        }
+        return;
+      }
+    }
+    for (const r of rows) for (const q of nodes(r)) { const c = nd(q); if (c.ab && c.y >= 24 && c.h > 60 && c.w > 100 && c.w < 340) menuAt(r, q, nd(r), c); }
+    const title = head ? cellsOf(head).map(k => k.textContent.trim()) : [];
+    for (const r of rows) {
+      if (r === head) { css(r, { display: 'none' }); continue; }
+      const o = nd(r), k = cellsOf(r), names = k.map((_, j) => title[j - k.length + title.length]), lead = Math.max(0, k.findIndex(wordy)), before = k.slice(0, lead), off = before.reduce((a, q) => a + nd(q).w + 8, 0);
+      const shut = nodes(r).find(q => nd(q).ab && nd(q).i && nd(q).w <= 44 && nd(q).x > o.w / 2);
+      const pl = Math.min(o.l[4], 12), pr = Math.min(o.l[2], 12);
+      css(r, { width: 'auto', 'align-self': 'stretch', height: 'auto', 'min-height': '56px', 'flex-wrap': 'wrap', 'align-items': 'center', 'align-content': 'center', 'justify-content': 'flex-start', gap: '6px 12px', padding: `12px ${px(pr)} 12px ${px(pl)}` });
+      for (const q of inFlow(r)) if (lineOf(nd(q)) || (hollow(q) && wordy(r) && nd(q).w > 20)) css(q, { display: 'none' });
+      before.forEach(q => css(q, { 'margin-right': '-4px' }));
+      const nameW = W - pl - pr - off - 2 - before.length * 4 - (shut ? 40 : 0);
+      css(k[lead], { flex: `1 1 ${px(nameW)}`, width: 'auto', 'min-width': '0', 'max-width': px(nameW) });
+      flow(k[lead], nameW);
+      let first = true;
+      let rest = k.slice(lead + 1).filter(q => q.style.display !== 'none');
+      const lone = names[lead] && /^[0-9A-Z]$/.test((k[lead].classList.contains('tx') ? k[lead] : k[lead].querySelector('.tx')).textContent.trim());
+      if (lone) { k[lead].dataset.lab = names[lead]; k[lead].classList.add('lab'); }
+      /* 합계처럼 마지막에 오는 수는 이름과 같은 줄 오른쪽에 */
+      const sum = [...rest].reverse().find(wordy);
+      if (rest.length >= 4 && sum && /^[\d.,/ ]+[^\d\s]{0,3}$/.test(sum.textContent.trim()) && need(k[lead]) + need(sum) + 16 <= nameW) {
+        css(k[lead], { flex: `1 1 ${px(nameW - need(sum) - 24)}`, 'max-width': 'none' });
+        css(sum, { width: 'auto', flex: 'none', order: '1' });
+        rest = rest.filter(q => q !== sum); rest.forEach(q => css(q, { order: '2' }));
+      }
+      rest.forEach((q, j) => {
+        const c = nd(q), t = q.textContent.trim(), lab = names[k.indexOf(q)];
+        css(q, { flex: '0 1 auto', width: c.k === 'T' || c.l ? 'auto' : px(c.w), 'min-width': '0' });
+        if (need(q) > W - 24) css(q, { height: 'auto' });
+        if (first && off) css(q, { 'margin-left': px(off) });
+        first = false;
+        if (lab && /^[\d.,/ ]+[^\d\s]{0,3}$/.test(t)) { q.dataset.lab = lab; q.classList.add('lab'); }
+        if (j && j === rest.length - 1 && (q.querySelector('.hit') || q.classList.contains('hit') || (c.k !== 'T' && q.querySelector('svg')))) css(q, { 'margin-left': 'auto' });
+        flow(q, Math.min(need(q), W - 24));
+      });
+    }
+  }
+
+  function menuAt(e, k, o, c) {
+    let x = o.l[4], cell = null, d = 1e9;
+    for (const q of inFlow(e)) { if (Math.abs(x - c.x) < d) { d = Math.abs(x - c.x); cell = q; } x += nd(q).w + (o.l[6] === 3 ? 0 : Math.max(o.l[5], 0)); }
+    after.push(() => {
+      if (!k.offsetWidth) return;
+      const at = o.w > 400 && cell;
+      css(k, { left: '0', right: 'auto', width: px(c.w), top: at ? px(cell.offsetTop + cell.offsetHeight + 6) : px(e.offsetHeight + 6), 'z-index': '6' });
+      const f = e.getBoundingClientRect(), s = f.width / e.offsetWidth || 1, want = f.left / s + (at ? cell.offsetLeft : c.x < -20 ? e.offsetWidth - c.w : 0), room = document.documentElement.clientWidth / s;
+      css(k, { left: px(Math.max(12, Math.min(want, room - 12 - c.w)) - f.left / s) });
+    });
+  }
+
+  const hasMap = e => !!e.querySelector('.map') || e.classList.contains('map');
+  const cardish = e => { const o = nd(e); if (o.k === 'F' && o.w >= 200 && o.h >= 72 && o.s && o.f && o.f.length && o.r && o.r[0]) return true; return o.w >= 200 && o.h >= 88 && (o.k === 'F') && !o.g; };
+
+  /* 학기 보드: 한 학기씩 옆으로 넘기고, 위에서 학기를 바로 고른다 */
+  function terms(e, W) {
+    const strip = nd(e).of === 'H' ? nodes(e)[0] : e, cols = inFlow(strip).filter(k => wordy(k)), w = W - 24;
+    css(e, { width: `calc(100% + 32px)`, 'margin-left': '-16px', 'align-self': 'auto', flex: 'none', height: 'auto', 'scroll-snap-type': 'x mandatory', 'scroll-padding-left': '16px', 'overflow-y': 'hidden' });
+    css(strip, { left: '0', padding: '0 16px', gap: '12px', 'align-items': 'flex-start', ...(strip === e ? { 'overflow-x': 'auto', 'justify-content': 'flex-start', 'scrollbar-width': 'none' } : { width: 'max-content' }) });
+    for (const c of cols) {
+      flow(c, w);
+      css(c, { width: px(w), 'padding-top': '0', 'scroll-snap-align': 'start', flex: 'none' });
+      for (const q of nodes(c)) if (nd(q).ab && nd(q).w <= 44 && !nd(q).i && !wordy(q)) css(q, { display: 'none' });
+    }
+    const title = c => { const t = [...c.querySelectorAll('.tx')].find(q => /\S/.test(q.textContent)); return t ? t.textContent.trim() : ''; };
+    const bar = el('terms'), tab = cols.map(c => { const b = btn('', plain(title(c)), () => e.scrollTo({ left: c.offsetLeft - 16, behavior: 'smooth' })); bar.append(b); return b; });
+    bar.setAttribute('role', 'tablist');
+    let on = -1;
+    const sync = () => {
+      const x = e.scrollLeft + 24, j = Math.max(0, cols.findLastIndex(c => c.offsetLeft - 16 <= x));
+      if (j === on) return;
+      on = j;
+      tab.forEach((b, i) => { b.classList.toggle('on', i === j); b.setAttribute('aria-selected', i === j); });
+      const b = tab[j]; if (b) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+      e._at = title(cols[j]);
+      e.style.height = cols[j].offsetHeight + 'px';
+    };
+    let t = 0;
+    e.onscroll = () => { clearTimeout(t); t = setTimeout(sync, 60); };
+    for (let q = e.parentNode; q && q._r && !isShell(nd(q)); q = q.parentNode) css(q, { overflow: 'visible' });
+    e.before(bar); extra.push(bar);
+    after.push(() => { const s = nd(strip).ab ? -nd(strip).x : 0;
+      let x = nd(strip).l[4];
+      const at = cols.map(c => { const v = x; x += nd(c).w + nd(strip).l[5]; return v; });
+      const k = cols.find(c => title(c) === (aim || keepAt.get(e._r.path))) || (s > 40 ? cols[at.findIndex(v => v >= s - 48)] : cols.find(c => c.textContent.includes('이번 학기'))) || cols[0]; if (k) e.scrollLeft = k.offsetLeft - 16; sync(); });
+  }
+
+  let extra = [], after = [];
+  const keepAt = new Map();
+  let aim = null;
+
+  /* 상자 하나: 바깥 폭 W 안에 자식을 놓는다 */
+  function flow(e, W) {
+    const o = nd(e);
+    if (o.k === 'T') { if (textW(e, o) > W) wrapT(e, W); return; }
+    if (e.classList.contains('map')) return mapBox(e, W);
+    if (!o.c) return;
+    /* 겹쳐 놓은 것들: 부모를 덮는 판은 같이 줄고, 옆에 붙은 것은 오른쪽 끝에 */
+    for (const k of nodes(e)) {
+      const c = nd(k);
+      if (c.w >= 1600 && c.h >= 1600) { css(k, { position: 'fixed', left: '-10px', top: '-10px', right: '-10px', bottom: '-10px', width: 'auto', height: 'auto' }); continue; }
+      /* 칩 아래로 열리는 목록: 폭은 그대로, 누른 칸 아래에 맞추고 화면 밖으로 나가지 않게 */
+      if (c.ab && o.l && c.y >= o.h * .6 && c.h > 60 && c.w > 100 && c.w < 340 && o.h <= 80) { menuAt(e, k, o, c); continue; }
+      if (!c.ab || !o.l || Math.abs(o.w - W) <= 1) continue;
+      if (Math.abs(c.x) < 12 && c.x + c.w >= o.w - 2) { css(k, { left: px(c.x), right: px(c.w >= o.w ? Math.min(0, Math.max(o.w - c.x - c.w, c.x)) : o.w - c.x - c.w), width: 'auto' }); if (c.y <= 1 && Math.abs(c.h - o.h) < 3) css(k, { top: '0', bottom: '0', height: 'auto' }); }
+      else if (c.x + c.w > W && o.w > W) { css(k, { left: 'auto', right: px(Math.min(Math.max(o.w - c.x - c.w, 0), 8)) }); if (c.y > o.h - 16 && c.h > 40) css(k, { top: 'calc(100% - 4px)' }); }
+    }
+    if (o.of === 'H' && o.w > 500 && nodes(e).length === 1 && nd(nodes(e)[0]).w > W * 2) return terms(e, W);
+    if (!o.l) {
+      const far = nodes(e).filter(k => nd(k).x + nd(k).w > W + 1);
+      if (o.w > W + 1 && far.length && far.every(k => nd(k).w > W || o.w - nd(k).x - nd(k).w < 4)) {
+        for (const k of far) { const c = nd(k), z = W / c.w; if (/^(ST|SC)/.test(c.cn || '')) continue; css(k, c.w > W ? { zoom: String(z), left: '0', top: px(c.y / z) } : { left: 'auto', width: 'max-content', right: px(Math.max(0, o.w - c.x - c.w)) }); }
+        return;
+      }
+      const hold = nodes(e).filter(k => nd(k).x + nd(k).w > W + 1);
+      if (o.w > W + 1 && hold.length && !/ST|SC/.test(((nd(hold[0]).cn || 'MIMI').slice(0, 2)))) {
+        const k = W / o.w;
+        css(e, { width: px(o.w), zoom: String(Math.max(k, .72)), flex: 'none' });
+        if (k < .72 && e.parentNode._r) css(e.parentNode, { 'overflow-x': 'auto' });
+      }
+      for (const k of nodes(e)) if (nd(k).cn && /^(ST|SC)/.test(nd(k).cn) && nd(k).w > W) flow(k, W);
+      return;
+    }
+    const cap = o.w > 480 ? 16 : 20, pl = Math.min(o.l[4], cap), pr = Math.min(o.l[2], cap), I = W - pl - pr;
+    if (pl !== o.l[4]) css(e, { 'padding-left': px(pl) });
+    if (pr !== o.l[2]) css(e, { 'padding-right': px(pr) });
+    if (o.of) css(e, { overflow: 'visible' });
+    if (inFlow(e).length && (o.of === 'V' || (o.z && o.z[1] === 0 && o.h > 48) || o.maxHeight)) css(e, { height: 'auto', 'max-height': 'none', 'min-height': o.h <= 100 ? px(o.h) : '0' });
+    if (parseFloat(e.style.minHeight) > 200) css(e, { 'min-height': '0' });
+    /* 비었거나 끊겼을 때의 안내는 가운데에 숨 쉴 자리를 두고 */
+    if (o.l[0] === 'V' && o.l[6] === 1 && o.l[7] === 1 && o.w > 480 && o.h > 200) css(e, { 'min-height': o.h > 440 ? '400px' : '200px' });
+    const kids = inFlow(e);
+    /* 이름만 줄지어 있는 표: 두 칸으로 빈칸 없이 */
+    if (o.l[0] === 'V' && o.w > 480) {
+      const leaf = [], mid = [];
+      const dig = q => { const c = nd(q); if (c.k === 'T') return leaf.push(q); if (c.k !== 'F' || c.i || c.s || (c.f && c.f.length) || !c.l || c.l[0] !== 'H') return leaf.push(null); if (!inFlow(q).length) return leaf.push(q); mid.push(q); inFlow(q).forEach(dig); };
+      kids.forEach(dig);
+      if (mid.length && leaf.length > 1 && leaf.every(q => q && nd(q).w >= 150) && leaf.filter(q => Math.abs(nd(q).w - nd(leaf[0]).w) < 12).length >= leaf.length - 1) {
+        const w = (I - 16) / 2;
+        css(e, { display: 'grid', 'grid-template-columns': 'minmax(0,1fr) minmax(0,1fr)', gap: '12px 16px', height: 'auto' });
+        mid.forEach(q => css(q, { display: 'contents' }));
+        leaf.forEach(q => { if (!wordy(q)) return css(q, { display: 'none' }); const two = need(q) > w; css(q, { width: 'auto', 'min-width': '0', ...(two ? { 'grid-column': '1 / -1' } : {}) }); flow(q, two ? I : w); });
+        return;
+      }
+    }
+    if (o.l[0] === 'V') {
+      const set = new Set(), list = [];
+      if (o.w > 480) for (const k of kids) { const r = gather(k); if (r) { set.add(k); list.push(...r); for (const q of [k, ...k.querySelectorAll('.n')]) if (q._r && !nd(q).ab && r.some(z => z !== q && q.contains(z))) css(q, { width: 'auto', 'align-self': 'stretch', height: 'auto' }); } }
+      const by = new Map();
+      /* 묶음 제목 줄: 이름 옆에 개수, 오른쪽 끝에 접기 */
+      const short = r => { const c = cellsOf(r).filter(wordy); if (!nd(r).i || c.length < 2 || c.length > 3 || !/^\d+\S{1,2}$/.test(c[1].textContent.trim()) || need(r) > I) return false;
+        css(r, { width: 'auto', 'align-self': 'stretch', gap: '8px', 'justify-content': 'flex-start' }); cellsOf(r).forEach(q => css(q, wordy(q) ? { width: 'auto', flex: 'none' } : { display: 'none' })); if (c[2]) css(c[2], { 'margin-left': 'auto' }); return true; };
+      for (const r of list) {
+        if (short(r)) continue;
+        if (rowKind(r)) { css(r, { width: 'auto', 'align-self': 'stretch' }); across(r, I); continue; }
+        const n = cellsOf(r).length;
+        by.has(n) ? by.get(n).push(r) : by.set(n, [r]);
+      }
+      const one = r => { css(r, { width: 'auto', 'align-self': 'stretch' }); across(r, I); };
+      const tint = r => { const t = r && r.querySelector('.tx'), p = t && nd(t).t[0] && nd(t).t[0][3]; return p ? p[p.length - 1][1] : ''; };
+      const headOfTable = g => g.length > 1 && plainRow(g[0]) && !g[0].classList.contains('hit') && !g[0].querySelector('.hit') && tint(g[0]) !== tint(g[1]) ? g[0] : null;
+      /* 칸 수가 다른 제목 줄은 아래 줄들의 이름표로만 쓰고 감춘다 */
+      const lone = list.length > 1 && plainRow(list[0]) && by.get(cellsOf(list[0]).length) && by.get(cellsOf(list[0]).length)[0] === list[0] && !list[0].querySelector('.hit') && tint(list[0]) !== tint(list[1]) && (by.get(cellsOf(list[0]).length).length === 1) ? list[0] : null;
+      if (lone) { css(lone, { display: 'none' }); by.delete(cellsOf(lone).length); }
+      for (const [n, g] of by) if (n === 3 && g.every(r => need(r) - nd(r).l[2] - nd(r).l[4] <= I - 8)) g.forEach(one);
+        else if (g.length > 1 || n > 3) table(g, I, headOfTable(g) || lone); else one(g[0]);
+      /* 꼬리표와 이름이 짝인 줄: 하나라도 넘치면 모두 꼬리표를 위로 */
+      const duo = kids.filter(k => { const c = nd(k); return !set.has(k) && c.l && c.l[0] === 'H' && c.h <= 40 && cellsOf(k).length === 2 && nd(cellsOf(k)[1]).k === 'T' && nd(cellsOf(k)[0]).k === 'F' && wordy(k); });
+      if (duo.length > 1 && o.w > I + 60 && duo.some(k => need(k) > I)) for (const k of duo) { set.add(k); css(k, { width: 'auto', 'align-self': 'stretch', 'flex-direction': 'column', 'align-items': 'flex-start', height: 'auto', gap: '4px', padding: '8px 0' }); css(cellsOf(k)[1], { width: 'auto', flex: 'none', 'align-self': 'stretch' }); flow(cellsOf(k)[1], I); }
+      for (const k of kids) {
+        if (set.has(k)) continue;
+        const c = nd(k), n = need(k), full = c.w >= (o.w - o.l[2] - o.l[4]) * .6 || n > I;
+        const f = (c.z || [0])[0] === 2;
+        if ((c.z || [0, 0])[1] === 2 && c.h <= 100) css(k, { 'min-height': px(c.h) });
+        if (c.k === 'T') { if (textW(k, c) > I) wrapT(k, I); else if (!f && c.w > I) css(k, { width: 'auto' }); continue; }
+        if (c.k !== 'F' || !c.l) { if (c.w > I && !f) css(k, { 'max-width': '100%' }); flow(k, I); continue; }
+        if (f || full) { if (!f) css(k, { width: 'auto', 'align-self': 'stretch', 'max-width': 'none' }); flow(k, I); }
+        else flow(k, Math.min(I, (c.z || [0])[0] === 1 ? n : c.w));
+      }
+      return;
+    }
+    across(e, I);
+  }
+
+  const evenT = k => k.length >= 2 && k.every(q => nd(q).k === 'T' && Math.abs(nd(q).w - nd(k[0]).w) < 12 && nd(q).w >= 120);
+  const seven = k => k.length === 7 && k.every(q => Math.abs(nd(q).w - nd(k[0]).w) < nd(k[0]).w * .1 + 2);
+  const rowKind = e => { const k = cellsOf(e); return seven(k) || evenT(k) || pairOf(k) || k.some(cardish) || statsOf(k) || isTabs(e) || !plainish(e); };
+  const tagish = q => { const c = nd(q); return !!(c.f && c.f.length && c.h <= 32); };
+  const plainish = e => nd(e).l[6] !== 3 || cellsOf(e).length > 3;
+  const pairOf = k => (k.length === 3 || (k.length === 2 && nd(k[1]).w > 440 && nd(k[1]).w < 520)) && nd(k[1]).w > 280 && (!k[2] || Math.abs(nd(k[1]).w - nd(k[2]).w) < 60) && nd(k[0]).w < 200;
+  const statsOf = k => k.length >= 3 && k.length <= 6 && k.every(q => { const c = nd(q); return c.k === 'F' && c.l && !(c.f && c.f.length) && c.l[0] === 'V' && c.w >= 110 && c.h >= 28 && c.h <= 130 && q.querySelectorAll('.tx').length >= 2 && !q.querySelector('.hit'); });
+  const isTabs = e => { const k = cellsOf(e); if (nd(e).f && nd(e).f.length && nd(e).r && nd(e).r[0] && nd(e).h <= 52 && k.length >= 2 && k.every(q => nd(q).l && nd(q).l[0] === 'H' && nd(q).h >= 28 && Math.abs(nd(q).h - nd(k[0]).h) < 1)) return true;
+    if (k.length >= 4 && k.filter(q => q.classList.contains('hit')).length >= k.length - 1 && k.every(q => nd(q).l && nd(q).h >= 28 && Math.abs(nd(q).h - nd(k[0]).h) < 3 && !(nd(q).s && nd(q).r && nd(q).r[0]) && inFlow(q).filter(z => nd(z).k === 'T').length === 1 && !(nd(q).f && nd(q).f.length))) return true; return k.length >= 2 && k.every(q => nd(q).l && nd(q).l[0] === 'H' && nd(q).l[6] === 1 && Math.abs(nd(q).h - nd(k[0]).h) < 1 && nd(q).h >= 28 && nd(q).h <= 48) && (nd(e).l[5] <= 4); };
+
+  /* 가로로 놓은 줄 */
+  function across(e, I) {
+    const o = nd(e), all = inFlow(e), k = cellsOf(e), gap = o.l[6] === 3 ? 8 : Math.max(o.l[5], 0);
+    if (!k.length) return;
+    const wide = o.w > I + 1;
+    /* 세로로 쓴 옆 손잡이는 눕혀서 위에 */
+    if (statsOf(k) && wide) {
+      css(e, { display: 'grid', 'grid-template-columns': '1fr 1fr', gap: '20px 16px', 'padding-top': px(Math.min(o.l[1], 20)), 'padding-bottom': px(Math.min(o.l[3], 20)), height: 'auto' });
+      all.filter(q => !k.includes(q)).forEach(q => css(q, { display: 'none' }));
+      k.forEach((q, j) => { const two = k.length % 2 && !j; css(q, { width: 'auto', 'min-width': '0', height: 'auto', 'align-self': 'start', 'padding-left': '0', 'padding-right': '0' }); if (two) css(q, { 'grid-column': '1 / -1' }); flow(q, (two ? I : (I - 16) / 2) + Math.min(nd(q).l[4], 20) + Math.min(nd(q).l[2], 20)); css(q, { 'padding-left': '0', 'padding-right': '0' }); for (const z of q.children) if (z.className === 'st') css(z, { display: 'none' }); });
+      return;
+    }
+    if (pairOf(k) && wide) {
+      const tight = k.slice(1).some(q => inFlow(q).some(r => need(r) > (I - 16) / 2));
+      css(e, { display: 'grid', 'grid-template-columns': tight ? 'minmax(0,1fr)' : '1fr 1fr', gap: '10px 16px', height: 'auto', 'align-items': 'start' });
+      if (hollow(k[0])) css(k[0], { display: 'none' }); else css(k[0], { 'grid-column': '1 / -1', width: 'auto' });
+      k.slice(1).forEach(q => { css(q, { width: 'auto', 'min-width': '0' }); flow(q, tight ? I : (I - 16) / 2); });
+      return;
+    }
+    if (wide && k.length >= 4 && k.every(q => nd(q).h >= 120 && nd(q).w <= 300) && k.some(q => q.querySelector('img'))) return slideRow(e, k, I, 168);
+    if (seven(k) && wide && o.wr === undefined) return week(e, k, I);
+    if (wide && evenT(k)) return halves(e, k, I);
+    if (o.wr !== undefined && k.length > 1 && nd(k[0]).h < 72 && nd(k[0]).w > I * .45 && k.every(q => Math.abs(nd(q).w - nd(k[0]).w) < 12)) return halves(e, k, I, 8);
+    if (wide && k.length >= 2 && k.every(q => { const c = nd(q); return c.k === 'F' && c.w >= 200 && c.w <= 320 && c.h > 480 && /학기/.test(q.textContent.slice(0, 40)); })) return terms(e, I);
+    const cards = k.filter(cardish);
+    if (wide && cards.length >= (k.length > 1 ? 1 : 2)) {
+      if (0 && k.every(q => nd(q).w <= 300)) return slideRow(e, k, I, 168);
+      const w0 = nd(cards[0]).w, even = cards.length === k.length && k.length >= 4 && k.every(q => Math.abs(nd(q).w - w0) < w0 * .08) && w0 <= 300;
+      if (even) return halves(e, k, I);
+      css(e, { 'flex-direction': 'column', 'align-items': 'stretch', gap: px(Math.max(Math.min(gap, 16), 12)), height: 'auto' });
+      for (const q of all) {
+        const c = nd(q);
+        if (lineOf(c) || hollow(q)) { css(q, { display: 'none' }); continue; }
+        css(q, { width: 'auto', flex: 'none', 'align-self': 'stretch', height: c.k === 'F' && c.l && c.h > 60 ? 'auto' : px(c.h) });
+        if (hasMap(q)) css(q, { order: '-1' });
+        if (c.w <= 60 && c.h >= 100 && wordy(q)) { css(q, { 'flex-direction': 'row', 'justify-content': 'center', height: '44px', padding: '0 16px', gap: '8px', order: '-1' }); q.querySelectorAll('.tx').forEach(t => { if (/\n/.test(t.textContent)) { t.textContent = t.textContent.replace(/\n/g, '').replace('추가', ' 추가'); css(t, { height: 'auto', 'white-space': 'pre' }); } }); continue; }
+        const b = c.sw; if (c.s && b && !b[0] && !b[2]) for (const z of q.children) if (z.className === 'st') css(z, { display: 'none' });
+        if (c.l && c.l[0] === 'H') for (const z of inFlow(q)) if (lineOf(nd(z)) && nd(z).w <= 1.5) { css(z, { display: 'none' }); css(q, { 'padding-right': '0' }); inFlow(q).filter(y => y !== z).forEach(y => css(y, { width: 'auto', flex: '1 1 0', 'min-width': '0' })); }
+        q._col = e;
+        flow(q, I);
+      }
+      return;
+    }
+    /* 층, 주차처럼 짧은 이름표가 앞에 오는 줄: 이름표 폭은 그대로, 내용만 줄을 바꾼다 */
+    if (k.length === 2 && nd(k[0]).k === 'T' && nd(k[1]).k === 'T' && nd(k[0]).z && nd(k[0]).z[0] === 0 && nd(k[0]).w <= 48 && nd(k[1]).z && nd(k[1]).z[0] === 2) {
+      css(e, { height: 'auto', 'min-height': px(o.h), 'padding-top': '4px', 'padding-bottom': '4px', 'align-items': 'baseline', 'flex-wrap': 'nowrap' }); css(k[0], { flex: 'none', width: px(nd(k[0]).w) }); css(k[1], { flex: '1 1 0', 'min-width': '0', width: 'auto' }); return;
+    }
+    const n = k.map(need), sum = n.reduce((a, b) => a + b, 0) + gap * (k.length - 1);
+    if (sum <= I) {
+      for (let j = 0; j < k.length; j++) {
+        const q = k[j], c = nd(q), z = (c.z || [0])[0];
+        if (wide && c.k !== 'T' && c.l && z === 0) css(q, { width: 'auto', flex: isTabs(e) ? `1 1 ${px(n[j])}` : `0 1 ${px(Math.max(n[j], Math.min(c.w, n[j] + (I - sum) / k.length)))}`, 'min-width': px(n[j]) });
+        else if (wide && c.k === 'T' && z === 0) { const keep = c.w <= 96 && sum - n[j] + c.w <= I; css(q, { width: keep ? px(c.w) : 'auto', 'min-width': px(n[j]) }); }
+        else if (wide && c.k === 'F' && z === 2 && k.filter(r => (nd(r).z || [0])[0] === 2).length > 1) css(q, { flex: `1 1 ${px(n[j])}`, 'min-width': px(n[j]) });
+        flow(q, z === 2 ? Math.max(n[j], I - (sum - n[j])) : Math.max(n[j], 0));
+      }
+      return;
+    }
+    if (isTabs(e)) {
+      css(e, { 'overflow-x': 'auto', 'overflow-y': 'hidden', 'max-width': '100%', 'justify-content': 'flex-start' });
+      k.forEach((q, j) => { css(q, { width: 'auto', flex: 'none', 'min-width': px(n[j]) }); });
+      after.push(() => { const s = k.find(q => q.querySelector && nd(q).f && nd(q).f.length && !hollow(q)); if (s) e.scrollLeft = s.offsetLeft - 24; });
+      return;
+    }
+    const w0 = nd(k[0]).w;
+    /* 같은 폭의 알약 줄: 나란히 고르게 줄인다 */
+    if (k.length >= 3 && k.length <= 5 && w0 <= 120 && k.every(q => chipish(q) && Math.abs(nd(q).w - w0) < 4) && I / k.length > 64) { k.forEach(q => css(q, { width: 'auto', flex: '1 1 0', 'min-width': '0' })); return; }
+    if (k.length >= 4 && wide && w0 >= 100 && w0 <= 300 && nd(k[0]).h >= 72 && k.every(q => Math.abs(nd(q).w - w0) < w0 * .08)) return halves(e, k, I);
+    /* 두 덩어리에 글이 길면 한쪽만 줄바꿈, 나머지는 다음 줄로 */
+    const fixed = k.filter(q => nd(q).k !== 'T' && !nd(q).c).reduce((a, q) => a + nd(q).w + gap, 0);
+    const text = k.filter(q => nd(q).k === 'T' || (nd(q).c && nd(q).l)), last = text[text.length - 1];
+    if (text.length === 1) { css(text[0], { flex: '1 1 0', 'min-width': '0', width: 'auto' }); if (nd(e).z && nd(e).z[1] === 0) css(e, { height: 'auto', 'min-height': px(o.h) }); return flow(text[0], I - fixed); }
+    /* 이름과 값 줄이 두 묶음으로 나란한데 폭이 모자라면 한 묶음으로 이어 붙인다 */
+    if (k.length === 2 && k.every(q => nd(q).k === 'F' && nd(q).l && nd(q).l[0] === 'V' && inFlow(q).length > 1 && inFlow(q).every(z => nd(z).k === 'F' && nd(z).l && nd(z).l[0] === 'H' && inFlow(z).length === 2 && inFlow(z).every(y => nd(y).k === 'T')))) {
+      css(e, { 'flex-direction': 'column', 'align-items': 'stretch', height: 'auto', gap: px(nd(k[0]).l[5]) }); k.forEach(q => { css(q, { width: '100%', flex: 'none' }); flow(q, I); }); return;
+    }
+    if (k.length === 2 && k.every(q => nd(q).k === 'F' && nd(q).l) && sum > I && (n.every(v => v > I * .5) || Math.max(...n) > I * .7) && !k.some(q => nd(q).i || nd(q).s)) {
+      css(e, { 'flex-direction': 'column', 'align-items': 'stretch', height: 'auto', gap: px(!o.s ? 12 : o.r && o.r[0] ? 28 : 8) });
+      for (const q of all) if (lineOf(nd(q))) css(q, { display: 'none' });
+      k.forEach(q => { css(q, { width: 'auto', flex: 'none', 'align-self': tagish(q) ? 'flex-start' : 'stretch' }); flow(q, I); });
+      return;
+    }
+    if (text.length === 2 && (need(text[0]) > I || (o.i && nd(last).k === 'T')) && !k.some(q => nd(q).i) && need(last) < I * .45) { const w = I - fixed - need(last) - gap; css(e, { height: 'auto', 'min-height': px(o.h) }); css(text[0], { flex: '1 1 0', 'min-width': '0', width: 'auto' }); css(last, { flex: 'none' }); flow(text[0], w); return; }
+    const soft = k.filter(q => nd(q).k === 'T' && nd(q).z && nd(q).z[0] === 2);
+    if (soft.length === 1 && k.length > 2 && !chipish(k[k.length - 1]) && sum - need(soft[0]) < I * .55) { css(e, { height: 'auto', 'min-height': px(o.h) }); css(soft[0], { flex: '1 1 0', 'min-width': '0', width: 'auto' }); flow(soft[0], I - sum + need(soft[0])); return; }
+    css(e, { 'flex-wrap': 'wrap', height: 'auto', 'min-height': px(o.h), gap: `8px ${px(Math.min(gap || 8, 12))}`, 'justify-content': 'flex-start' });
+    if (o.s || (o.f && o.f.length)) css(e, { 'padding-top': '12px', 'padding-bottom': '12px' });
+    for (const q of all) {
+      const c = nd(q);
+      if (lineOf(c) || hollow(q)) { css(q, { display: 'none' }); continue; }
+      if ((c.z || [0])[0] === 2 && ((c.k !== 'T' && need(q) > I * .5) || q === k[0])) css(q, { flex: '1 1 100%' });
+      else css(q, { flex: '0 1 auto' });
+      if (c.k === 'T' || (c.z || [0])[0] === 0 && c.l && inFlow(q).length) css(q, { width: 'auto' });
+      if (need(q) > I) css(q, { flex: '1 1 100%', 'max-width': '100%' });
+      flow(q, Math.min(I, Math.max(need(q), 0)));
+    }
+  }
+  /* 달력 한 주: 칸은 그대로 일곱, 일정은 이름만 */
+  function week(e, k, I) {
+    css(e, { height: 'auto', gap: '0', 'padding-left': '0', 'padding-right': '0' });
+    for (const q of k) {
+      const c = nd(q), w = I / 7;
+      css(q, { flex: '1 1 0', width: 'auto', 'min-width': '0', ...(c.h > 100 ? { height: 'auto', 'min-height': '72px', padding: '6px 2px', overflow: 'hidden' } : {}) });
+      if (c.h <= 100 || !c.l) continue;
+      for (const r of q.querySelectorAll('.n')) {
+        if (!r._r || nd(r).h > 24 || !nd(r).l || nd(r).l[0] !== 'H' || inFlow(r).length < 2) continue;
+        const t = [...r.querySelectorAll('.tx')], bar = inFlow(r).find(z => !wordy(z));
+        if (!t.length || !(t.length > 1 && /\d:\d\d/.test(t[t.length - 1].textContent))) continue;
+        css(r, { gap: '3px', width: 'auto', 'align-self': 'stretch', padding: '0' });
+        css(t[t.length - 1], { display: 'none' });
+        if (bar) css(bar, { width: '2px' });
+        for (let z = t[0]; z !== r; z = z.parentNode) css(z, { flex: '1 1 0', width: 'auto', 'min-width': '0' });
+        css(t[0], { 'font-size': '11px', 'letter-spacing': '-.03em', 'white-space': 'nowrap', overflow: 'hidden', 'text-overflow': 'clip' });
+      }
+    }
+  }
+  function halves(e, k, I, gap = 12) {
+    css(e, { display: 'grid', 'grid-template-columns': 'minmax(0,1fr) minmax(0,1fr)', gap: `${gap}px`, height: 'auto', 'align-items': 'stretch' });
+    k.forEach(q => { css(q, { width: 'auto', 'min-width': '0' }); if (gap < 12 && nd(q).l) { css(q, { height: 'auto', 'min-height': '44px' }); flow(q, (I - gap) / 2 + 12); const r = nd(q).l[0] === 'V' && inFlow(q).length === 1 ? inFlow(q)[0] : q; css(q, { 'padding-left': '6px', 'padding-right': '4px' }); r.querySelectorAll('.tx').forEach(t => css(t, { 'letter-spacing': '-.03em' })); css(r, { gap: '4px', ...(r === q ? {} : { width: 'auto', 'align-self': 'stretch', 'min-height': '44px', 'padding-left': '0', 'padding-right': '0' }) }); } else flow(q, (I - gap) / 2); });
+  }
+  function slideRow(e, k, I, w) {
+    css(e, { 'overflow-x': 'auto', 'overflow-y': 'hidden', 'justify-content': 'flex-start', gap: '8px' });
+    k.forEach(q => css(q, { flex: `0 0 ${px(w)}`, width: px(w) }));
+    after.push(() => { const s = k.find(q => nd(q).f && nd(q).f.length) || k[0]; e.scrollLeft = s.offsetLeft - (I - w) / 2; });
+  }
+  /* 지도: 건물 이름이 읽히는 크기로 두고 옆으로 밀어 본다 */
+  function mapBox(e, W) {
+    const o = nd(e), z = Math.max(.86, W / o.w), H = Math.min(o.h * z, 380);
+    document.documentElement.style.setProperty('--mz', z);
+    css(e, { overflow: 'auto', width: px(W / z), height: px(H / z), flex: 'none' });
+    after.push(() => {
+      const on = [...e.querySelectorAll('.n')].find(q => q._r && q.offsetWidth > 40 && q.offsetWidth < 160 && nd(q).f && nd(q).f.some(p => /^#2855e5/i.test(p[1])));
+      let x = o.w * .62, y = o.h * .42;
+      if (on) { x = y = 0; for (let q = on; q && q !== e; q = q.offsetParent) { x += q.offsetLeft; y += q.offsetTop; } x += on.offsetWidth / 2; y += 12; }
+      e.scrollLeft = x - e.clientWidth / 2; e.scrollTop = y - e.clientHeight / 2;
+    });
+  }
+
+  function reflow(e, W) {
+    if (!e || !e._r) return;
+    for (const q of [e, ...e.querySelectorAll('.n,.st')]) {
+      q._col = null;
+      if (q._at) keepAt.set(q._r.path, q._at);
+      if (q._was !== undefined) { q.style.cssText = q._was; q._was = undefined; }
+    }
+    e.querySelectorAll('.dock').forEach(q => q.classList.remove('dock'));
+    extra = extra.filter(q => { if (e.contains(q)) { q.remove(); return false; } return true; });
+    after = [];
+    e._w = W;
+    const root = nd(e), sh = isShell(root) ? e : nodes(e).find(k => isShell(nd(k)));
+    if (e.closest('#layer')) { css(e, { width: px(W), 'max-width': 'none' }); flow(e, W); }
+    else if (sh) {
+      const o = nd(sh), chat = inFlow(sh).some(k => isChats(nd(k)));
+      css(sh, { padding: '0', 'flex-direction': 'column', 'align-items': 'stretch', 'min-height': 'var(--vh)' });
+      for (const k of nodes(sh)) {
+        const c = nd(k);
+        if (c.ab) { if (c.w <= 44 && c.h <= 44) css(k, { display: 'none' }); continue; }
+        if (isChats(c)) continue;
+        css(k, { width: '100%', height: 'auto', 'min-height': chat ? 'var(--vh)' : '0', flex: 'none' });
+        if (!chat && o.l[2] >= 40) { css(sh, { padding: '12px 16px 40px' }); css(k, { 'padding-top': '0', 'padding-bottom': '0' }); flow(k, W - 32); css(k, { 'padding-top': '0', 'padding-bottom': '0' }); }
+        else { css(k, { 'padding-top': '12px', 'padding-bottom': '40px', 'row-gap': px(Math.min(c.l[5], 16)) }); flow(k, W); }
+        /* 대화: 입력 칸은 늘 화면 맨 아래 */
+        if (chat) {
+          css(k, { padding: `${px(c.l[1] > 39 ? 12 : 24)} 16px 0`, 'min-height': 'var(--vh)' });
+          const dock = nodes(k).find(z => nd(z).ab && nd(z).w > 480);
+          const down = q => { q.classList.add('dock'); css(q, { position: 'sticky', left: '0', right: 'auto', top: 'auto', bottom: '0', width: '100%', 'margin-top': 'auto', padding: '16px 0 12px', 'z-index': '5' }); };
+          for (const q of nodes(k)) {
+            const d = nd(q);
+            if (q === dock) { flow(q, W - 32); down(q); continue; }
+            if (d.ab) continue;
+            css(q, { width: '100%', height: 'auto', flex: dock ? 'none' : '1 0 auto' }); flow(q, W);
+            css(q, { 'padding-left': '0', 'padding-right': '0', 'padding-bottom': '0' });
+            const z = inFlow(q);
+            if (!dock && z.length === 2 && d.l[5] > 100) { css(q, { gap: '24px', 'padding-top': '24px' }); down(z[1]); }
+          }
+        }
+        for (const q of nodes(k)) if (nd(q).ab && nd(q).w <= 44 && nd(q).h <= 44) css(q, { display: 'none' });
+      }
+    }
+    for (const t of e.querySelectorAll('.tx')) if (/^학기로 끌어 놓아 보세요/.test(t.textContent)) { const box = t._r && t.closest('.n') && t.parentNode.parentNode; if (box && [...box.querySelectorAll('.n')].some(q => q._r && (nd(q).i || []).some(k => I[k][0] === 'ON_DRAG'))) t.textContent = '누르면 3학년 1학기에 담겨요'; else css(t, { display: 'none' }); }
+    /* 화면 맨 위 층에 떠 있는 목록: 그 목록을 연 단추 바로 아래로 */
+    for (const k of [...nodes(e), ...(sh && sh !== e ? nodes(sh) : [])]) {
+      const o = nd(k);
+      /* "실행 취소" 알림은 화면 맨 아래에 붙는다 */
+      if (o.ab && o.h <= 64 && o.w > 300 && o.w < 480 && /실행 취소/.test(k.textContent)) { css(k, { position: 'fixed', left: '0', right: '0', top: 'auto', bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))', margin: '0 auto', width: px(Math.min(o.w, W - 32)), 'z-index': '30' }); continue; }
+      const c = nd(k), up = k.parentNode; if (!c.ab || !c.vb || c.w < 100 || c.w > 340 || c.h < 60 || c.h > 500 || isShell(c)) continue;
+      const from = [...e.querySelectorAll('.hit')].find(q => q._r && q.offsetWidth && !k.contains(q) && (nd(q).i || []).some(z => I[z][0] === 'ON_CLICK' && I[z][1].some(x => D.X[x][1] === c.vb || (D.X[x][0] === 'M' && V[c.vb] && D.X[x][1] === V[c.vb][0]))));
+      if (from) after.push(() => { const a = from.getBoundingClientRect(), b = up.getBoundingClientRect(), z = b.width / up.offsetWidth || 1; css(k, { left: px(Math.max(12, Math.min((a.left - b.left) / z, up.offsetWidth - 12 - c.w))), right: 'auto', top: px((a.bottom - b.top) / z + 6), width: px(c.w), 'z-index': '12' }); });
+    }
+    /* 두 줄로 바뀐 줄은 내용 높이만큼만 */
+    for (const k of e.querySelectorAll('.n')) if (k._was !== undefined && k.style.flexWrap === 'wrap' && parseFloat(k.style.minHeight) > 60) css(k, { 'min-height': '0' });
+    /* 닫기, 돌아가기 같은 작은 단추는 찌그러지지 않게 */
+    for (const k of e.querySelectorAll('.hit')) { if (!k._r) continue; const c = nd(k); if (!c.ab && c.k === 'F' && c.w >= 32 && c.w <= 44 && c.h >= 32 && c.h <= 44) { css(k, { 'flex-shrink': '0', 'min-width': px(c.w) }); if (k.previousElementSibling && k.previousElementSibling._r && getComputedStyle(k.parentNode).flexDirection === 'row') css(k.previousElementSibling, { 'min-width': '0' }); } }
+    const run1 = after; after = [];
+    run1.forEach(f => f());
+    aim = null;
+  }
+  /* 로그인, 가입, 알, 섬: 세로로 든 휴대폰에서는 위에 그림을 크게 깔고 글과 버튼을 아래에 실제 크기로 놓는다.
+     그림이 끝나는 곳은 그림 속 바다(알은 하늘) 색으로 이어 준다 */
+  const SHADE = { ea2065c2: '#2a68ad', '75824828': '#3e4780', f8fdd0e8: '#525895', '26d3178e': '#4b5395', ce220041: '#8790d0' };
+  function sea(e) {
+    const W = MOB, vh = innerHeight / zoom, kids = nodes(e), scene = kids[0], img = nodes(scene)[0], pic = nd(img).f[0][1];
+    const texts = kids.filter(q => nd(q).k === 'T'), form = kids.find(q => nd(q).w === 656), isle = kids.find(q => nd(q).w === 360 && nd(q).k === 'F'), egg = !!texts.length;
+    const k = egg ? .66 : .44, cx = egg ? 716 : form ? 434 : 560, tone = SHADE[pic] || '#2f77b3';
+    const fade = egg ? 'linear-gradient(transparent, #000 14%)' : form ? 'linear-gradient(rgba(0,0,0,.18) 9.5%, #000 17%, #000 78%, transparent)' : 'linear-gradient(rgba(0,0,0,.5), #000 14%, #000 80%, transparent 99%)';
+    css(e, { width: px(W), height: 'auto', 'min-height': px(vh), margin: '0 auto', overflow: 'clip', display: 'flex', 'flex-direction': 'column', 'justify-content': 'flex-start', 'align-items': 'stretch', padding: '0', 'background-color': tone });
+    const at = (q, x, y, s) => css(q, { position: 'absolute', left: px(x), right: 'auto', top: px(y), bottom: 'auto', margin: '0', transform: s ? `scale(${s})` : 'none', 'transform-origin': '0 0', 'z-index': '0' });
+    const body = form ? nodes(form)[0] : isle, dx = Math.min(0, W / 2 - cx * k);
+    let dy = egg ? vh - 900 * k : 0;
+    if (body) {
+      if (form) css(form, { width: '100%', height: 'auto', flex: 'none', 'margin-top': 'auto', 'z-index': '1', display: 'flex', 'flex-direction': 'column', padding: '0 24px 24px' });
+      css(body, { position: 'relative', left: 'auto', right: 'auto', top: 'auto', bottom: 'auto', transform: 'none', width: form ? '100%' : 'auto', height: 'auto', margin: form ? '0' : 'auto 24px 0', gap: '20px', 'z-index': '1' });
+      const big = [...body.querySelectorAll('.tx')].filter(q => nd(q).t[0][1] >= 36);
+      big.forEach(q => css(q, { zoom: nd(q).t[0][1] > 40 ? '.72' : '.78' }));
+      [...body.querySelectorAll('.tx')].filter(q => !big.includes(q) && nd(q).w > 240).forEach(q => css(q, { width: 'auto', 'white-space': 'pre-line', 'word-break': 'keep-all', height: 'auto' }));
+      /* 학적처럼 줄이 많은 화면은 줄을 조금 낮추고 그림을 위로. 나머지는 부기 자리가 화면마다 같다 */
+      const many = nodes(body).find(q => inFlow(q).filter(z => nd(z).h === 44).length > 4);
+      if (many) { inFlow(many).forEach(z => css(z, { height: '36px' })); css(many, { height: 'auto' }); css(body, { gap: '16px' }); dy = -64; }
+      css(form || e, { 'padding-top': px(form ? many ? 232 : 300 : 340) });
+    }
+    at(scene, dx, dy, k);
+    css(scene, { '-webkit-mask-image': fade, 'mask-image': fade });
+    for (const q of kids.slice(1)) {
+      const o = nd(q);
+      if (q === form || q === isle) continue;
+      if (o.k === 'R') { if (egg && o.y === 0) { at(q, 0, 0); css(q, { width: '100%', height: '220px', 'z-index': '1' }); } else css(q, { display: 'none' }); }
+      else if (o.w === 128 && o.h < 30) { at(q, (W - 112) / 2, 22, .875); css(q, { 'z-index': '2' }); }
+      else if (o.w === 40) { at(q, 8, 12); css(q, { 'z-index': '3' }); }
+      else if (o.w === 72) { at(q, W - 80, 12); css(q, { 'z-index': '3' }); }
+      else if (o.k === 'T') { at(q, 0, 76); css(q, { width: '100%', 'text-align': 'center', zoom: '.78', top: px(76 / .78), 'z-index': '2' }); }
+      else if (o.h === 2) { at(q, (W - 140) / 2, 124); css(q, { 'z-index': '2' }); }
+      else if (o.w > 1000) { css(q, { position: 'relative', left: 'auto', right: 'auto', top: 'auto', bottom: 'auto', width: 'auto', margin: '20px 24px 12px', gap: '8px', flex: 'none', transform: 'none', 'z-index': '1' }); }
+      else at(q, dx + o.x * k, dy + o.y * k, k);
+    }
+  }
+  /* 손가락으로는 끌어 놓기 대신 누르면 바로 담긴다: 끄는 중 화면은 건너뛰고 놓은 뒤로 */
+  function landed(id) {
+    if (!PHONE || !SC[id] || !/끌어서 옮기는 중/.test(SC[id].n)) return id;
+    const c = N[SC[id].r].c, q = (N[c[c.length - 1]].i || []).map(k => I[k]).find(k => k[0] === 'ON_CLICK'), a = q && q[1].map(k => D.X[k]).find(k => k[0] === 'N');
+    if (!a) return id;
+    aim = '3학년 1학기';
+    return a[1];
+  }
+  /* 누른 자리 기억: 같은 화면 안이면 보던 곳을 지키고, 목록에서 고르면 바뀐 카드로 내려간다 */
+  let last = null;
+  const title20 = () => { const t = [...stage.querySelectorAll('.tx')].find(q => nd(q).t[0] && nd(q).t[0][1] >= 20 && q.offsetWidth); return t ? t.textContent : ''; };
+  const isCard = q => { if (q._col) return true; const o = q._r && nd(q); return !!o && o.k === 'F' && !!o.s && !!o.f && !!o.r && !!o.r[0] && o.w >= 250 && o.h >= 72; };
+  const cards = () => [...stage.querySelectorAll('.n')].filter(q => q._r && isCard(q) && q.offsetWidth).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  function mark(q) {
+    let col = q; while (col && col !== stage && !isCard(col)) col = col.parentNode;
+    if (col === stage) col = null;
+    const b = stage.querySelector('.terms'), board = b && b.nextSibling;
+    return { path: q._r.path, top: q.getBoundingClientRect().top, y: window.scrollY, head: title20(), self: q === col, col: col && col._r.path, list: !!col && col.querySelectorAll('.hit').length >= 5, was: new Map(cards().map(k => [k._r.path, k.innerText])), at: board && board._at };
+  }
+  function settle(m, moved) {
+    if (!m || (moved && title20() !== m.head)) return moved ? 0 : null;
+    const q = P.get(m.path), on = q && q.offsetWidth, c = m.self ? on && q : m.list && cards().find(k => { const b = m.was.get(k._r.path), a = k.innerText; return a !== b && !((m.path + '.').startsWith(k._r.path + '.') && b && a.split('\n')[0] === b.split('\n')[0]); });
+    if (c) { const t = c.getBoundingClientRect().top; if (moved || t < 56 || t > innerHeight * .55) return Math.max(0, t + window.scrollY - 64); return null; }
+    return moved ? Math.max(0, on ? q.getBoundingClientRect().top + window.scrollY - m.top : m.y) : null;
+  }
+  /* 한 번에 여러 곳이 바뀌어도 다시 놓기는 화면마다 한 번 */
+  let todo = new Set();
+  function again(n) {
+    const t = n.closest ? n : n.parentNode, pop = t && t.closest && t.closest('.pop'), r = pop ? pops.find(p => p.w === pop) : LINE1(cur) ? stage : null;
+    if (!r) { if (SEA(cur) && !pop && !todo.has(sea)) { todo.add(sea); queueMicrotask(() => { todo.delete(sea); if (SEA(cur) && stage.firstChild) sea(stage.firstChild); }); } return; }
+    if (!todo.size) queueMicrotask(() => { const l = [...todo]; todo = new Set(); for (const q of l) q === stage ? reflow(stage.firstChild, lineW()) : q.e.isConnected && reflow(q.e, q.width); });
+    todo.add(r);
+  }
 
   /* ---------- 동작 ---------- */
   let ch = null;
@@ -590,22 +1122,27 @@
     if (!quick && p.from && p.from.isConnected && p.from !== document.body) p.from.focus({ preventScroll: true });
   }
   function show(id, tr) {
-    const s = SC[id];
+    id = landed(id);
+    const s = SC[id], m = last;
     if (!s) return;
     while (pops.length) shut(true);
+    last = null; keepAt.clear();
     cs = {}; folds = new Set(); P = new Map(); hov = new Map(); entered = new Set(); wasHover.clear();
     cur = id;
     fit();
-    const real = REAL(id), e = R(real ? s.m : s.r, 's', null, null, { fx: s.fx, hero: s.hero, real });
+    const real = REAL(id), e = R(real && s.m !== undefined ? s.m : s.r, 's', null, null, { fx: s.fx, hero: s.hero, real });
     stage.replaceChildren(e);
     if (PHONE) { drawer(false); header(); }
     fit();
     place(e);
+    if (wasSea = SEA(id)) sea(e);
+    if (LINE1(id)) { if (m && !aim && title20() === m.head) aim = m.at; reflow(e, lineW()); }
     if (tr && tr[0] === 'DISSOLVE') e.animate([{ opacity: .4 }, { opacity: 1 }], { duration: Math.min(tr[1] * 1000, 300), easing: 'ease-out' });
-    window.scrollTo(PHONE ? window.scrollX : 0, 0);
+    window.scrollTo(PHONE ? window.scrollX : 0, LINE1(id) ? settle(m, true) : 0);
   }
   function go(id, tr) {
     if (!SC[id]) return;
+    id = landed(id);
     if (id !== cur) { trail.push(cur); try { history.pushState(null, '', '#' + id.replace(':', '-')); } catch (e) { noHist = true; } }
     show(id, tr);
   }
@@ -697,7 +1234,10 @@
   }
   function press(t) {
     if (t && t.classList.contains('pop') && !t.classList.contains('full')) return shut();
-    const q = chain(t).find(k => has(k, 'ON_CLICK'));
+    let q = chain(t).find(k => has(k, 'ON_CLICK'));
+    const m = q && LINE1(cur) && !pops.length ? last = mark(q) : null, was = cur;
+    if (!q && LINE1(cur)) { const d = chain(t).find(k => has(k, 'ON_DRAG')); if (d) { run(has(d, 'ON_DRAG')[1], d); return true; } }
+    if (m) setTimeout(() => { if (last === m) last = null; if (cur !== was || pops.length) return; const y = settle(m, false); if (y !== null) window.scrollTo({ top: y, behavior: 'smooth' }); }, 60);
     if (q) { window.__hs.last = q._r.path; run(has(q, 'ON_CLICK')[1], q); }
     return !!q;
   }

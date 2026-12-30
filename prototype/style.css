@@ -81,3 +81,15 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .pair{display:flex;gap:8px;height:52px;padding:4px 8px;border-radius:26px;border:1px solid #e3e7ef;background:rgba(255,255,255,.86)}
 @media (max-height:480px){.menu .list{padding-top:12px}.menu .row{height:48px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.menu{animation:none}}
+
+/* 휴대폰: 다시 놓은 배치 */
+.lab::before{content:attr(data-lab) " ";margin-right:4px;font-size:13px;color:#667085}
+.terms{display:flex;gap:4px;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none;flex:none;align-self:stretch}
+.terms::-webkit-scrollbar{display:none}
+.terms button{font:inherit;font-size:14px;line-height:1.1;color:#667085;background:none;border:0;border-bottom:2px solid transparent;height:44px;padding:0 10px;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.terms .on{color:#172033;font-weight:600;border-color:#172033}
+.dock{background:linear-gradient(to top,#f1f5ff calc(100% - 16px),rgba(241,245,255,0))}
+/* 아래에 붙을 단추가 없으면 보통 팝업처럼 가운데에 둔다 */
+.phone .pop.sheet:not(:has(.bar .tx)){padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px calc(12px + env(safe-area-inset-left,0px));align-items:safe center}
+.pop.sheet:not(:has(.bar .tx))>.n{max-width:calc(100vw - 24px)!important;border-bottom-left-radius:28px!important;border-bottom-right-radius:28px!important}
+.phone .pop .tx{word-break:keep-all}
