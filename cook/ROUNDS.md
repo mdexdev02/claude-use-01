@@ -925,3 +925,11 @@ Trigger: owner's words: "지금 코멘트 달린거 수정 ㄱ". Unresolved comm
 - "꼭 전달 / 꼭 전달하기" and replies: notes between teammates, not design asks; left alone.
 Comments were not marked resolved (other people's threads in a shared file; the owner's standing auto-resolve rule covers the 한성잇! file only).
 IMPORTANT for later Figma refreshes: a new import replaces 51558:2, so the three nav Scroll to interactions must be added again on the new frame.
+
+## Round 88c (Figma phone menu prototype)
+
+Owner's words: "웹 버전도", then "2" (= also give the Figma phone frame the menu → section scroll).
+Phone frame 51558:1705 got a hidden menu panel "모바일 메뉴" (51565:2038, 390x844 at 0,0, last child), built to the site's measured menu: rows 60px, 19px SemiBold #111114, #e5e5ea dividers, grey chevrons, X close, caption 13px #74747d, two 167x54 pills. Its visibility is bound to a new boolean variable 모바일 메뉴 열림 (collection 소개페이지 프로토타입, default false), so the canvas looks unchanged.
+Interactions: ☰ hit area 51565:2077 (40x40 over the bars) sets it true; X sets it false; 기능, 이용 방법, 자주 묻는 질문, 로그인 set it false then scroll to 51558:2351, 51558:3037, 51558:3070, 51558:3121; both pills set it false then scroll to the closing band 51558:3121. Read back: all as intended. Phone frame added as a flow start (Flow 2).
+Not done: fixing the panel to the viewport (numberOfFixedChildren would not change from 0 in this runtime). Not needed in practice: the Figma header is not fixed either, so ☰ is only reachable at the top, where the panel already sits.
+IMPORTANT for later Figma refreshes: a new phone import replaces 51558:1705, so the panel, hit area and these interactions must be rebuilt (the variable can be reused).
