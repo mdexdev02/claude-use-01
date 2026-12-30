@@ -251,6 +251,8 @@
   const safe = () => { const c = getComputedStyle(notch); return PHONE ? [parseFloat(c.paddingLeft) || 0, parseFloat(c.paddingRight) || 0] : [0, 0]; };
   let gapL = 0, gapT = 0;
   const TOP = 52;
+  /* 휴대폰용 한 줄 배치가 따로 있는 화면(m)은 폭 393으로 짠 것을 실제 크기로 그린다 */
+  const REAL = id => PHONE && id && SC[id].m !== undefined, MOB = 393;
   const popFit = p => {
     if (!PHONE || p.full) return;
     const [l, r] = safe(), room = document.documentElement.clientWidth - l - r, w = SC[p.id].w, k = Math.min(1, (room - (p.bar ? 0 : 24)) / w);
@@ -269,19 +271,20 @@
     if (RAW) return;
     const hero = cur && SC[cur].hero, [l, r0] = hero ? [0, 0] : safe();
     const vw = document.documentElement.clientWidth - l - r0, vh = window.innerHeight;
-    const sh = PHONE && cur ? shellOf(cur) : null, page = sh ? 1440 - SIDE - (sh.c.some(k => isChats(N[k])) ? 240 : 0) : 1440;
-    zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : vw < 1400 ? vw / page : vw > 1920 ? vw / 1920 : 1;
+    const real = REAL(cur), sh = PHONE && cur ? shellOf(cur) : null, page = real ? MOB : sh ? 1440 - SIDE - (sh.c.some(k => isChats(N[k])) ? 240 : 0) : 1440;
+    zoom = hero ? Math.max(vw / hero, Math.min(vh / 900, vw / 1180)) : real && vw > 480 ? 1 : vw < 1400 ? vw / page : vw > 1920 ? vw / 1920 : 1;
     const r = document.documentElement.style;
     let tall = vh / zoom;
     if (PHONE) {
       stage.style.width = vw / zoom + 'px';
-      if (!hero) tall = page < 1000 ? Math.max(900, (vh - TOP) / zoom + 72) : 900;   // 대화 화면은 입력 칸이 창 맨 아래로
+      if (real) tall = (vh - TOP) / zoom;
+      else if (!hero) tall = page < 1000 ? Math.max(900, (vh - TOP) / zoom + 72) : 900;   // 대화 화면은 입력 칸이 창 맨 아래로
       zoom *= big;
       gapT = sh ? TOP + (parseFloat(getComputedStyle(notch).paddingTop) || 0) : 0;
-      document.body.style.margin = `${sh ? gapT - 72 * zoom : 0}px ${r0}px 0 ${gapL = l}px`;
+      document.body.style.margin = `${sh ? gapT - (real ? 0 : 72 * zoom) : 0}px ${r0}px 0 ${gapL = l}px`;
       pops.forEach(popFit);
     }
-    if (PHONE) document.documentElement.classList.toggle('chat', page < 1000);
+    if (PHONE) { document.documentElement.classList.toggle('chat', !real && page < 1000); document.documentElement.classList.toggle('real', real); }
     r.setProperty('--z', zoom); r.setProperty('--vh', tall + 'px');
     stage.className = hero ? 'hero' : '';
     if (!hero) stage.style.height = '';
@@ -332,7 +335,7 @@
       if (root.pop) css.push(`width:${root.full ? '100%' : px(o.w)}`, root.full ? 'height:var(--vh)' : 'height:auto', 'flex:none');
       else if (RAW) css.push(`width:${px(o.w)}`, `height:${px(o.h)}`);
       else if (root.hero) css.push('width:1440px', 'height:900px', 'margin:0 auto');
-      else css.push('width:100%', 'min-height:var(--vh)', isShell(o) || o.c.some(k => isShell(N[k])) ? '' : 'max-width:1440px;margin:0 auto');
+      else css.push('width:100%', 'min-height:var(--vh)', root.real ? 'max-width:480px;margin:0 auto' : isShell(o) || o.c.some(k => isShell(N[k])) ? '' : 'max-width:1440px;margin:0 auto');
     } else if (flow) {
       const H = po.l[0] === 'H';
       const M = H ? 0 : 1, K = 1 - M;
@@ -593,7 +596,7 @@
     cs = {}; folds = new Set(); P = new Map(); hov = new Map(); entered = new Set(); wasHover.clear();
     cur = id;
     fit();
-    const e = R(s.r, 's', null, null, { fx: s.fx, hero: s.hero });
+    const real = REAL(id), e = R(real ? s.m : s.r, 's', null, null, { fx: s.fx, hero: s.hero, real });
     stage.replaceChildren(e);
     if (PHONE) { drawer(false); header(); }
     fit();
@@ -652,8 +655,11 @@
   document.addEventListener('pointermove', e => {
     if (!down) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (down.drag && Math.hypot(dx, dy) > 8) {
-      const q = P.get(down.drag), a = q && q._r && has(q, 'ON_DRAG');
+    /* 손가락으로 위아래로 넘기는 중이면 밀기가 아님 */
+    if (down.drag && Math.hypot(dx, dy) > 8 && (e.pointerType !== 'touch' || Math.abs(dx) > Math.abs(dy))) {
+      const q = P.get(down.drag), l = q && q._r ? q._r.ints.filter(k => k[0] === 'ON_DRAG') : [];
+      /* 앞뒤가 다 있으면 내용은 왼쪽으로 밀 때 다음, 손잡이는 오른쪽으로 끌 때 다음 */
+      const a = l.length > 1 && (dx < 0) === N[q._r.i].h > 24 ? l[1] : l[0];
       down = null; skip = true;
       if (a) run(a[1], q);
     } else if (down.sc && e.pointerType === 'mouse' && (Math.abs(dx) > 5 || skip)) { skip = true; down.sc.scrollLeft = down.sx - dx; }
@@ -671,7 +677,7 @@
     if (PHONE) {
       /* 빈 곳을 두 번 두드리면 그 자리를 키우거나 되돌림 */
       const now = e.timeStamp;
-      if (!hit && !pops.length && now - tapAt < 320) { zoomTo(big > 1.2 ? 1 : BIG(), e.clientX, e.clientY); tapAt = 0; } else tapAt = hit ? 0 : now;
+      if (!hit && !pops.length && !REAL(cur) && now - tapAt < 320) { zoomTo(big > 1.2 ? 1 : BIG(), e.clientX, e.clientY); tapAt = 0; } else tapAt = hit ? 0 : now;
     }
     if (e.pointerType === 'mouse') hover(document.elementFromPoint(e.clientX, e.clientY));
   });
@@ -681,7 +687,9 @@
     const t = document.elementFromPoint(x, y), of = n => n && chain(n).find(k => has(k, 'ON_CLICK')), me = of(t);
     const tiny = n => { const r = n.getBoundingClientRect(); return r.width < 28 && r.height < 28; };
     if (me && tiny(me)) return t;
-    for (const d of [6, 12]) for (let i = 0; i < 8; i++) {
+    /* 실제 크기 화면: 글자 링크처럼 낮은 버튼은 위아래 14px까지 받아 줌 */
+    if (!me && !pops.length && REAL(cur)) for (const d of [6, 10, 14]) for (const k of [-d, d]) { const n = document.elementFromPoint(x, y + k); if (of(n)) return n; }
+    for (const d of [6, 10, 14]) for (let i = 0; i < 8; i++) {
       const n = document.elementFromPoint(x + d * Math.cos(i * Math.PI / 4), y + d * Math.sin(i * Math.PI / 4)), q = of(n);
       if (q && q !== me && tiny(q) && (!me || me.contains(q))) return n;
     }
