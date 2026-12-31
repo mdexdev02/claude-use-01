@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit 서비스 소개 (데스크톱 보기)</title>
+<meta name="claude:search" content="Orbit 서비스 소개 랜딩페이지를 어떤 화면에서든 1280px 데스크톱 레이아웃 그대로 보여 주는 보기용 페이지. 휴대폰이나 좁은 창에서는 데스크톱 화면 전체를 폭에 맞게 축소해 보여 주고, 스크롤과 메뉴, 드래그 체험도 그대로 쓸 수 있다. 반응형 사이트의 웹 버전 미리보기.">
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+#v{position:absolute;top:0;left:0;border:0;transform-origin:0 0;display:block}
+</style>
+</head>
+<body>
+<iframe id="v" src="landing.html" title="Orbit 서비스 소개, 데스크톱 화면"></iframe>
+<script>
+{
+const f=document.getElementById('v');
+const fit=()=>{const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight,w=Math.max(1280,vw),k=vw/w;f.style.width=w+'px';f.style.height=Math.ceil(vh/k)+'px';f.style.transform=k<1?'scale('+k+')':'none'};
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+}
+</script>
+</body>
+</html>

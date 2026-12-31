@@ -933,3 +933,9 @@ Phone frame 51558:1705 got a hidden menu panel "모바일 메뉴" (51565:2038, 3
 Interactions: ☰ hit area 51565:2077 (40x40 over the bars) sets it true; X sets it false; 기능, 이용 방법, 자주 묻는 질문, 로그인 set it false then scroll to 51558:2351, 51558:3037, 51558:3070, 51558:3121; both pills set it false then scroll to the closing band 51558:3121. Read back: all as intended. Phone frame added as a flow start (Flow 2).
 Not done: fixing the panel to the viewport (numberOfFixedChildren would not change from 0 in this runtime). Not needed in practice: the Figma header is not fixed either, so ☰ is only reachable at the top, where the panel already sits.
 IMPORTANT for later Figma refreshes: a new phone import replaces 51558:1705, so the panel, hit area and these interactions must be rebuilt (the variable can be reused).
+
+## Desktop-view artifact
+
+Owner's words: "웹버전도 아티팩트으로 만들어줘", then "아아니아니 / 랜딩페이지" (= the landing page's desktop layout, viewable from a phone).
+New private artifact "Orbit 서비스 소개 (데스크톱 보기)": slug 7c01dd39-4a23-4e0d-888f-aba724f28d59, https://claude.ai/artifact/GK9ksvd8NBYf2iZhUm3KgC, version 1798724036-c297. Files from site/orbit-desktop/: index.html (an iframe of landing.html at max(1280, viewport) px, scaled to the viewport width) and landing.html (a copy of site/orbit/index.html). Tested at 390x844 phone: the inner page reports innerWidth 1280, H1 67.84px (the desktop size), no errors.
+IMPORTANT: after every later change to site/orbit/index.html, copy it to site/orbit-desktop/landing.html and update this artifact too (publish_files with slug, landing.html only).
