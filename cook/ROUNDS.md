@@ -939,3 +939,10 @@ IMPORTANT for later Figma refreshes: a new phone import replaces 51558:1705, so 
 Owner's words: "웹버전도 아티팩트으로 만들어줘", then "아아니아니 / 랜딩페이지" (= the landing page's desktop layout, viewable from a phone).
 New private artifact "Orbit 서비스 소개 (데스크톱 보기)": slug 7c01dd39-4a23-4e0d-888f-aba724f28d59, https://claude.ai/artifact/GK9ksvd8NBYf2iZhUm3KgC, version 1798724036-c297. Files from site/orbit-desktop/: index.html (an iframe of landing.html at max(1280, viewport) px, scaled to the viewport width) and landing.html (a copy of site/orbit/index.html). Tested at 390x844 phone: the inner page reports innerWidth 1280, H1 67.84px (the desktop size), no errors.
 IMPORTANT: after every later change to site/orbit/index.html, copy it to site/orbit-desktop/landing.html and update this artifact too (publish_files with slug, landing.html only).
+
+## Figma responsive set
+
+Owner's words: "데스크탑 페이지 피그마에 올려둠? 반응형으롶". Page 소개페이지 now holds four breakpoints of this run (owner items untouched): 데스크톱 1280 (51558:2, x=0), 모바일 390 (51558:1705, x=2503), 태블릿 820 (51567:1707, x=3093), 와이드 1440 (51567:3342, x=4113). Each is a flow start.
+figsnap.js: html_to_figma always renders at 1280 wide, so a 1440 snapshot first came in as a 1280 layout (removed, 51567:2). figsnap now pins desktop widths other than 1280 (html/body width, vw → px, the 1280-1439 and 1081-1279 blocks switched to match W). The new 1440 frame is 1440 wide, H1 76px on two lines.
+Prototype: 와이드 1440 nav items scroll to their sections like 1280. 태블릿 820 uses the ☰ header (no nav links), so it has no menu prototype yet.
+Later refreshes replace all four frames of this run: 51558:2, 51558:1705, 51567:1707, 51567:3342.

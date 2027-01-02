@@ -59,6 +59,12 @@ ${desk ? `.feat{grid-template-columns:minmax(0,1fr)!important}.steps{display:blo
       .replace(/(^|[^\w.#-])(\d*\.?\d+)vh/g, (m, p, n) => p + (n * 8.44).toFixed(2) + 'px')
       .replace('</head>', `<style>html,body{width:${W}px!important;max-width:${W}px;overflow-x:hidden}</style></head>`);
   }
+  if (desk && W !== 1280) { // html_to_figma renders at 1280 wide: pin the wider desktop width and its breakpoints
+    fin = fin.replace(/@media ?\(min-width:1280px\) and \(max-width:1439px\)/g, W >= 1440 ? '@media not all' : '@media all')
+      .replace(/@media ?\(min-width:1081px\) and \(max-width:1279px\)/g, '@media not all')
+      .replace(/(^|[^\w.#-])(\d*\.?\d+)vw/g, (m, p, n) => p + (n * W / 100).toFixed(2) + 'px')
+      .replace('</head>', `<style>html,body{width:${W}px!important;max-width:${W}px;overflow-x:hidden}</style></head>`);
+  }
   fs.writeFileSync(out, fin);
   // verify the frozen file renders
   const q = await b.newPage({ viewport: { width: desk ? W : 1280, height: 900 } });
